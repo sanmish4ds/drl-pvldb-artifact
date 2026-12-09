@@ -1,0 +1,366 @@
+[
+ {
+  "qid": "t1a-005",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT MAX(cnt) AS max_signup_day_count FROM (SELECT COUNT(*) AS cnt FROM customers GROUP BY signup_date)"
+ },
+ {
+  "qid": "t1a-023",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS tied_price_pair_count FROM (SELECT unit_price FROM products GROUP BY unit_price HAVING COUNT(*) = 2)"
+ },
+ {
+  "qid": "t1a-0078",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT ROUND(AVG(line_count)) AS approx_median FROM (SELECT order_id, COUNT(*) AS line_count FROM order_lines GROUP BY order_id)"
+ },
+ {
+  "qid": "t1a-0085",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT AVG(line_sum) AS avg_items_per_order FROM (SELECT o.order_id, SUM(ol.quantity) AS line_sum FROM orders o JOIN order_lines ol ON ol.order_id = o.order_id WHERE o.status = 'FULFILLED' GROUP BY o.order_id)"
+ },
+ {
+  "qid": "t1a-0104",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'GROUP BY CASE WHEN rnk <= CEIL(0.2 * total_products) THEN 'TOP_20_PCT' ELSE '...' at line 1\")",
+  "sql": "SELECT CASE WHEN rnk <= CEIL(0.2 * total_products) THEN 'TOP_20_PCT' ELSE 'REST_80_PCT' END AS bucket, SUM(sku_rev) AS revenue FROM (SELECT p.product_id, SUM(COALESCE(ol.line_total,0)) AS sku_rev, ROW_NUMBER() OVER (ORDER BY SUM(COALESCE(ol.line_total,0)) DESC) AS rnk, COUNT(*) OVER () AS total_products FROM order_lines ol JOIN products p ON p.product_id = ol.product_id GROUP BY p.product_id) GROUP BY CASE WHEN rnk <= CEIL(0.2 * total_products) THEN 'TOP_20_PCT' ELSE 'REST_80_PCT' END ORDER BY bucket"
+ },
+ {
+  "qid": "t1a-0150",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE rnk <= 3 ORDER BY region_code, rnk' at line 1\")",
+  "sql": "SELECT region_code, customer_name, order_count, rnk FROM (SELECT r.region_code, c.customer_name, COUNT(o.order_id) AS order_count, RANK() OVER (PARTITION BY r.region_code ORDER BY COUNT(o.order_id) DESC) AS rnk FROM customers c JOIN regions r ON r.region_id = c.region_id JOIN orders o ON o.customer_id = c.customer_id GROUP BY r.region_code, c.customer_name) WHERE rnk <= 3 ORDER BY region_code, rnk"
+ },
+ {
+  "qid": "t1a-0186",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE rnk = 1 ORDER BY region_code' at line 1\")",
+  "sql": "SELECT region_code, customer_name, lifetime_rev FROM (SELECT r.region_code, c.customer_name, SUM(o.total_amount) AS lifetime_rev, RANK() OVER (PARTITION BY r.region_code ORDER BY SUM(o.total_amount) DESC) AS rnk FROM customers c JOIN orders o ON o.customer_id = c.customer_id JOIN regions r ON r.region_id = c.region_id GROUP BY r.region_code, c.customer_name) WHERE rnk = 1 ORDER BY region_code"
+ },
+ {
+  "qid": "t1a-0193",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'ORDER BY region_code, dr LIMIT 50' at line 1\")",
+  "sql": "SELECT region_code, customer_name, order_count, DENSE_RANK() OVER (PARTITION BY region_code ORDER BY order_count DESC) AS dr FROM (SELECT r.region_code, c.customer_name, COUNT(o.order_id) AS order_count FROM customers c JOIN regions r ON r.region_id = c.region_id JOIN orders o ON o.customer_id = c.customer_id GROUP BY r.region_code, c.customer_name) ORDER BY region_code, dr LIMIT 50"
+ },
+ {
+  "qid": "t1a-0218",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE order_cnt > (SELECT AVG(cnt) FROM (SELECT COUNT(order_id) AS cnt FROM o...' at line 1\")",
+  "sql": "SELECT customer_name, order_cnt FROM (SELECT c.customer_name, COUNT(o.order_id) AS order_cnt FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_name) WHERE order_cnt > (SELECT AVG(cnt) FROM (SELECT COUNT(order_id) AS cnt FROM orders GROUP BY customer_id)) ORDER BY order_cnt DESC"
+ },
+ {
+  "qid": "t1a-0221",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ') ORDER BY total_stock DESC' at line 1\")",
+  "sql": "SELECT w.warehouse_code, w.city, SUM(i.qty_on_hand) AS total_stock FROM warehouses w JOIN inventory i ON i.warehouse_id = w.warehouse_id GROUP BY w.warehouse_code, w.city HAVING SUM(i.qty_on_hand) > (SELECT AVG(wstock) FROM (SELECT SUM(qty_on_hand) AS wstock FROM inventory GROUP BY warehouse_id)) ORDER BY total_stock DESC"
+ },
+ {
+  "qid": "t1a-0223",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ') ORDER BY order_number' at line 1\")",
+  "sql": "SELECT order_number, total_amount FROM orders o WHERE (SELECT COUNT(*) FROM order_lines ol WHERE ol.order_id = o.order_id) > (SELECT AVG(lc) FROM (SELECT COUNT(*) AS lc FROM order_lines GROUP BY order_id)) ORDER BY order_number"
+ },
+ {
+  "qid": "t1a-0238",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "OperationalError: (3047, 'Invalid argument error: date format not recognized at Q in function to_char.')",
+  "sql": "SELECT TO_CHAR(order_date,'YYYY') AS yr, TO_CHAR(order_date,'Q') AS qtr, SUM(COALESCE(total_amount,0)) AS revenue FROM orders GROUP BY TO_CHAR(order_date,'YYYY'), TO_CHAR(order_date,'Q') ORDER BY yr, qtr"
+ },
+ {
+  "qid": "t1a-0269",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS exclusive_fulfilled FROM (SELECT customer_id FROM orders WHERE status = 'FULFILLED' EXCEPT SELECT customer_id FROM orders WHERE status = 'CANCELLED')"
+ },
+ {
+  "qid": "t1a-0270",
+  "schema": "SALES_ORDER",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS dual_status_products FROM (SELECT DISTINCT product_id FROM order_lines ol JOIN orders o ON o.order_id = ol.order_id WHERE o.status = 'FULFILLED' INTERSECT SELECT DISTINCT product_id FROM order_lines ol JOIN orders o ON o.order_id = ol.order_id WHERE o.status = 'CANCELLED')"
+ },
+ {
+  "qid": "t2a-057",
+  "schema": "PORTFOLIO_MGMT",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS txn_only_portfolios FROM (SELECT DISTINCT portfolio_id FROM transactions EXCEPT SELECT DISTINCT portfolio_id FROM positions)"
+ },
+ {
+  "qid": "t2a-113",
+  "schema": "PORTFOLIO_MGMT",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE prev_price IS NOT NULL' at line 1\")",
+  "sql": "SELECT COUNT(*) AS priced_securities FROM (SELECT security_id, close_price, LAG(close_price) OVER (PARTITION BY security_id ORDER BY price_date) AS prev_price FROM security_prices) WHERE prev_price IS NOT NULL"
+ },
+ {
+  "qid": "t2b-018",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS encounters_with_many_dx FROM (SELECT encounter_id FROM diagnoses GROUP BY encounter_id HAVING COUNT(*) > 5)"
+ },
+ {
+  "qid": "t2b-021",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 1\")",
+  "sql": "SELECT COUNT(*) AS patients_at_max_enc FROM (SELECT patient_id, COUNT(*) AS enc_cnt FROM encounters GROUP BY patient_id) pe WHERE pe.enc_cnt = (SELECT MAX(enc_cnt) FROM (SELECT COUNT(*) AS enc_cnt FROM encounters GROUP BY patient_id))"
+ },
+ {
+  "qid": "t2b-036",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT AVG(dx_cnt) AS avg_dx_per_enc FROM (SELECT encounter_id, COUNT(*) AS dx_cnt FROM diagnoses GROUP BY encounter_id)"
+ },
+ {
+  "qid": "t2b-064",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'EXCEPT SELECT DISTINCT encounter_id FROM diagnoses ORDER BY encounter_id' at line 1\")",
+  "sql": "SELECT encounter_id FROM (SELECT DISTINCT encounter_id FROM procedures) EXCEPT SELECT DISTINCT encounter_id FROM diagnoses ORDER BY encounter_id"
+ },
+ {
+  "qid": "t2b-069",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS rx_only_providers FROM (SELECT DISTINCT provider_id FROM prescriptions EXCEPT SELECT DISTINCT provider_id FROM encounters)"
+ },
+ {
+  "qid": "t2b-071",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS null_ins_non_active FROM (SELECT mrn FROM patients WHERE insurance_id IS NULL EXCEPT SELECT mrn FROM patients WHERE status = 'ACTIVE')"
+ },
+ {
+  "qid": "t2b-106",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE enc_rank = 1' at line 1\")",
+  "sql": "SELECT COUNT(*) AS first_enc_per_patient FROM (SELECT encounter_id, RANK() OVER (PARTITION BY patient_id ORDER BY encounter_date ASC) AS enc_rank FROM encounters) WHERE enc_rank = 1"
+ },
+ {
+  "qid": "t2b-107",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 1\")",
+  "sql": "SELECT COUNT(*) AS above_avg_patients FROM (SELECT patient_id, COUNT(*) AS enc_cnt FROM encounters GROUP BY patient_id) pe WHERE pe.enc_cnt > (SELECT AVG(enc_cnt) FROM (SELECT COUNT(*) AS enc_cnt FROM encounters GROUP BY patient_id))"
+ },
+ {
+  "qid": "t2b-108",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'ORDER BY rn LIMIT 10' at line 1\")",
+  "sql": "SELECT patient_id, enc_cnt, ROW_NUMBER() OVER (ORDER BY enc_cnt DESC) AS rn FROM (SELECT patient_id, COUNT(*) AS enc_cnt FROM encounters GROUP BY patient_id) ORDER BY rn LIMIT 10"
+ },
+ {
+  "qid": "t2b-109",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE dx_rank <= 2' at line 1\")",
+  "sql": "SELECT COUNT(*) AS top2_dx FROM (SELECT diagnos_id, RANK() OVER (PARTITION BY encounter_id ORDER BY diagnos_id) AS dx_rank FROM diagnoses) WHERE dx_rank <= 2"
+ },
+ {
+  "qid": "t2b-110",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 1\")",
+  "sql": "SELECT COUNT(*) AS top_rx_providers FROM (SELECT provider_id, COUNT(*) AS rx_cnt FROM prescriptions GROUP BY provider_id) x WHERE rx_cnt = (SELECT MAX(rx_cnt) FROM (SELECT COUNT(*) AS rx_cnt FROM prescriptions GROUP BY provider_id))"
+ },
+ {
+  "qid": "t2b-112",
+  "schema": "HEALTHCARE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE tile = 1' at line 1\")",
+  "sql": "SELECT COUNT(*) AS top_half_facilities FROM (SELECT f.facility_id, COUNT(b.bed_id) AS bed_cnt, NTILE(2) OVER (ORDER BY COUNT(b.bed_id) DESC) AS tile FROM facilities f JOIN departments d ON d.facility_id = f.facility_id JOIN wards w ON w.department_id = d.department_id JOIN rooms r ON r.ward_id = w.ward_id JOIN beds b ON b.room_id = r.room_id GROUP BY f.facility_id) WHERE tile = 1"
+ },
+ {
+  "qid": "t2a-0060",
+  "schema": "PORTFOLIO_MGMT",
+  "stage": "explain",
+  "err": "OperationalError: (3047, 'Invalid argument error: date format not recognized at Q in function to_char.')",
+  "sql": "SELECT TO_CHAR(trade_date,'YYYY') AS yr, TO_CHAR(trade_date,'Q') AS qtr, SUM(COALESCE(amount,0)) AS volume FROM transactions GROUP BY TO_CHAR(trade_date,'YYYY'), TO_CHAR(trade_date,'Q') ORDER BY yr, qtr LIMIT 20"
+ },
+ {
+  "qid": "t2a-0062",
+  "schema": "PORTFOLIO_MGMT",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS large_portfolios FROM (SELECT portfolio_id, COUNT(*) AS pos_count FROM positions GROUP BY portfolio_id HAVING COUNT(*) > 50)"
+ },
+ {
+  "qid": "t2a-0059",
+  "schema": "PORTFOLIO_MGMT",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT AVG(txn_count) AS avg_txns FROM (SELECT portfolio_id, COUNT(*) AS txn_count FROM transactions GROUP BY portfolio_id)"
+ },
+ {
+  "qid": "t2a-0079",
+  "schema": "PORTFOLIO_MGMT",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE bond_mv / NULLIF(total_mv,0) > 0.40 ORDER BY bond_pct DESC' at line 1\")",
+  "sql": "SELECT portfolio_id, bond_mv, total_mv, ROUND(bond_mv / NULLIF(total_mv,0),4) AS bond_pct FROM (SELECT portfolio_id, SUM(CASE WHEN asset_class = 'BOND' THEN COALESCE(market_value,0) ELSE 0 END) AS bond_mv, SUM(COALESCE(market_value,0)) AS total_mv FROM positions GROUP BY portfolio_id) WHERE bond_mv / NULLIF(total_mv,0) > 0.40 ORDER BY bond_pct DESC"
+ },
+ {
+  "qid": "t2a-0080",
+  "schema": "PORTFOLIO_MGMT",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE rnk = 1 ORDER BY portfolio_id LIMIT 20' at line 1\")",
+  "sql": "SELECT portfolio_id, position_id, asset_class, market_value FROM (SELECT portfolio_id, position_id, asset_class, market_value, RANK() OVER (PARTITION BY portfolio_id ORDER BY market_value DESC) AS rnk FROM positions) WHERE rnk = 1 ORDER BY portfolio_id LIMIT 20"
+ },
+ {
+  "qid": "t3a-015",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS names_only_in_customers FROM (SELECT name FROM customers EXCEPT SELECT name FROM parties)"
+ },
+ {
+  "qid": "t3a-075",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS cust_only FROM (SELECT name FROM customers EXCEPT SELECT name FROM parties)"
+ },
+ {
+  "qid": "t3a-076",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS shared FROM (SELECT name FROM clients INTERSECT SELECT name FROM customers)"
+ },
+ {
+  "qid": "t3a-077",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS txn_not_card FROM (SELECT DISTINCT account_id FROM transactions EXCEPT SELECT DISTINCT account_id FROM cards)"
+ },
+ {
+  "qid": "t3a-078",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS gl_union FROM (SELECT gl_account_id FROM gl_journal_lines UNION SELECT gl_account_id FROM gl_balances)"
+ },
+ {
+  "qid": "t3a-110",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE rn <= 10 ORDER BY rn' at line 1\")",
+  "sql": "SELECT gl_account_id, account_level, rn FROM (SELECT gl_account_id, account_level, ROW_NUMBER() OVER (ORDER BY account_level DESC) AS rn FROM gl_accounts) WHERE rn <= 10 ORDER BY rn"
+ },
+ {
+  "qid": "t3a-113",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE prev_dt IS NOT NULL' at line 1\")",
+  "sql": "SELECT COUNT(*) AS lag_rows FROM (SELECT LAG(txn_date) OVER (PARTITION BY account_id ORDER BY txn_date) AS prev_dt FROM transactions WHERE account_id = 2) WHERE prev_dt IS NOT NULL"
+ },
+ {
+  "qid": "t3a-114",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE dr = 1' at line 1\")",
+  "sql": "SELECT COUNT(*) AS dense_one FROM (SELECT transaction_id, DENSE_RANK() OVER (PARTITION BY a.branch_id ORDER BY t.amount DESC) AS dr FROM transactions t JOIN accounts a ON a.account_id = t.account_id) WHERE dr = 1"
+ },
+ {
+  "qid": "t3b-080",
+  "schema": "INSURANCE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS diff FROM (SELECT DISTINCT claim_id FROM reserves EXCEPT SELECT claim_id FROM claims WHERE status = 'OPEN')"
+ },
+ {
+  "qid": "t3b-081",
+  "schema": "INSURANCE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS pol_diff FROM (SELECT DISTINCT policy_id FROM claims EXCEPT SELECT policy_id FROM policy_endorsements)"
+ },
+ {
+  "qid": "t3b-082",
+  "schema": "INSURANCE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS cust_both FROM (SELECT customer_id FROM policies INTERSECT SELECT customer_id FROM quotes)"
+ },
+ {
+  "qid": "t3b-083",
+  "schema": "INSURANCE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS status_diff FROM (SELECT DISTINCT status FROM claims EXCEPT SELECT DISTINCT status FROM policies)"
+ },
+ {
+  "qid": "t3b-115",
+  "schema": "INSURANCE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near ')' at line 1\")",
+  "sql": "SELECT COUNT(*) AS above_avg FROM (SELECT policy_id, COUNT(*) AS cc FROM claims GROUP BY policy_id) x WHERE cc > (SELECT AVG(cc) FROM (SELECT COUNT(*) AS cc FROM claims GROUP BY policy_id))"
+ },
+ {
+  "qid": "t3b-116",
+  "schema": "INSURANCE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE rn <= 10 ORDER BY rn' at line 1\")",
+  "sql": "SELECT policy_id, effective_date, rn FROM (SELECT policy_id, effective_date, ROW_NUMBER() OVER (ORDER BY effective_date) AS rn FROM policies) WHERE rn <= 10 ORDER BY rn"
+ },
+ {
+  "qid": "t3b-119",
+  "schema": "INSURANCE",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'WHERE prev IS NOT NULL' at line 1\")",
+  "sql": "SELECT COUNT(*) AS lag_cnt FROM (SELECT LAG(reserve_amount) OVER (ORDER BY reserve_id) AS prev FROM reserves) WHERE prev IS NOT NULL"
+ },
+ {
+  "qid": "t3a-0270",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT AVG(child_count) AS avg_children FROM (SELECT parent_account_id, COUNT(*) AS child_count FROM gl_accounts WHERE parent_account_id IS NOT NULL GROUP BY parent_account_id)"
+ },
+ {
+  "qid": "t3a-0377",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "OperationalError: (3047, 'Invalid argument error: date format not recognized at Q in function to_char.')",
+  "sql": "SELECT TO_CHAR(txn_date,'Q') AS qtr, SUM(COALESCE(amount,0)) AS qtr_total FROM transactions WHERE txn_date >= '2025-01-01' AND txn_date < '2026-01-01' GROUP BY TO_CHAR(txn_date,'Q') ORDER BY qtr"
+ },
+ {
+  "qid": "t3a-0244",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS triple_overlap FROM (SELECT name FROM customers INTERSECT SELECT name FROM parties INTERSECT SELECT name FROM clients)"
+ },
+ {
+  "qid": "t3a-0245",
+  "schema": "CORE_BANKING",
+  "stage": "explain",
+  "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 1\")",
+  "sql": "SELECT COUNT(*) AS cust_only FROM (SELECT name FROM customers EXCEPT SELECT name FROM parties)"
+ }
+]

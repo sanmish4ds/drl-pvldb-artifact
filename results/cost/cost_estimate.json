@@ -1,0 +1,162 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prices_per_mtok": {
+  "standard": [
+   2.0,
+   10.0
+  ],
+  "batch": [
+   1.0,
+   5.0
+  ]
+ },
+ "calibrated": true,
+ "note": "o200k counts are exact for the built requests; Claude counts = o200k * per-setup count_tokens ratio",
+ "runs": {
+  "a_paired_suite_7setup": {
+   "per_setup": {
+    "suite|B0": {
+     "requests": 1000,
+     "in_o200k": 1907925,
+     "out_est_o200k": 50635,
+     "max_out": 1024000,
+     "in_claude": 3152341,
+     "out_claude_est": 83661,
+     "ratio": 1.6522354845235687,
+     "cost_standard": 7.1413,
+     "cost_batch": 3.5706
+    },
+    "suite|B1": {
+     "requests": 1000,
+     "in_o200k": 390615,
+     "out_est_o200k": 50635,
+     "max_out": 1024000,
+     "in_claude": 762743,
+     "out_claude_est": 98874,
+     "ratio": 1.952671755725191,
+     "cost_standard": 2.5142,
+     "cost_batch": 1.2571
+    },
+    "suite|LEX": {
+     "requests": 1000,
+     "in_o200k": 270059,
+     "out_est_o200k": 50635,
+     "max_out": 1024000,
+     "in_claude": 479518,
+     "out_claude_est": 89908,
+     "ratio": 1.7756062251176257,
+     "cost_standard": 1.8581,
+     "cost_batch": 0.9291
+    },
+    "suite|B2": {
+     "requests": 1000,
+     "in_o200k": 274524,
+     "out_est_o200k": 50635,
+     "max_out": 1024000,
+     "in_claude": 488626,
+     "out_claude_est": 90125,
+     "ratio": 1.7799043062200957,
+     "cost_standard": 1.8785,
+     "cost_batch": 0.9393
+    },
+    "suite|B2NH": {
+     "requests": 1000,
+     "in_o200k": 262433,
+     "out_est_o200k": 50635,
+     "max_out": 1024000,
+     "in_claude": 473256,
+     "out_claude_est": 91312,
+     "ratio": 1.8033395176252318,
+     "cost_standard": 1.8596,
+     "cost_batch": 0.9298
+    },
+    "suite|ORACLE": {
+     "requests": 1000,
+     "in_o200k": 188752,
+     "out_est_o200k": 50635,
+     "max_out": 1024000,
+     "in_claude": 351500,
+     "out_claude_est": 94294,
+     "ratio": 1.8622340425531916,
+     "cost_standard": 1.6459,
+     "cost_batch": 0.823
+    },
+    "suite|B3_repairs_15pct": {
+     "requests": 150,
+     "in_claude": 98293,
+     "out_claude_est": 13519,
+     "cost_standard": 0.3318,
+     "cost_batch": 0.1659
+    },
+    "suite|B3_repairs_25pct": {
+     "requests": 250,
+     "in_claude": 163822,
+     "out_claude_est": 22531,
+     "cost_standard": 0.553,
+     "cost_batch": 0.2765
+    }
+   },
+   "total": {
+    "requests": 6150,
+    "in": 5806277,
+    "out": 561693,
+    "out_max": 6144000,
+    "cost_standard": 17.23,
+    "cost_batch": 8.61,
+    "cost_standard_if_every_output_hit_max_tokens": 73.05,
+    "cost_batch_if_every_output_hit_max_tokens": 36.53
+   }
+  },
+  "b_bird_dev_B0_B2_ORACLE": {
+   "per_setup": {
+    "bird|B0": {
+     "requests": 1534,
+     "in_o200k": 608918,
+     "out_est_o200k": 88988,
+     "max_out": 1570816,
+     "in_claude": 1002011,
+     "out_claude_est": 146435,
+     "ratio": 1.6455594311778912,
+     "cost_standard": 3.4684,
+     "cost_batch": 1.7342
+    },
+    "bird|B2": {
+     "requests": 1534,
+     "in_o200k": 511155,
+     "out_est_o200k": 88988,
+     "max_out": 1570816,
+     "in_claude": 859243,
+     "out_claude_est": 149587,
+     "ratio": 1.6809835045129162,
+     "cost_standard": 3.2144,
+     "cost_batch": 1.6072
+    },
+    "bird|ORACLE": {
+     "requests": 1534,
+     "in_o200k": 374042,
+     "out_est_o200k": 88988,
+     "max_out": 1570816,
+     "in_claude": 640846,
+     "out_claude_est": 152463,
+     "ratio": 1.7132987910189983,
+     "cost_standard": 2.8063,
+     "cost_batch": 1.4032
+    }
+   },
+   "total": {
+    "requests": 4602,
+    "in": 2502100,
+    "out": 448485,
+    "out_max": 4712448,
+    "cost_standard": 9.49,
+    "cost_batch": 4.74,
+    "cost_standard_if_every_output_hit_max_tokens": 52.13,
+    "cost_batch_if_every_output_hit_max_tokens": 26.06
+   }
+  }
+ },
+ "grand_total": {
+  "standard": 26.72,
+  "batch": 13.35
+ }
+}

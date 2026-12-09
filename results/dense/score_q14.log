@@ -1,0 +1,29 @@
+{
+ "pending_repairs": 0,
+ "summary": {
+  "DENSE@10": {
+   "n": 1000,
+   "correct": 464
+  },
+  "DENSE+B3@10": {
+   "n": 1000,
+   "correct": 480
+  },
+  "HYB@10": {
+   "n": 1000,
+   "correct": 458
+  },
+  "HYB+B3@10": {
+   "n": 1000,
+   "correct": 473
+  },
+  "DRLD@10": {
+   "n": 1000,
+   "correct": 456
+  },
+  "DRLD+B3@10": {
+   "n": 1000,
+   "correct": 474
+  }
+ }
+}

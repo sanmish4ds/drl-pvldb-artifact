@@ -1,0 +1,40 @@
+{
+ "B0": {
+  "n": 1534,
+  "ex": 0.379400260756193,
+  "outcomes": {
+   "delivered_correct": 582,
+   "delivered_incorrect": 703,
+   "exec_error": 220,
+   "unparseable": 27,
+   "gold_error": 2
+  },
+  "invalid_column": 181,
+  "ex_by_difficulty": {
+   "simple": 0.4508108108108108,
+   "moderate": 0.28448275862068967,
+   "challenging": 0.22758620689655173
+  },
+  "input_tokens": 636217,
+  "output_tokens": 134702
+ },
+ "B2": {
+  "n": 1534,
+  "ex": 0.3754889178617992,
+  "outcomes": {
+   "delivered_correct": 576,
+   "delivered_incorrect": 705,
+   "exec_error": 223,
+   "unparseable": 28,
+   "gold_error": 2
+  },
+  "invalid_column": 185,
+  "ex_by_difficulty": {
+   "simple": 0.45837837837837836,
+   "moderate": 0.27370689655172414,
+   "challenging": 0.1724137931034483
+  },
+  "input_tokens": 568896,
+  "output_tokens": 134318
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "pending_repairs": 0,
+ "summary": {
+  "B2": {
+   "n": 1000,
+   "ex": 0.486,
+   "outcomes": {
+    "unparseable": 2,
+    "exec_error": 17,
+    "delivered_incorrect": 495,
+    "delivered_correct": 486
+   }
+  },
+  "B2NH": {
+   "n": 1000,
+   "ex": 0.527,
+   "outcomes": {
+    "unparseable": 1,
+    "exec_error": 15,
+    "delivered_incorrect": 457,
+    "delivered_correct": 527
+   }
+  },
+  "B3": {
+   "n": 1000,
+   "ex": 0.493,
+   "outcomes": {
+    "delivered_incorrect": 507,
+    "delivered_correct": 493
+   }
+  }
+ }
+}

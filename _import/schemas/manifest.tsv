@@ -1,0 +1,7 @@
+# reconstructed on box from loaded DDL table counts (original not in bundle)
+T1	A	01_t1a_sales_order.sql	SALES_ORDER	10
+T1	B	02_t1b_university.sql	UNIVERSITY	10
+T2	A	03_t2a_portfolio_mgmt.sql	PORTFOLIO_MGMT	48
+T2	B	04_t2b_healthcare.sql	HEALTHCARE	52
+T3	A	05_t3a_core_banking.sql	CORE_BANKING	177
+T3	B	06_t3b_insurance.sql	INSURANCE	168

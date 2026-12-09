@@ -1,0 +1,21 @@
+{
+ "B2": {
+  "n": 1534,
+  "ex": 0.6329856584093873,
+  "outcomes": {
+   "delivered_incorrect": 555,
+   "delivered_correct": 971,
+   "exec_error": 2,
+   "unparseable": 4,
+   "gold_error": 2
+  },
+  "invalid_column": 2,
+  "ex_by_difficulty": {
+   "simple": 0.6810810810810811,
+   "moderate": 0.5668103448275862,
+   "challenging": 0.5379310344827586
+  },
+  "input_tokens": 889424,
+  "output_tokens": 158605
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "model": "qwen2.5:14b-instruct (Ollama digest 7cdf5a0187d5), temperature 0, seed 7, num_ctx 16384, MacBook Pro",
+ "suite": {
+  "per_setup": {
+   "B0": {
+    "n": 1000,
+    "ex": 0.465,
+    "wilson95": [
+     0.434278558838385,
+     0.49598932406266244
+    ],
+    "exec": 0.91,
+    "outcomes": {
+     "delivered_correct": 465,
+     "exec_error": 86,
+     "delivered_incorrect": 445,
+     "unparseable": 4
+    },
+    "ctx_tokens_mean": 1754.693
+   },
+   "B2@10": {
+    "n": 1000,
+    "ex": 0.436,
+    "wilson95": [
+     0.4055674109108249,
+     0.4669224321082332
+    ],
+    "exec": 0.897,
+    "outcomes": {
+     "delivered_correct": 436,
+     "exec_error": 99,
+     "delivered_incorrect": 461,
+     "unparseable": 4
+    },
+    "covering": 0.834,
+    "ex_cov": 0.4892086330935252,
+    "B0_on_cov": 0.4784172661870504,
+    "ex_noncov": 0.1686746987951807,
+    "B0_on_noncov": 0.39759036144578314,
+    "ctx_tokens_mean": 214.713
+   },
+   "B2NH@10": {
+    "n": 1000,
+    "ex": 0.46,
+    "wilson95": [
+     0.4293208680902404,
+     0.490985283796671
+    ],
+    "exec": 0.9,
+    "outcomes": {
+     "delivered_correct": 460,
+     "exec_error": 93,
+     "delivered_incorrect": 440,
+     "unparseable": 7
+    },
+    "covering": 0.893,
+    "ex_cov": 0.49608062709966405,
+    "B0_on_cov": 0.47928331466965285,
+    "ex_noncov": 0.1588785046728972,
+    "B0_on_noncov": 0.34579439252336447,
+    "ctx_tokens_mean": 172.139
+   },
+   "B3NH@10": {
+    "n": 1000,
+    "ex": 0.473,
+    "wilson95": [
+     0.4422173178786741,
+     0.5039893346449911
+    ],
+    "exec": 0.95,
+    "outcomes": {
+     "delivered_correct": 473,
+     "delivered_incorrect": 477,
+     "rejected": 27,
+     "exec_error": 21,
+     "unparseable": 2
+    },
+    "covering": 0.893,
+    "ex_cov": 0.5106382978723404,
+    "B0_on_cov": 0.47928331466965285,
+    "ex_noncov": 0.1588785046728972,
+    "B0_on_noncov": 0.34579439252336447,
+    "ctx_tokens_mean": 172.139
+   }
+  },
+  "paired": {
+   "B2@10 vs B0": {
+    "n": 1000,
+    "delta": -0.029,
+    "boot95": [
+     -0.051,
+     -0.007
+    ],
+    "B0_only": 79,
+    "B2@10_only": 50,
+    "mcnemar_p": 0.013380437039568113
+   },
+   "B2NH@10 vs B0": {
+    "n": 1000,
+    "delta": -0.005,
+    "boot95": [
+     -0.027,
+     0.017
+    ],
+    "B0_only": 65,
+    "B2NH@10_only": 60,
+    "mcnemar_p": 0.7206725161127173
+   },
+   "B3NH@10 vs B0": {
+    "n": 1000,
+    "delta": 0.008,
+    "boot95": [
+     -0.014,
+     0.03
+    ],
+    "B0_only": 60,
+    "B3NH@10_only": 68,
+    "mcnemar_p": 0.536268714071111
+   },
+   "B3NH@10 vs B2NH@10": {
+    "n": 1000,
+    "delta": 0.013,
+    "boot95": [
+     0.007,
+     0.02
+    ],
+    "B2NH@10_only": 0,
+    "B3NH@10_only": 13,
+    "mcnemar_p": 0.00024414062500000016
+   },
+   "B2NH@10 vs B2@10": {
+    "n": 1000,
+    "delta": 0.024,
+    "boot95": [
+     0.006,
+     0.042
+    ],
+    "B2@10_only": 32,
+    "B2NH@10_only": 56,
+    "mcnemar_p": 0.013750385738503203
+   }
+  },
+  "b3nh_detail": {
+   "first_attempt_stages": {
+    "rejected": 62,
+    "exec_error": 34,
+    "executed": 897,
+    "unparseable": 7
+   },
+   "first_attempt_rejected": 62,
+   "rejected_but_correct_in_B2NH": [
+    [
+     "t1a-0229",
+     "function not allowlisted: GENERATE_SERIES"
+    ]
+   ],
+   "repair_turns": 103,
+   "repaired_now_correct": 14,
+   "final_rejected": 27
+  }
+ },
+ "bird": {
+  "per_setup": {
+   "B0": {
+    "n": 1532,
+    "ex": 0.37989556135770236,
+    "wilson95": [
+     0.3559197820476764,
+     0.40447217503956495
+    ],
+    "exec": 0.8387728459530026,
+    "outcomes": {
+     "delivered_correct": 582,
+     "delivered_incorrect": 703,
+     "exec_error": 220,
+     "unparseable": 27
+    }
+   },
+   "B2@10": {
+    "n": 1532,
+    "ex": 0.37597911227154046,
+    "wilson95": [
+     0.35206231193367066,
+     0.40051633940641546
+    ],
+    "exec": 0.8361618798955613,
+    "outcomes": {
+     "delivered_correct": 576,
+     "delivered_incorrect": 705,
+     "exec_error": 223,
+     "unparseable": 28
+    },
+    "covering": 0.9503916449086162,
+    "ex_cov": 0.3942307692307692,
+    "B0_on_cov": 0.38392857142857145,
+    "ex_noncov": 0.02631578947368421,
+    "B0_on_noncov": 0.3026315789473684
+   }
+  },
+  "paired": {
+   "B2@10 vs B0": {
+    "n": 1532,
+    "delta": -0.0039164490861618795,
+    "boot95": [
+     -0.018929503916449087,
+     0.011096605744125326
+    ],
+    "B0_only": 73,
+    "B2@10_only": 67,
+    "mcnemar_p": 0.6727565036144997
+   }
+  }
+ }
+}

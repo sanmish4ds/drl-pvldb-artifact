@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*wallet*/
+cwallet.sso
+ewallet.p12
+
+# Large public benchmark data (download separately: scripts/beaver_fetch.sh, legacy/download_bird_dev.py)
+data/bird/
+data/beaver/
+_import/data/bird_data/
+
+# Snapshot bundles (duplicates of the tree; one contains credential literals)
+_import/*.tgz
+
+# Caches and build products
+__pycache__/
+*.pyc
+.pytest_cache/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.bbl
+paper/*.blg
+paper/*.bak
+*.bak
+
+# LaTeX build products
+paper/*.out

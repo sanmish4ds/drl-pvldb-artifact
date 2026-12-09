@@ -1,0 +1,132 @@
+{
+ "suite": {
+  "n": 1000,
+  "by_k": {
+   "3": {
+    "DRL": {
+     "all_gold_recall": 0.768,
+     "mean_tokens": 70.84
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.7,
+     "mean_tokens": 67.253
+    },
+    "DRL_hint": {
+     "all_gold_recall": 0.708,
+     "mean_tokens": 76.286
+    }
+   },
+   "5": {
+    "DRL": {
+     "all_gold_recall": 0.85,
+     "mean_tokens": 109.201
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.727,
+     "mean_tokens": 104.819
+    },
+    "DRL_hint": {
+     "all_gold_recall": 0.773,
+     "mean_tokens": 121.292
+    }
+   },
+   "8": {
+    "DRL": {
+     "all_gold_recall": 0.879,
+     "mean_tokens": 148.262
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.77,
+     "mean_tokens": 143.497
+    },
+    "DRL_hint": {
+     "all_gold_recall": 0.827,
+     "mean_tokens": 181.278
+    }
+   },
+   "10": {
+    "DRL": {
+     "all_gold_recall": 0.893,
+     "mean_tokens": 172.139
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.775,
+     "mean_tokens": 167.857
+    },
+    "DRL_hint": {
+     "all_gold_recall": 0.834,
+     "mean_tokens": 214.713
+    }
+   },
+   "15": {
+    "DRL": {
+     "all_gold_recall": 0.908,
+     "mean_tokens": 224.785
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.807,
+     "mean_tokens": 220.659
+    },
+    "DRL_hint": {
+     "all_gold_recall": 0.863,
+     "mean_tokens": 298.218
+    }
+   }
+  }
+ },
+ "bird": {
+  "n": 1534,
+  "by_k": {
+   "3": {
+    "DRL": {
+     "all_gold_recall": 0.6316818774445893,
+     "mean_tokens": 138.39895697522817
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.5371577574967406,
+     "mean_tokens": 125.17666232073012
+    }
+   },
+   "5": {
+    "DRL": {
+     "all_gold_recall": 0.758148631029987,
+     "mean_tokens": 164.06453715775748
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.6473272490221643,
+     "mean_tokens": 153.129074315515
+    }
+   },
+   "8": {
+    "DRL": {
+     "all_gold_recall": 0.8689700130378096,
+     "mean_tokens": 193.40547588005217
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.7438070404172099,
+     "mean_tokens": 183.71121251629725
+    }
+   },
+   "10": {
+    "DRL": {
+     "all_gold_recall": 0.878096479791395,
+     "mean_tokens": 196.57105606258148
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.788787483702738,
+     "mean_tokens": 187.64471968709256
+    }
+   },
+   "15": {
+    "DRL": {
+     "all_gold_recall": 0.8839634941329857,
+     "mean_tokens": 198.21121251629725
+    },
+    "LEX@budget": {
+     "all_gold_recall": 0.7946544980443285,
+     "mean_tokens": 189.22164276401566
+    }
+   }
+  }
+ }
+}

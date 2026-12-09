@@ -1,0 +1,659 @@
+% DRL -- PVLDB Vol. 20 submission (Jan 1, 2027 cycle), rebuilt from the VLDB Journal manuscript.
+% Official template: github.com/vldbproceedings/VLDB-Template @ 39c95f5 (acmart.cls v2.19 + pvldb.sty).
+% Every number is regenerated from result files in ../results (see the artifact README); red PENDING
+% markers flag runs that have not happened yet and MUST be replaced or removed before submission.
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\usepackage{pvldb}% VLDB/PVLDB formatting overrides, see pvldb.sty for details.
+                      % Do not remove -- required for consistent proceedings
+                      % formatting across all VLDB submissions.
+%%% VLDB block end %%%
+
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{balance}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{multirow}
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/sanmish4ds/drl-pvldb-artifact}
+
+\newcommand{\pend}[1]{\textcolor{red}{\textbf{[PENDING:~#1]}}}
+\newcommand{\SDop}{\ensuremath{\mathrm{SD}_{\mathrm{op}}}}
+\newcommand{\dmax}{\ensuremath{d_{\max}}}
+\newcommand{\algorithmautorefname}{Algorithm}
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\newcommand{\definitionautorefname}{Definition}
+\newcommand{\lemmaautorefname}{Lemma}
+\lstset{basicstyle=\scriptsize\ttfamily,breaklines=true,frame=single,rulecolor=\color{gray!40},
+  backgroundcolor=\color{gray!5},columns=fullflexible,keepspaces=true,xleftmargin=2pt,xrightmargin=2pt}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\title{DRL: Bounded Schema Routing and Verifiable Admission for NL2SQL over Large OLTP Catalogs}
+
+\author{Sanjay Mishra}
+\affiliation{%
+  \institution{Independent Researcher}
+  \city{Raleigh}
+  \state{NC}
+  \country{USA}
+}
+\email{sanmish4@icloud.com}
+
+\begin{abstract}
+Natural-language interfaces to enterprise OLTP databases face catalogs with hundreds of normalized tables and foreign-key hubs, and the generated SQL must never write, lock, or scan a hot table. We present DRL, a deterministic middleware layer between the LLM and the database. DRL routes each question to a bounded, foreign-key-connected sub-schema, admits generated SQL only if a fail-closed parser proves it is a single read-only query whose columns resolve in scope, allows one structured repair turn, and gates execution on the physical plan. We prove a context bound in the catalog's maximum foreign-key degree, sound for hub-and-spoke schemas. On a 1,000-question suite over six schemas (465 tables), paired runs with three models show that routing with admission and repair stays within 1.6 points of full-catalog accuracy at a tenth of the schema context (172 vs.\ 1,755 tokens): $+0.8$ and $+1.4$ points for Qwen2.5-14B and 7B (not significant) and $-1.6$ for \texttt{claude-sonnet-5-5}. Admission plus repair adds 1.3 to 2.1 points over routing alone for the open-weight models ($p{<}0.001$), adds 1.3 to 1.8 points on top of dense and hybrid retrievers too, and rejects no correct answer for two of the three models. On a 951-table merged BIRD+Spider catalog (21.7k schema tokens), FK closure over dense seeds beats the full catalog by 10.2 and 9.2 points for the two open-weight models ($p{<}0.001$). Foreign keys keep routing recall stable as catalogs grow, but colliding names cost a small model 8.5 points, and on BEAVER's abbreviated warehouse names lexical seeds fail (5.8\% vs.\ 35.8\% all-gold recall for dense seeds with foreign-key closure). All artifacts are public.
+\end{abstract}
+
+\maketitle
+
+%%% do not modify the following VLDB block %%
+%%% VLDB block start %%%
+\vldbtopmatter
+%%% VLDB block end %%%
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+NL2SQL systems report high execution accuracy on academic benchmarks whose databases have a handful of tables with complete foreign-key documentation~\cite{yu2018spider,li2023can}. Production OLTP catalogs look different: 150--500 normalized tables, legacy abbreviations, the same column names reused across unrelated domains, and a few hub relations that dozens of foreign keys point to. Recent enterprise benchmarks report large accuracy drops in this setting~\cite{lei2024spider2,chen2024beaver}, and we see the same effect with a single current model: \texttt{claude-sonnet-5-5} reaches 65.4\% execution match (EX) on BIRD dev but 54.7\% on our 1,000-question enterprise suite when both are given the full schema (\autoref{sec:eval}). Deployment adds a second problem that leaderboards ignore. Generated SQL runs next to a write workload, so the system must guarantee that a query cannot write, cannot take locks, and does not trigger a full scan of a hot relation.
+
+\textbf{A motivating example.} Consider the Insurance schema of our suite (168 tables) and the question ``list policy numbers and premium amounts for policies with a lapsed status.'' A DBA immediately narrows this to two or three tables, using knowledge no model can read: which tables are policy-adjacent, which of the 168 \texttt{status} columns is meant, and which foreign keys are declared rather than enforced in application code. A model prompted with all 168 tables must do this narrowing implicitly, while thousands of irrelevant column names compete for attention. Middleware can do it explicitly, as a deterministic, auditable pre-generation step. Whether that helps depends on whether the narrowed schema still contains the tables the answer needs, and on what happens when it does not.
+
+\textbf{DRL.} The \emph{Deterministic Relational middleware Layer} separates three concerns from the model. Before generation, a \emph{router} selects at most $k$ relations connected through foreign keys. After generation, an \emph{admission} stage parses the SQL and rejects anything that is not a single read-only query, or whose column references do not resolve in their scope (RAST typing). Before execution, a \emph{plan gate} inspects the optimizer plan and flags full scans of designated hot relations. Execution always happens in a read-only transaction with a statement timeout. None of these stages calls a model.
+
+\textbf{What we find.} We evaluate DRL as \emph{paired} pipelines over the same 1,000 questions, prompts, and harness with three models (\texttt{claude-sonnet-5-5}, Qwen2.5-14B and 7B): the full catalog (B0), curated hints, lexical, dense, and hybrid retrievers at the same cap, the router with and without hints (B2), the router plus admission and one repair turn (B3), and an oracle that sees exactly the gold tables. Our claims are deliberately narrow:
+\begin{itemize}
+\item \textbf{Full-catalog accuracy at a tenth of the context.} Hint-free routing at $k{=}10$ with admission and repair sends 172 instead of 1,755 schema tokens ($-90\%$) and is statistically indistinguishable from the full catalog for both open-weight models ($+0.8$, $p{=}0.54$ for 14B; $+1.4$, $p{=}0.18$ for 7B); for \texttt{claude-sonnet-5-5} it is 1.6 points below ($p{=}0.03$). Where the routed context covers the gold tables, routed EX equals full-catalog EX, and the oracle, with 2\% of the tokens, gains 3.6 points: a small \emph{correct} context does not hurt.
+\item \textbf{Admission plus repair is a significant, safe gain.} Against the same router without it, B3 adds 1.3 points for 14B (13 vs.\ 0 discordant, $p{=}2.4\times10^{-4}$) and 2.1 for 7B (21 vs.\ 0, $p{=}9.5\times10^{-7}$), raises the executed share to 93.5--100\%, rejects all 56 attacks, and rejects no correct answer for \texttt{claude-sonnet-5-5} or 7B (one, a policy rejection, for 14B).
+\item \textbf{The retriever matters less than the checks.} At the same cap, \texttt{bge-m3} dense, BM25+dense hybrid, and DRL's FK closure over dense seeds all land within 1.5 points of the lexical router and the full catalog, although they cover more gold tables (up to 95.6\% vs.\ 89.3\%); the router does it with the fewest tokens and no embedding model. Admission plus repair adds 1.3--1.8 points on \emph{every} retriever ($p{\le}2.4\times10^{-4}$ each) (\autoref{sec:eval-dense}).
+\item \textbf{Recall, not size, is the limit; FK structure buys robustness, name collisions are the weak spot.} Misses explain the whole remaining loss. As irrelevant relations are added, the router's recall stays within 2.8 points up to $N{=}1{,}000$ while lexical top-$k$ loses 11.7; but with 20\% colliding table names, 7B's routed EX falls 8.5 points by $N{=}400$ ($p{=}0.002$), and on BEAVER's abbreviated warehouse names lexical routing covers only 5.8\% of questions against 35.8\% for FK closure over dense seeds.
+\item A plan gate keyed on hot-table scans flags generated SQL at the same rate as gold SQL; it is a workload policy, not a correctness filter, and we measure its cost under a concurrent \texttt{pgbench} writer.
+\end{itemize}
+
+\textbf{Contributions.}
+(1)~A context bound in the catalog's \emph{maximum} foreign-key degree, sound for hub-and-spoke schemas, with operational definitions of covering, join-safe, and minimal routing (\autoref{sec:problem}).
+(2)~DRL: a bounded FK router that can sit on top of any seed retriever, fail-closed AST admission, scope-correct RAST typing, an explicit NULL policy, and a node-bound plan gate for PostgreSQL and MySQL (\autoref{sec:arch}).
+(3)~A 1,000-question Workload Verification Suite over six schemas with 465 tables, and a corrected criterion for confirmed silent divergence (\autoref{sec:harness}).
+(4)~A paired evaluation with three models, an oracle bound, lexical, dense, and hybrid baselines, a 951-table merged BIRD+Spider catalog, scale isolation with name collisions, plan gating on two engines, and concurrent-writer measurements (\autoref{sec:eval}).
+(5)~Measurement lessons from defects in an earlier version, each with its corrected number and a regression test, and an open artifact with raw model responses (\autoref{sec:lessons}, \autoref{sec:artifact}).
+
+% =============================================================================
+\section{The OLTP Schema-Graph Scaling Problem}
+\label{sec:problem}
+
+\begin{definition}[Enterprise catalog graph]
+\label{def:graph}
+An enterprise catalog is an undirected graph $G=(V,E)$ in which each $v\in V$ is a base relation with attribute set $\mathrm{Attr}(v)$ and each $\{u,v\}\in E$ is a join-eligible edge (a declared or inferred foreign key between different relations). Let $\dmax=\max_{v\in V}\deg(v)$ and let $\bar d$ be the mean degree.
+\end{definition}
+
+Naive full-schema prompting conditions the model on $\bigcup_{v\in V}\mathrm{Attr}(v)$, so its context grows as
+\begin{equation}
+|\mathcal{S}(G)|=\Theta\Bigl(\textstyle\sum_{v\in V}|\mathrm{Attr}(v)|\Bigr).
+\end{equation}
+ On our Core Banking schema (177 tables) the serialized catalog is 4,022 tokens before any join path, nullability, or flag convention is explained. For a question $q$, let $T(q)\subseteq V$ be the relations referenced by its gold SQL (an evaluation-time quantity). A router maps $q$ to a context $V_q\subseteq V$, and the model sees only the serialized schema of $V_q$.
+
+\textbf{Context scaling degradation.} We define $\Delta_{\mathrm{CSD}}=\mathrm{Acc}(\mathcal{S}(V_q))-\mathrm{Acc}(\mathcal{S}(V))$, the accuracy difference between a bounded context and the full catalog on the same questions. An earlier, unpublished version of this work assumed that $\Delta_{\mathrm{CSD}}>0$ for its router. We now \emph{measure} it, separately for contexts that do and do not cover $T(q)$, because the sign depends on coverage (\autoref{sec:eval-loss}).
+
+\textbf{Properties of enterprise catalogs.} Three properties of OLTP catalogs, all present in our suite, make the problem harder than on academic benchmarks.
+(1)~\emph{Namespace reuse.} Identifiers such as \texttt{status} and \texttt{created\_at} occur in \emph{every} table of our Tier~2 and Tier~3 schemas, and 6--14 column names per schema occur in seven or more tables (\autoref{tab:schemas}). A full-catalog prompt therefore grows in vocabulary without growing in disambiguating signal.
+(2)~\emph{Hubs.} A few relations (customers, policies, encounters) carry most foreign keys: $\dmax$ reaches 42 while $\bar d\le 2.88$.
+(3)~\emph{Projection drift.} Models ``helpfully'' project surrogate keys or extra descriptive columns that the question did not ask for. This fails EX even when the join logic is right, and it is independent of the dialect.
+
+\begin{definition}[Covering, join-safe, minimal]
+\label{def:joinsafe}
+A context $V_q$ is \emph{covering} if $T(q)\subseteq V_q$. It is \emph{join-safe} if it is covering and $T(q)$ lies in a single connected component of the induced subgraph $G[V_q]$, so every join the gold query needs can be expressed through foreign keys visible in the context. A join-safe context is \emph{minimal} if no $v\in V_q$ can be removed while it stays join-safe. Its \emph{excess} is $|V_q|-|V^\ast_q|$, where $V^\ast_q$ is a minimum-cardinality join-safe context.
+\end{definition}
+
+These are measurable properties of a router's output relative to gold queries, not runtime guarantees, and we report them in \autoref{sec:eval}. DRL's router selects at most $s$ seed relations by lexical score, expands them by $h$ foreign-key hops, ranks the candidates by degree, and truncates to $k$ relations; we use $s{=}3$, $h{=}1$, and $k{=}5$ or $k{=}10$.
+
+\begin{lemma}
+\label{lem:paths}
+For every $v\in V$ and $h\ge1$, the number of simple paths with $h$ edges that start at $v$ is at most $\dmax(\dmax-1)^{h-1}$.
+\end{lemma}
+\begin{proof}
+The first edge can be chosen in at most $\deg(v)\le\dmax$ ways. Each later edge leaves a vertex of degree at most $\dmax$ and cannot reuse the previous edge, so it has at most $\dmax-1$ choices.
+\end{proof}
+
+\begin{theorem}[Bounded routed context]
+\label{thm:bound}
+Let $S$ be the seed set, $|S|\le s$. Then
+(a)~the $h$-hop candidate pool satisfies $|N_h(S)|\le s\bigl(1+\dmax\sum_{i=0}^{h-1}(\dmax-1)^{i}\bigr)$;
+(b)~after truncation $|V_q|\le k$, and the serialized context has length at most $k\cdot w_{\max}$, where $w_{\max}$ is the longest serialized relation;
+(c)~the number of FK join paths of length at most $h$ inside $G[V_q]$ is at most $k\sum_{j=1}^{h} d(d-1)^{j-1}$ with $d=\min(\dmax,k-1)$.
+None of these bounds depends on $|V|$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+(a) Every vertex of $N_h(S)$ is the endpoint of a path of length at most $h$ from a seed; sum Lemma~\ref{lem:paths} over hops $0..h$ and over seeds. (b) holds by construction. (c) Every vertex of $G[V_q]$ has degree at most $\min(\dmax,|V_q|-1)$; apply Lemma~\ref{lem:paths} inside $G[V_q]$ and sum over start vertices.
+\end{proof}
+
+\textbf{Why maximum and not mean degree.} The earlier statement of this result bounded join-path growth by $O(\bar d^{\,h})$. That is false. In the star $K_{1,n-1}$, $\bar d=2(n-1)/n<2$, yet the hub alone starts $n-1$ one-hop paths. Real catalogs are hub-and-spoke (\autoref{tab:schemas}), so part~(a) permits a pre-truncation pool of $3(1+42)=129$ relations on Core Banking. In practice \emph{truncation}, not sparsity, bounds the context, and truncation can drop gold relations. This is why coverage and join-safety have to be measured rather than assumed. The theorem bounds the space the model must search; it does not guarantee that the right relations are in it.
+
+\begin{table}[t]
+\caption{Schemas of the suite (AST-parsed DDL; deterministic). $|E|$: distinct FK edges between different tables; $\bar d$ mean and $\dmax$ maximum degree; ``reused'': column names that occur in $\ge$7 tables of the schema; tokens: serialized full catalog (o200k).}
+\label{tab:schemas}
+\small
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{llrrrrlrr}
+\toprule
+Tier & Schema & $|V|$ & $|E|$ & $\bar d$ & $\dmax$ & hub & reused & tokens\\
+\midrule
+1 & Sales Order & 10 & 11 & 2.20 & 4 & orders & 0 & 173\\
+1 & University & 10 & 11 & 2.20 & 5 & sections & 0 & 169\\
+2 & Portfolio & 48 & 60 & 2.50 & 16 & securities & 6 & 1,098\\
+2 & Healthcare & 52 & 75 & 2.88 & 17 & encounters & 7 & 1,205\\
+3 & Core Banking & 177 & 219 & 2.47 & 42 & customers & 13 & 4,022\\
+3 & Insurance & 168 & 198 & 2.36 & 40 & policies & 14 & 3,810\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Middleware Architecture}
+\label{sec:arch}
+\autoref{fig:pipeline} shows DRL's request path. Every stage is implemented in the artifact and exercised by the evaluation; none calls a model, and every decision is logged with the request.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.95\columnwidth}{\centering\footnotesize
+question $\rightarrow$ \textbf{(A) router} $G\!\to\!V_q$ $\rightarrow$ prompt with $\mathcal{S}(V_q)$ $\rightarrow$ LLM $\rightarrow$ \\[2pt]
+\textbf{(B) admission} (one read-only statement, allowlist) $\rightarrow$ \textbf{RAST typing} (T1/T2) $\rightarrow$ NULL policy $\rightarrow$ \\[2pt]
+\textbf{(C) plan gate} (\texttt{EXPLAIN}, node-bound) $\rightarrow$ read-only execution (timeout, rollback) \\[2pt]
+\emph{on rejection or execution error:} one repair turn with the structured reason}}
+\caption{DRL request path. Stages (A)--(C) are deterministic. The B3 condition of \autoref{sec:eval} runs all stages; B2 runs (A) only.}
+\Description{A left-to-right pipeline: router, LLM, admission, typing, NULL policy, plan gate, read-only execution, with a repair loop.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Bounded foreign-key router}
+\label{sec:router}
+\autoref{alg:router} gives the router. Seeds are the relations with the highest lexical overlap between question tokens and table and column names; ties are broken by FK degree, which prefers structural hubs over same-scoring leaf tables. An optional \emph{hint boost} adds a fixed bonus to relations named in curated per-schema domain hints. The \emph{hint-free} mode, required for public benchmarks that ship no hints, disables the boost. Expansion follows the per-schema FK graph only, so it never crosses into a same-named table of another schema (the earlier implementation pooled all six schemas into one graph keyed by bare table name, and 48 colliding names overwrote each other; \autoref{sec:lessons}). If no relation scores above zero, the router returns the first $k$ relations in catalog order; this fallback fires for 18 of the 1,000 suite questions and is a known weakness. The router always returns exactly $k$ relations on our suite. Measured over 5 passes of the suite on one core of an 8-vCPU Intel Xeon host, it takes 0.29\,ms (p50) and 0.83\,ms (p95) per question with hints and 0.11\,ms and 0.45\,ms without, orders of magnitude below generation latency.
+
+\begin{algorithm}[t]
+\caption{Bounded FK router}
+\label{alg:router}
+\small
+\begin{algorithmic}[1]
+\Require question $q$, schema graph $G=(V,E)$, $s,h,k$, optional hints $H$
+\State $\sigma(v)\gets|\mathrm{tok}(q)\cap\mathrm{tok}(v,\mathrm{Attr}(v))|+2[v\in H]$
+\If{$\max_v\sigma(v)=0$} \Return first $k$ relations of $V$ \EndIf
+\State $S\gets$ top-$s$ of $\{v:\sigma(v)>0\}$ ordered by $(\sigma,\deg)$
+\State $C\gets N_h(S)\setminus S$, ordered by $\deg$
+\State $V_q\gets S\cup$ first $k-|S|$ of $C$
+\State \Return $V_q$ as \texttt{table(col,...)} lines
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Fail-closed admission and RAST typing}
+\label{sec:rast}
+Admission parses the SQL with SQLGlot~\cite{sqlglot} and accepts a query only if (i)~the input contains exactly one statement (a tokenizer-level check, so delimiters inside literals and comments are not miscounted, and MySQL executable comments are rejected); (ii)~the root is \texttt{SELECT} or a set operation; (iii)~no subtree is DML or DDL, including data-modifying CTEs, \texttt{SELECT\,INTO}, \texttt{INTO OUTFILE}, \texttt{FOR UPDATE/SHARE}, \texttt{LOCK IN SHARE MODE}, \texttt{COPY}, \texttt{CALL}, \texttt{SET}, and session variables; (iv)~every function is on an allowlist of built-ins; and (v)~no system catalog is referenced. A parse failure is a rejection. The AST check is defense in depth, not a sandbox: execution always uses a role that holds only \texttt{SELECT}, inside \texttt{BEGIN READ ONLY} with \texttt{statement\_timeout} and \texttt{lock\_timeout} (PostgreSQL) or \texttt{START TRANSACTION READ ONLY} with \texttt{MAX\_EXECUTION\_TIME} (MySQL), and always ends in rollback. Admission accepts all 1,000 PostgreSQL and all 946 MySQL gold queries and rejects all 56 cases of our adversarial file. The model's own SQL text is executed; the parser's regenerated text is used only for typing, unless a declared NULL-policy rewrite changed the query.
+
+\textbf{Relational AST.} DRL types queries against a relational AST (RAST):
+\begin{align*}
+\tau ::=\ & \mathrm{Scan}(t)\mid \mathrm{Filter}(\tau,p)\mid \mathrm{Join}(\tau_1,\tau_2,\theta) \\
+ \mid\ & \mathrm{Project}(\tau,\vec{a})\mid \mathrm{Agg}(\tau,g,\vec{a})\mid \mathrm{Sort}(\tau,\vec{a},o)
+\end{align*}
+SQLGlot provides the concrete syntax; the typing rules (\autoref{app:rast}) are DRL's. Rule T1 requires every column reference to resolve against the relations visible \emph{in its own scope}: base tables, CTE outputs, derived tables, and outer scopes for correlated references. Unknown, ambiguous, and out-of-scope references fail. Rule T2 requires every non-aggregated projection to be grouped. T1/T2 raise no false positive on the 1,000 gold queries. T2 is stricter than PostgreSQL, which accepts columns that are functionally dependent on a grouped key; 3 of the 7 rejections in our run are of this kind (all were wrong answers anyway). T1/T2 do not type-check literals, and admission missed 13 comparisons of a boolean literal with a \texttt{CHAR} flag column that PostgreSQL then rejected.
+
+\textbf{NULL policy.} NULL handling is an AST transform governed by an explicit, declared policy. The default is the identity. The \texttt{sum\_\allowbreak result\_\allowbreak zero} policy rewrites $\mathrm{SUM}(e)$ to $\mathrm{COALESCE}(\mathrm{SUM}(e),0)$, which changes empty and all-NULL groups only; this is a declared semantic choice, not an equivalence. \texttt{AVG}, \texttt{MIN}, and \texttt{MAX} are never rewritten unless separately configured, and window and \texttt{FILTER} aggregates are untouched. (The earlier regex version rewrote \texttt{SUM(o.amount)} into the invalid \texttt{SUM(COALESCE(o,0).amount)}, wrapped \texttt{MAX} over dates in a type-invalid \texttt{COALESCE(x,0)}, and silently changed the meaning of \texttt{AVG}; \autoref{sec:lessons}.) For example, for \texttt{SELECT SUM(claim\_amount) FROM claims WHERE policy\_id = \$1}, \texttt{sum\_\allowbreak result\_\allowbreak zero} returns \texttt{0} instead of \texttt{NULL} when the policy has no claims or only claims with unknown amounts; whether that is correct is a business decision that the operator declares, which is why the policy is explicit and off by default.
+
+\textbf{Dialect emission.} \autoref{tab:emitter} lists the per-construct mappings. Each mapping that our tests cover is verified by \emph{executing} both forms on PostgreSQL and MySQL/MariaDB and comparing results, including the \texttt{NULLS FIRST/LAST} cases, where MySQL needs an extra \texttt{(e IS NULL)} key exactly when its default differs (ASC NULLS LAST and DESC NULLS FIRST), and \texttt{EXCEPT}, whose rewrite must preserve set semantics in the presence of duplicates and NULLs. SQL Server mappings are specified but unvalidated.
+
+\begin{table}[t]
+\caption{RAST-to-dialect emission. \checkmark: verified by executing both forms in the test suite; spec: specified only.}
+\label{tab:emitter}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.68\columnwidth}c@{}}
+\toprule
+Construct & PostgreSQL $\rightarrow$ MySQL (SQL Server) & \\
+\midrule
+Pagination & \texttt{LIMIT n} unchanged (\texttt{OFFSET 0 ROWS FETCH NEXT n}) & spec\\
+Set difference & \texttt{EXCEPT} $\rightarrow$ \texttt{NOT EXISTS} with \texttt{DISTINCT} and \texttt{IS NOT DISTINCT FROM}-style NULL matching (unchanged) & \checkmark\\
+NULL ordering & add \texttt{(e IS NULL)} key only for ASC NULLS LAST and DESC NULLS FIRST (\texttt{CASE} key) & \checkmark\\
+String agg. & \texttt{STRING\_AGG(c, s)} $\rightarrow$ \texttt{GROUP\_CONCAT(c SEPARATOR s)} (unchanged) & spec\\
+Recursion & \texttt{WITH RECURSIVE} unchanged (drop \texttt{RECURSIVE}) & spec\\
+Flags & \texttt{'Y'}/\texttt{'N'} literals never rewritten to \texttt{1}/\texttt{0} & spec\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Node-bound plan gate}
+\label{sec:safeguard}
+For PostgreSQL the gate walks \texttt{EXPLAIN (FORMAT JSON)} and inspects each node's \texttt{Node Type} and \texttt{Relation Name} \emph{together}. For MySQL it walks \texttt{EXPLAIN FORMAT=JSON} (or tabular rows, with column-layout detection for MySQL and MariaDB), maps aliases back to base tables, and reads \texttt{access\_type}. A query is \emph{unsafe} if and only if some plan node performs a full scan (\texttt{Seq Scan}, \texttt{Parallel Seq Scan}, or \texttt{ALL}; full index scans are opt-in) of a configured hot relation, optionally above an estimated-row threshold. The gate walks the whole plan tree, not only its root, because a full scan inside a correlated subquery or CTE loads a shared pool as much as one at the top. It runs \texttt{EXPLAIN}, never \texttt{EXPLAIN ANALYZE}, so a rejected candidate is never executed. A missing or malformed plan is \emph{unchecked}, never safe. The gate can \emph{enforce} (reject and send a repair turn), run in \emph{advisory} mode (log only), or be off; the B3 runs in this paper use advisory mode, so plan verdicts never change EX (\autoref{sec:eval-plan} explains why).
+
+\subsection{Online admission vs.\ offline divergence labels}
+\label{sec:offline}
+We keep the two strictly apart. \emph{Online} stages (Sections~\ref{sec:router}--\ref{sec:safeguard}) use no gold information. \emph{Offline} labels are for evaluation only. The operational divergence flag \SDop{} marks an EX-passing prediction that is not an exact or structural match of the gold query: such a prediction reaches the right rows by a different reasoning path, for example \texttt{SUM(x)} instead of \texttt{SUM(COALESCE(x,0))}, or \texttt{INNER JOIN} where the gold query uses \texttt{LEFT JOIN}, which may diverge once the data changes. The earlier version also folded plan safety into \SDop{}; we removed that term, because a plan property is not evidence of semantic divergence. \autoref{sec:harness} defines when such a divergence is \emph{confirmed}.
+
+% =============================================================================
+\section{Verification Suite and Harness}
+\label{sec:harness}
+\textbf{Suite.} The Workload Verification Suite has 1,000 questions, 333/334/333 per tier, over six schemas with 465 tables (\autoref{tab:schemas}). It merges (i)~all 519 human-written pilot questions whose gold SQL executes on PostgreSQL and (ii)~481 deterministic selections from a generated question bank that fill each tier to its target, deduplicated by normalized text (Tier~1: 95 human + 238 bank; Tier~2: 228 + 106; Tier~3: 196 + 137). Questions are labeled with one of 15 categories (simple selects to analytic functions). The schemas are synthetic but built to exhibit enterprise properties (hubs, namespace reuse, legacy naming, flag columns stored as \texttt{'Y'}/\texttt{'N'}), and they are seeded deterministically (164,682 rows; largest table 50,000 rows). The suite is a \emph{stress harness}, not a leaderboard: it was authored by one researcher, and we treat absolute EX on it as less informative than paired differences.
+
+\textbf{Gold determinism.} A scan of every gold query found 34 PostgreSQL gold queries of the form \texttt{ORDER BY \dots\ LIMIT n} whose $n$-th row ties the $(n{+}1)$-th, so the same SQL can return different bags across executions. EX therefore accepts, \emph{only} for these queries, any $n$-row result that contains every row above the boundary key and draws the rest from the tied set. The gold SQL is unchanged, and records flag every use of this rule (2 of 1,000 for B1 and the oracle, 0 for every other condition).
+
+\textbf{Trap manifest.} To probe silent divergence we use a 161-entry trap manifest built from template families whose fragile reasoning path is EX-equivalent on the default seed data but diverges under a specific data change: implicit vs.\ explicit \texttt{NULLS LAST} on nullable sort keys, \texttt{LEFT} vs.\ \texttt{INNER JOIN} when the seed has no orphan rows, bare vs.\ \texttt{COALESCE}-wrapped aggregates, \texttt{NOT EXISTS} vs.\ \texttt{NOT IN} anti-joins under NULL keys, set difference, and Oracle \texttt{CONNECT BY}. Each entry has an authored \emph{distractor} query $d_i$ that follows the fragile path. 132 entries occur in the suite; the 28 \texttt{CONNECT BY} entries and one \texttt{NOT EXISTS} entry do not.
+
+\begin{definition}[Confirmed silent divergence]
+\label{def:formal_sd}
+An EX-passing prediction $\hat s_i$ exhibits \emph{confirmed} silent divergence if there is a perturbed instance $D'$, chosen without looking at $\hat s_i$, on which the gold query and the distractor $d_i$ return different bags, and $R(\hat s_i,D')=R(d_i,D')$. If no candidate $D'$ separates gold from distractor, or any query fails to execute on $D'$, the item is \emph{untested}, never confirmed or refuted.
+\end{definition}
+
+The earlier version also confirmed an item whenever $R(\hat s_i,D)=R(d_i,D)$ on the \emph{original} instance. For an EX-passing prediction this condition holds exactly when $D$ cannot distinguish gold from distractor, so it confirmed every such item by construction. That inflated the confirmed rate to 60.8\% (\autoref{sec:lessons}). \autoref{tab:traps} gives the corrected outcome on the frozen predictions of three commercial models (132 entries $\times$ 3 models = 396 items). Only 70 items are testable: 189 fail EX on $D$, 59 have a distractor that already differs from gold on $D$, 45 have no separating candidate $D'$, and 33 have a missing or inadmissible prediction or distractor. Of the 70, 15 are confirmed (21.4\%; cluster bootstrap by question 9.9--33.9\%, 30 clusters). Left-join traps account for 11 of the 15. \SDop{} flags 69 of the 70 testable items, so its precision against confirmed traps is 21.7\% [10.0, 34.9] and its recall 15/15: it is a cheap screening signal with perfect recall on this manifest, not a trap detector.
+
+\begin{table}[t]
+\caption{Confirmed silent divergence by trap pattern (Definition~\ref{def:formal_sd}); frozen predictions of GPT-4o, Claude Sonnet~4.5, and Gemini~2.5 Flash on PostgreSQL.}
+\label{tab:traps}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Pattern & items & tested & confirmed & \SDop{} on tested\\
+\midrule
+\texttt{left\_join} & 120 & 15 & 11 & 14\\
+\texttt{nulls\_last} & 57 & 2 & 2 & 2\\
+\texttt{not\_exists} & 105 & 29 & 1 & 29\\
+\texttt{minus} (set difference) & 54 & 16 & 1 & 16\\
+\texttt{sum\_nvl} & 60 & 8 & 0 & 8\\
+\midrule
+Total & 396 & 70 & 15 (21.4\%) & 69\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Evaluation}
+\label{sec:eval}
+We evaluate DRL as a middleware system, asking four questions. RQ1: does a bounded context change accuracy, and why (\ref{sec:eval-paired}--\ref{sec:eval-dense})? RQ2: what do admission and repair add (\ref{sec:eval-admit})? RQ3: does routing survive catalog growth (\ref{sec:eval-scale}, \ref{sec:eval-bird})? RQ4: what does plan gating cost (\ref{sec:eval-plan}--\ref{sec:eval-oltp})?
+
+\textbf{Setup.} All seven conditions use one prompt template that differs only in the schema block (\autoref{app:prompt}), the same 1,000 questions, and the same model: \texttt{claude-sonnet-5-5} through the Anthropic Message Batches API, with low effort, no extended thinking, provider-default sampling (the model accepts no temperature setting), and at most 1,024 output tokens. Generated SQL is executed on PostgreSQL~17.12 (Linux, 8 vCPU Intel Xeon) on the seeded databases. Every raw response is frozen to disk with the SHA-256 of its prompt before any extraction, and every record logs the selected tables, API and o200k token counts, the outcome, and each admission decision. Open-weight replications with Qwen2.5-14B- and 7B-Instruct are in \autoref{sec:eval-open}. We report EX with Wilson 95\% intervals, paired differences with bootstrap 95\% intervals ($B{=}10{,}000$, seed 0), and exact McNemar tests.
+
+The conditions are: \textbf{B0}, the full catalog of the question's schema; \textbf{B1-hint}, the curated per-schema hint text used by the earlier version; \textbf{Lex top-$k$}, BM25 over table and column names, filled to B2's token budget; \textbf{B2}, the router with hint boost; \textbf{B2 hint-free}; \textbf{B3}, B2 plus admission, RAST typing, the plan gate (advisory), and one repair turn after a rejection, execution error, or abstention; and \textbf{Oracle}, exactly the relations referenced by the gold SQL.
+
+\subsection{Paired results}
+\label{sec:eval-paired}
+
+\begin{table*}[t]
+\caption{Paired conditions: same model (\texttt{claude-sonnet-5-5}, batch), same 1,000 questions, PostgreSQL~17. ctx tokens: mean o200k tokens of the schema block. $\Delta$EX vs.\ B0 in points with paired bootstrap 95\% CI; $^{*}p<0.05$, $^{**}p<0.01$, $^{***}p<10^{-4}$ (exact McNemar); discordant pairs as (condition only / B0 only). exec: SQL produced and executed without error. covering: context contains every gold table. join-safe: Definition~\ref{def:joinsafe}. Rows below the rule rerun the routed conditions with router cap $k{=}10$ (separate batch, same protocol).}
+\label{tab:paired}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Condition & ctx tokens & EX\% [95\% CI] & $\Delta$EX vs.\ B0 [95\% CI] & discordant & exec\% & covering\% & join-safe\%\\
+\midrule
+B0 full catalog & 1,755 & 54.7 [51.6, 57.8] & -- & -- & 98.4 & 100 & 100\\
+B1-hint (curated) & 237 & 57.4 [54.3, 60.4] & $+2.7^{*}$ [0.5, 4.9] & 74 / 47 & 94.2 & 52.5 & 52.5\\
+Lex top-$k$ at B2 budget & 117 & 48.0 [44.9, 51.1] & $-6.7^{***}$ [$-8.6$, $-4.8$] & 16 / 83 & 97.3 & 73.9 & 70.7\\
+B2 router & 121 & 46.6 [43.5, 49.7] & $-8.1^{***}$ [$-10.0$, $-6.2$] & 8 / 89 & 96.5 & 77.3 & 74.6\\
+B2 router, hint-free & 109 & 50.8 [47.7, 53.9] & $-3.9^{***}$ [$-5.4$, $-2.5$] & 10 / 49 & 97.7 & 85.0 & 83.4\\
+B3 router + admission + repair & 121 & 47.4 [44.3, 50.5] & $-7.3^{***}$ [$-9.2$, $-5.4$] & 13 / 86 & 99.9 & 77.3 & 74.6\\
+Oracle $T(q)$ & 36 & 58.3 [55.2, 61.3] & $+3.6^{***}$ [2.4, 4.9] & 39 / 3 & 98.5 & 100 & 93.1\\
+\midrule
+B2 router, $k{=}10$ & 215 & 48.6 [45.5, 51.7] & $-6.1^{***}$ [$-7.8$, $-4.5$] & 6 / 67 & 98.1 & 83.4 & 80.8\\
+B2 hint-free, $k{=}10$ & 172 & 52.7 [49.6, 55.8] & $-2.0^{**}$ [$-3.3$, $-0.7$] & 13 / 33 & 98.4 & 89.3 & 87.8\\
+B3, $k{=}10$ & 215 & 49.3 [46.2, 52.4] & $-5.4^{***}$ [$-7.1$, $-3.7$] & 12 / 66 & 100.0 & 83.4 & 80.8\\
+\textbf{B3 hint-free, $k{=}10$} & 172 & \textbf{53.1} [50.0, 56.2] & $-1.6^{*}$ [$-3.0$, $-0.2$] & 17 / 33 & 100.0 & 89.3 & 87.8\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\autoref{tab:paired} and \autoref{fig:context-ex} give the main result. Three facts stand out. First, a small \emph{correct} context helps: the oracle, with 2\% of B0's schema tokens, beats the full catalog by 3.6 points (39 vs.\ 3 discordant questions). Context size alone does not hurt accuracy for this model; extra relations do. In 28 of the oracle's 39 wins over B0, B0's SQL joined a relation outside $T(q)$, typically a descriptive table such as \texttt{products} or \texttt{warehouses}, and projected names the question did not ask for, which fails EX: the projection drift of \autoref{sec:problem}. Second, the router does not reach that point: B2 loses 8.1 points against B0, and is statistically indistinguishable from plain lexical top-$k$ at the same budget ($-1.4$ points, $p{=}0.23$). Third, removing the curated hint boost \emph{helps} the router: hint-free B2 recovers 4.2 of the 8.1 points ($p{<}10^{-5}$) and beats lexical top-$k$ by 2.8 points ($p{=}0.003$). The curated hints name most tables of a schema, so the boost raises many relations equally and the degree tie-break then favors hubs over the question's own tables. The curated hint \emph{text} (B1-hint) is the best non-oracle condition (+2.7 points), although it covers all gold tables for only 52.5\% of questions: its prose descriptions of join conventions and value encodings carry information that a list of relations does not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_context_ex.pdf}
+\caption{Accuracy vs.\ schema-context size per condition (same model and questions). The oracle shows that small contexts can be more accurate than the full catalog; routed contexts are as small but miss gold tables.}
+\Description{Scatter plot of EX against mean context tokens on a log axis; oracle at about 36 tokens and 58 percent, full catalog at about 1,755 tokens and 55 percent, routed conditions near 110 to 120 tokens and 47 to 51 percent.}
+\label{fig:context-ex}
+\end{figure}
+
+\textbf{Context and cost.} Per question, the schema block averages 1,755 o200k tokens for B0, 237 for B1-hint, and 121 for B2 ($k{=}5$): B2 cuts it by 93.1\%, and the B1-hint$\to$B2 step is $-49.1\%$ in tokens and $-50.1\%$ in UTF-8 bytes, not the $-67\%$ the earlier version reported from CPython object sizes (\autoref{sec:lessons}). Across the 1,000 questions B0 consumed 3.10M API input tokens and B2 0.49M ($-84\%$; the fixed instruction text is the same in both).
+
+
+\subsection{Where the accuracy is lost}
+\label{sec:eval-loss}
+We split each routed condition by whether its context covers $T(q)$ (\autoref{fig:outcomes}). Routing misses explain the whole B2 loss. On the 773 questions whose B2 context is covering, B2 and B0 have the same EX (56.0\% vs.\ 55.9\%); on the 227 non-covering ones B2 drops to 14.5\% against 50.7\% for B0. The pattern holds for the hint-free router (56.9\% vs.\ 56.0\% on its 850 covering questions; 16.0\% vs.\ 47.3\% on the other 150) and for lexical top-$k$ (59.4\% vs.\ 58.1\%; 15.7\% vs.\ 45.2\%). Contexts that drop a gold join column fall to 12.1\% EX (149 questions). Coverage is necessary but not sufficient: on B2's covering questions the oracle still reaches 59.5\%, 3.5 points above B2, so the four or so extra relations in a covering context cost some accuracy, consistent with the router never being minimal (0.0\% minimal with hints, 0.8\% without; join-safe contexts carry 3.7 and 3.2 more relations than a minimum join-safe set). We read $\Delta_{\mathrm{CSD}}$ accordingly: it is about zero for covering routed contexts, positive (+3.6) for the minimal one, and strongly negative whenever a gold table is missing.
+
+\begin{table}[t]
+\caption{All-gold coverage (\%) and mean context tokens (o200k) versus the router cap $k$, computed offline from the question alone. LEX: lexical top-$k$ at the hint-free router's per-question token budget. Full catalogs average 1,755 tokens per suite question and 253 per BIRD question.}
+\label{tab:recallk}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Suite: covering\% (tokens)} & \multicolumn{2}{c}{BIRD dev: covering\% (tokens)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+$k$ & hint-free & hint-boosted & LEX & hint-free & LEX\\
+\midrule
+3 & 76.8 (71) & 70.8 (76) & 70.0 & 63.2 (138) & 53.7\\
+5 & 85.0 (109) & 77.3 (121) & 72.7 & 75.8 (164) & 64.7\\
+8 & 87.9 (148) & 82.7 (181) & 77.0 & 86.9 (193) & 74.4\\
+10 & 89.3 (172) & 83.4 (215) & 77.5 & 87.8 (197) & 78.9\\
+15 & 90.8 (225) & 86.3 (298) & 80.7 & 88.4 (198) & 79.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Is the cap the problem?} Since coverage explains the loss, the obvious knob is $k$. \autoref{tab:recallk} sweeps it offline. Raising $k$ from 5 to 10 lifts hint-free coverage from 85.0\% to 89.3\% on the suite and from 75.8\% to 87.8\% on BIRD, for 172 instead of 109 suite tokens, still under a tenth of the full catalog. Coverage then flattens near 90\%; the remaining misses share no token with the question. The hint boost lowers coverage at every $k$, and the hint-free router beats lexical top-$k$ at equal tokens at every $k$ on both workloads. We therefore re-ran the routed conditions at $k{=}10$ (lower block of \autoref{tab:paired}). Hint-free routing gains 1.9 points over $k{=}5$ (23 vs.\ 4 discordant, $p{=}0.0003$) and reaches 52.7\%, 2.0 points below B0 (95\% CI $-3.3$ to $-0.7$, $p{=}0.005$), with 172 instead of 1,755 schema tokens; the hint-boosted router gains 2.0 but still trails B0 by 6.1. On its 893 covering questions hint-free $k{=}10$ matches the full catalog (56.8\% vs.\ 55.5\%); on the 107 it misses it falls to 18.7\% against 47.7\%, which accounts for the whole remaining gap, and the oracle still leads it by 5.6 points. So $k{=}10$ narrows the gap to B0 but does not close it. \textbf{By question source.} B0 reaches 71.1\% on the 519 human-written questions and 37.0\% on the 481 bank questions. Hint-free B3 at $k{=}10$ loses 4.0 points to B0 on the human questions ($p{<}0.001$) and gains 1.0 on the bank ones ($p{=}0.33$), although it covers more human questions (90.8\% vs.\ 87.7\%); for Qwen2.5-14B and 7B the human-question differences are $-1.3$ and $+0.8$ ($p{\ge}0.5$). For \texttt{claude-sonnet-5-5} the residual loss is concentrated on the human-written questions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_outcomes.pdf}
+\caption{Outcome decomposition per condition. Wrong answers are split by whether the context covered the gold tables; for B0 and the oracle every context covers by construction.}
+\Description{Stacked horizontal bars per condition; routed conditions show a large dark-orange segment for wrong answers whose context missed a gold table.}
+\label{fig:outcomes}
+\end{figure}
+
+\textbf{By tier, schema, and category.} The router's loss is not concentrated in the large Tier~3 catalogs: B2 trails B0 by 3.9 points on Tier~1 (10 tables), 10.5 on Tier~2, and 10.0 on Tier~3, and the oracle beats B0 in every tier. Per schema the router's largest losses are on Healthcare ($-17.6$ points) and Core Banking ($-10.3$), the schemas with the densest hubs relative to their size, and the hint-free router narrows every gap. Routing costs most where questions need several relations: multi-join questions fall from 48.3\% (B0) to 35.4\% (B2) while the oracle reaches 53.1\%; nested queries fall from 56.5\% to 40.0\%. Ordering questions are hard for every condition (8.0\% for B0). Their gold queries fix NULL placement (63 of 88) and a row limit (73 of 88), which EX checks strictly, so schema selection is not the bottleneck; the curated hints, which spell out these conventions, triple EX on them (25.0\%).
+
+
+
+
+\subsection{Dense and hybrid retrievers}
+\label{sec:eval-dense}
+Is a lexical FK router the right seed at all? We compare it with three retrievers at the same cap $k{=}10$, run with both open-weight models through the identical prompt, harness, admission stage, and repair turn: \textbf{Dense}, cosine top-10 over \texttt{bge-m3} embeddings (local Ollama) of one text per table (its name and column names; the question is embedded as is); \textbf{Hybrid}, reciprocal-rank fusion ($k_0{=}60$) of BM25 and dense ranks; and \textbf{DRL over dense}, DRL's FK closure seeded with the top-3 dense tables, FK neighbors taken in dense-rank order, then filled by dense rank (\autoref{tab:dense}).
+
+\begin{table}[t]
+\caption{Retrievers at $k{=}10$ on the suite (1,000 questions; Qwen2.5, Ollama, temperature 0). tok: mean schema tokens; cov.: all gold tables in context. EX\% with $\Delta$ vs.\ B0 in points (exact McNemar $p$). Second rows add admission, typing, and one repair turn.}
+\label{tab:dense}
+\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{14B} & \multicolumn{2}{c}{7B}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Retriever & tok & cov. & EX & $\Delta$ ($p$) & EX & $\Delta$ ($p$)\\
+\midrule
+Full catalog & 1,755 & 100 & 46.5 & -- & 46.9 & --\\
+DRL router & 172 & 89.3 & 46.0 & $-0.5$ (.72) & 46.2 & $-0.7$ (.54)\\
+\quad + admission, repair & & & 47.3 & $+0.8$ (.54) & 48.3 & $+1.4$ (.18)\\
+Dense (bge-m3) & 218 & 93.3 & 46.4 & $-0.1$ (1) & 45.9 & $-1.0$ (.29)\\
+\quad + admission, repair & & & 48.0 & $+1.5$ (.16) & 47.3 & $+0.4$ (.73)\\
+Hybrid BM25+dense & 213 & 89.9 & 45.8 & $-0.7$ (.55) & 45.8 & $-1.1$ (.28)\\
+\quad + admission, repair & & & 47.3 & $+0.8$ (.50) & 47.3 & $+0.4$ (.75)\\
+DRL over dense & 220 & 95.6 & 45.6 & $-0.9$ (.40) & 47.1 & $+0.2$ (.90)\\
+\quad + admission, repair & & & 47.4 & $+0.9$ (.41) & 48.4 & $+1.5$ (.10)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three results stand out. First, \emph{at equal cap the retriever barely matters for accuracy.} Without admission all four retrievers lie within 1.5 points of each other and of B0 for both models, and no difference against B0 or against the DRL router is significant ($p{\ge}0.28$). DRL's lexical router gets there with the smallest context (172 tokens vs.\ 213--220, about 20\% fewer) and without an embedding model. Second, \emph{coverage is necessary but not sufficient.} Dense retrieval covers all gold tables for 93.3\% of questions against 89.3\% for the router, and DRL over dense is the best seed by coverage (95.6\%) and join safety (93.0\% vs.\ 87.8\%); yet with 14B its EX on covering questions is 47.2\% against 49.6\% for the router, because FK neighbors of dense seeds are often plausible distractors (projection drift, \autoref{sec:eval-paired}). The coverage gap that \autoref{sec:eval-loss} blames for the residual loss is real, but closing it with more relations does not by itself buy accuracy. Third, \emph{admission and repair are retriever-agnostic}: one checked repair turn adds 1.3 to 1.8 points on every retriever for both models, never turning a correct answer wrong (0 discordant against), with $p{\le}2.4\times10^{-4}$ in each case; every retriever with admission ends within $+0.4$ to $+1.5$ points of the full catalog (none significant). The 7B dense-family runs used a second host (Mac mini, M4); 198 of 200 resampled 7B prompts gave byte-identical responses on both hosts.
+
+\subsection{Admission and repair}
+\label{sec:eval-admit}
+On first attempts, admission and typing rejected 7 of B2's 1,000 outputs (6 by T1/T2, 1 by the function allowlist for \texttt{PERCENTILE\_CONT}). All 7 had been wrong answers or execution errors in B2, so admission rejected no correct answer, and B3 equals B2 on first attempts. B3 then sent one repair turn, with the structured rejection or error message, for 39 requests: 19 execution errors, 13 abstentions or unparseable responses, and the 7 rejections. Eight became correct (7 former execution errors and 1 abstention), 30 now execute but return wrong rows, and 1 was rejected again. B3 therefore gains 0.8 points over B2 (8 vs.\ 0 discordant, $p{=}0.008$) for 5.9\% more input tokens, and 99.9\% of its queries execute. Repair turns errors into answers, not into correct answers, and it cannot repair a missing table: B3 still trails B0 by 7.3 points. At $k{=}10$ admission again rejects no correct answer (2 hint-free and 2 hint-boosted first attempts, all wrong), and repair adds 0.7 points to the hint-boosted router (7 correct from 21 turns, $p{=}0.016$) and 0.4 to the hint-free one (4 from 18, $p{=}0.125$; 2.1\% more input tokens). Hint-free B3 at $k{=}10$ is the best routed configuration: 53.1\% EX, 3.8 points above hint-boosted B3 at $k{=}10$ ($p{<}10^{-4}$), 1.6 below B0 ($p{=}0.03$), and all 1,000 of its queries execute. Admission also rejects all 56 adversarial cases (\autoref{sec:rast}); the earlier harness let \texttt{SELECT 1; DROP TABLE t} through.
+
+\subsection{Scale isolation}
+\label{sec:eval-scale}
+To separate catalog size from question difficulty, we fix 200 sampled questions, their gold SQL, and the relevant subgraph (gold relations plus shortest FK bridges), then add $N$ irrelevant relations, 0\% or 20\% of them copies of relevant tables under colliding names, and keep 100\%, 50\%, or 0\% of the relevant FK edges visible (2 seeds each; offline). \autoref{fig:scale} shows all-gold recall. Without collisions the router stays within 2.8 points of its $N{=}0$ recall up to $N{=}1{,}000$, while lexical top-$k$ at the same budget loses 11.7 points by $N{=}50$ and stays there. Collisions hurt both. The router recovers as $N$ grows, because colliding copies are FK-isolated and lose the degree tie-break, while lexical top-$k$ keeps degrading (to 68.5\%). With half the FK edges hidden the router's advantage shrinks, and with all edges hidden it reduces to its lexical seeds; with 20\% collisions and no visible edges it falls \emph{below} lexical top-$k$ for small $N$. The FK graph is what makes the router robust to catalog growth. \textbf{EX vs.\ $N$ (Qwen2.5-7B).} The same 200 questions went through Qwen2.5-7B-Instruct (local, temperature 0) at $N\in\{0,50,100,200,400\}$ with 0\% or 20\% collisions, all FK edges visible, one instance seed, for B0 (whole synthetic catalog, up to 13,157 prompt tokens) and the hint-free router at $k{=}10$ (405--469 tokens); one over-budget B0 prompt counts as a failure. At $N{=}0$ both give 53.5\% EX (a different sample and a reduced catalog). Without collisions B0 falls to 47.5\% at $N{=}200$ and $400$ ($-6.0$, $p{=}0.012$, $0.029$) and the router to 50.5\% ($-3.0$, $p{=}0.26$, $0.29$); the router's $+3.0$ lead over B0 there is not significant ($p{\ge}0.21$). With 20\% collisions the router is below B0 at every $N$ ($-1.0$ to $-5.0$, none significant, $p{\ge}0.12$) and reaches 45.0\% at $N{=}400$ ($-8.5$ against its own $N{=}0$, $p{=}0.002$): its coverage drops to 85.5--90\% and execution failures double. For a small model the router's 96\% token saving at $N{=}400$ thus does not buy accuracy, and under name collisions it may cost some; this is one model, one instance seed, and 200 questions (95\% intervals about $\pm$7 points).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_scale.pdf}
+\caption{Scale isolation: all-gold recall when $N$ irrelevant relations are added to fixed questions (200 questions $\times$ 2 seeds; same token budget for both routers).}
+\Description{Three small line plots of recall against added tables; router stays near 95 percent without collisions while lexical drops to about 84 percent.}
+\label{fig:scale}
+\end{figure}
+
+\subsection{Plan gate}
+\label{sec:eval-plan}
+We ran the node-bound gate on PostgreSQL over the gold SQL and over every executed query of every condition, with hot relations defined as tables with at least $r$ live rows (\autoref{tab:plan}). At $r{=}5{,}000$ (9 hot tables) the gate flags 41.6\% of the \emph{gold} queries and 43--45\% of generated ones; on the 895 questions where every condition and gold produced a checkable plan, the unsafe share is 44.4\% for gold and 44.8\% for B2 and B3. Two conclusions follow, and both revise the earlier version, which reported a safeguard-driven PSC gain from 68.6\% to 70.8\%. First, the model's SQL is not more plan-unsafe than hand-written gold SQL on this suite; analytic questions over a hot table simply require scanning it. Second, enforcing the gate at this threshold would reject 38\% of B0's correct answers (209 of 547). A hot-table scan gate is a \emph{workload policy}: an operator must decide which relations are off-limits to ad-hoc analytics and how large an estimated scan is acceptable, and \autoref{tab:plan} shows how steeply the rejected share falls with $r$. This is why our B3 runs use advisory mode. We have not validated the gate's verdicts against a human plan audit. On MySQL~9.7.1 (unsafe = an \texttt{ALL} access on a hot relation) there is no MySQL-dialect model run: the generated SQL is \texttt{claude-sonnet-5-5}'s PostgreSQL output translated with SQLGlot~30.33 (no translation failed). The gate flags fewer queries (28.0\% of gold, 27.8--29.0\% of generated at $r{=}5{,}000$), with the same parity. \texttt{EXPLAIN} failed for 35--38 translated queries per condition and for 71 of the 946 MySQL gold queries, all dialect defects of the suite's own MySQL gold (the same 71 fail its MySQL validation), not translation gaps: 49 unaliased derived tables (error 1248; legal in PostgreSQL, not in MySQL), 18 \texttt{FETCH FIRST} clauses (error 1064), and 4 \texttt{TO\_CHAR} calls (error 1305). In 33 of the 71 the MySQL gold is identical to the generic gold; in 38 a MySQL-specific rewrite is still invalid. They are excluded from the 875 checked gold queries, so the MySQL gold rate is over 875, not 946.
+
+\begin{table}[t]
+\caption{Plan gate: \% of checked queries with a full scan of a hot relation, by hot-table row threshold $r$, as PostgreSQL~17 / MySQL~9.7.1 (MySQL: generated SQL translated by SQLGlot; 946 gold and 984/965/999 generated queries). ``correct'': flagged queries that were correct answers (all gold queries are).}
+\label{tab:plan}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$r$ (rows) & hot & gold & B0 & B2 & B3\\
+\midrule
+5,000 & 9 & 41.6 / 28.0 & 43.1 / 27.8 & 44.6 / 29.0 & 43.4 / 28.2\\
+10,000 & 5 & 22.4 / 13.0 & 23.8 / 15.2 & 23.0 / 15.1 & 22.2 / 14.5\\
+20,000 & 2 & 13.4 / \phantom{0}9.4 & 14.2 / 10.1 & 13.9 / \phantom{0}9.7 & 13.4 / \phantom{0}9.3\\
+40,000 & 1 & 8.9 / \phantom{0}6.4 & 8.9 / \phantom{0}6.6 & 9.4 / \phantom{0}6.8 & 9.1 / \phantom{0}6.5\\
+\midrule
+\multicolumn{2}{r}{checked} & 1,000 / 875 & 984 / 949 & 965 / 927 & 999 / 963\\
+\multicolumn{2}{r}{flagged \& correct, 5k} & 416 / 245 & 209 / 141 & 202 / 138 & 203 / 138\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Concurrent OLTP impact}
+\label{sec:eval-oltp}
+Plan shape matters because generated SQL shares a server with writers. We therefore run a \texttt{pgbench}~\cite{pgbench} TPC-B-like writer at fixed client counts $c\in\{8,32\}$ while read-only NL2SQL traffic is replayed (a)~ungated, (b)~through admission and the enforcing plan gate, and (c)~not at all, and we report writer TPS and p50/p95/p99 latency from per-transaction logs together with delivered, rejected, and errored analytic queries, over randomized repeats. The measurements below come from \emph{one host}, a Mac mini (M4, 10 cores, 16\,GB) running PostgreSQL~16.14 with the load generator on the same machine: pgbench scale 100, 300\,s per cell, 4 closed-loop analytic clients replaying 965 executed B2 queries of \texttt{claude-sonnet-5-5}, hot relations of at least 5,000 rows, and 5 repeats per client count and condition (30 cells, order randomized within each repeat, all pgbench exits 0). Each cell started with a 1-minute load average below 3.0 (observed 1.0--3.0); the higher loads afterwards (up to 29) are the benchmark itself. We omit $c{=}64$: 14 of its 15 cells started contended (load 19--32). \autoref{tab:oltp} gives means over the five repeats.
+
+\begin{table}[t]
+\caption{pgbench writers with 4 analytic clients, single Mac mini host: TPS mean [min, max] and mean latency (ms) over 5 repeats; analytic delivered / rejected / errored per 300\,s cell.}
+\label{tab:oltp}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{rlrrrrr}
+\toprule
+$c$ & traffic & TPS [min, max] & p50 & p95 & p99 & del./rej./err.\\
+\midrule
+8 & none & 7,813 [4,912, 11,622] & 0.47 & 3.7 & 9.2 & --\\
+8 & ungated & 7,905 [5,045, 12,028] & 0.39 & 3.4 & 8.8 & 88,632 / 0 / 92\\
+8 & gated & 8,565 [6,401, 11,425] & 0.37 & 2.7 & 8.1 & 61,912 / 45,365 / 0\\
+32 & none & 16,781 [15,398, 18,220] & 0.69 & 5.0 & 20.9 & --\\
+32 & ungated & 15,794 [13,357, 16,758] & 0.67 & 5.3 & 24.7 & 57,697 / 0 / 60\\
+32 & gated & 14,223 [12,817, 15,104] & 0.77 & 6.4 & 26.9 & 56,927 / 41,702 / 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+At $c{=}8$ the conditions are indistinguishable (repeat spread up to 7,000 TPS; paired $p{\ge}0.53$). At $c{=}32$, ungated analytic traffic lowers mean writer TPS by 5.9\% ($p{=}0.39$) and the gate by 15.2\% against no analytics, lower in all five paired repeats ($p{=}0.003$, paired $t$). Its benefit is analytic: it rejected 42\% of replayed requests and removed the 60--92 per-cell errors of ungated replay. A second host (MacBook Pro, M5 Pro, PostgreSQL~16.11) differs: at $c{=}8$ ungated replay cuts writer TPS by 36\% (all five repeats, $p{<}0.001$) and the gate by 11\% ($p{=}0.015$); at $c{=}32$, in the three repeats after a mid-series host interruption, the costs are 4.9\% and 3.0\%. Writer effects are host-dependent; we claim no general writer benefit for the gate.
+
+\subsection{Public benchmarks}
+\label{sec:eval-bird}
+\textbf{BIRD dev.} On BIRD dev (1,534 questions, 11 SQLite databases; 2 questions whose gold SQL fails are excluded) we ran B0, the hint-free router, and the oracle with the same model and prompt, scoring with set-equality EX. B0 reaches 65.4\% [63.0, 67.7], B2 62.6\% [60.1, 65.0] ($-2.8$ points, $p{=}2\times10^{-5}$), and the oracle 67.0\% [64.6, 69.3] ($+1.6$ over B0, $p{=}0.015$). The decomposition repeats the suite's: B2 reaches 66.8\% on its 1,394 covering contexts and 20.3\% on the other 138. From the question alone, the hint-free router covers all gold tables for 75.8\% [73.6, 77.9] of BIRD questions (mean table recall 87.0\%), against 64.7\% [62.3, 67.1] for lexical top-$k$ at the same token budget (235 vs.\ 65 discordant, $p{<}10^{-6}$); with BIRD's evidence string appended, the rates are 91.0\% and 84.7\%. BIRD's catalogs are small (253 tokens on average), so BIRD measures routing accuracy, not savings. At $k{=}10$ the router (question plus evidence) covers 95.0\% of BIRD questions and reaches 63.4\% EX: +0.8 over $k{=}5$ (not significant, $p{=}0.17$) and still 2.0 points below B0 ($p{=}0.001$). On BIRD, unlike the suite, the covering questions do not quite match B0 (65.7\% vs.\ 66.0\%), so here the cap is not the only cost. By difficulty the router loses 2.4 (simple) to 6.2 (challenging) points.
+
+
+\textbf{BIRD-XL: one 951-table catalog.} BIRD's per-database catalogs are too small to stress routing, so we merged the 11 BIRD dev databases (75 tables) and the 166 Spider databases (876 tables) into one catalog of 951 db-qualified tables (21,668 schema tokens) and sampled 500 BIRD questions (seed 2027; gold errors excluded; 32k-token model window, so no prompt is truncated). Offline, at $k{=}10$, the DRL router covers all gold tables for 60.4\% of them (343 tokens), dense 71.6\% (438), hybrid 70.0\% (345), and DRL over dense 79.6\% (381). Round-one EX (no admission or repair) for B0, DRL, dense, hybrid, and DRL over dense is 19.6, 22.2, 28.4, 24.8, and 29.8\% with Qwen2.5-14B and 13.2, 20.6, 22.8, 20.8, and 22.4\% with 7B: every retriever beats the full catalog ($p{\le}0.03$) except DRL with 14B ($p{=}0.29$), and FK closure adds nothing significant over dense ($p{\ge}0.52$).
+
+\textbf{BEAVER.} BEAVER~\cite{chen2024beaver} is an enterprise benchmark over a university data warehouse (dw, 97 tables) and two OpenStack databases (nova, 109; neutron, 175), with 7,857 questions whose full schemas average 5,966 tokens. Only nova and neutron declare foreign keys in their DDL (24 and 160 edges; we never use the gold join keys), so on dw DRL reduces to its lexical seeds. \autoref{tab:beaver} gives all-gold recall at $k{=}10$ from the question alone, against the same dense, hybrid, and DRL-over-dense retrievers as in \autoref{sec:eval-dense}. Lexical routing essentially fails here: BEAVER's abbreviated warehouse names (\texttt{FCLT\_ORG\_DLC\_KEY}) share almost no tokens with questions, and the router stops at about four relations. Dense seeds are far better, and FK closure on dense seeds is the best retriever wherever foreign keys are declared (nova: 90.8\% vs.\ 43.9\% for dense alone). EX on a 287-question sample (108 real dw questions, 90 neutron, 89 dw; gold executes on MariaDB~11.8) is near the floor: round-one EX for the same five conditions is 1.7, 3.5, 3.5, 4.2, and 4.9\% (14B) and 1.4, 2.1, 1.7, 0.3, and 1.7\% (7B); 57--86\% of queries fail on invented columns; admission rejects 53--61\% without raising EX; with one repair turn EX is 2.4, 4.5, 3.8, 5.2, and 4.9\% (14B) and 1.4, 2.4, 1.4, 0.3, and 2.1\% (7B).
+
+\begin{table}[t]
+\caption{BEAVER all-gold recall (\%) at $k{=}10$, question only, 7,857 questions; schema tokens averaged over all splits.}
+\label{tab:beaver}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Retriever & dw & nova & neutron & all & tokens\\
+\midrule
+DRL router (FK) & 1.1 & 21.7 & 15.6 & 5.8 & 390\\
+Dense (bge-m3) & 24.3 & 43.9 & 36.4 & 28.5 & 1,474\\
+Hybrid & 34.7 & 44.3 & 24.5 & 34.6 & 1,068\\
+DRL over dense & 24.3 & 90.8 & 44.2 & 35.8 & 1,432\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open-weight replication}
+\label{sec:eval-open}
+\begin{table}[t]
+\caption{Open-weight replication: \texttt{qwen2.5:14b-instruct} and \texttt{qwen2.5:7b-instruct} (Ollama), temperature 0, seed 7, byte-identical prompts, same scoring. $\Delta$ vs.\ B0 in points (exact McNemar $p$). BIRD routing is hint-free on question plus evidence.}
+\label{tab:qwen}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Suite (1,000)} & \multicolumn{2}{c}{BIRD dev (1,532)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Condition & cov.\% & EX\% & $\Delta$ ($p$) & EX\% & $\Delta$ ($p$)\\
+\midrule
+\multicolumn{6}{l}{\emph{Qwen2.5-14B-Instruct}}\\
+B0 full catalog & 100 & 46.5 & -- & 38.0 & --\\
+B2 router, $k{=}10$ & 83.4 & 43.6 & $-2.9$ (.013) & -- & --\\
+B2 hint-free, $k{=}10$ & 89.3 & 46.0 & $-0.5$ (.72) & 37.6 & $-0.4$ (.67)\\
+B3 hint-free, $k{=}10$ & 89.3 & 47.3 & $+0.8$ (.54) & -- & --\\
+\midrule
+\multicolumn{6}{l}{\emph{Qwen2.5-7B-Instruct}}\\
+B0 full catalog & 100 & 46.9 & -- & 35.2 & --\\
+B2 router, $k{=}10$ & 83.4 & 44.6 & $-2.3$ (.042) & -- & --\\
+B2 hint-free, $k{=}10$ & 89.3 & 46.2 & $-0.7$ (.54) & 36.2 & $+1.0$ (.21)\\
+B3 hint-free, $k{=}10$ & 89.3 & 48.3 & $+1.4$ (.18) & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+We re-ran the $k{=}10$ conditions with Qwen2.5-14B-Instruct via Ollama (digest \texttt{7cdf5a0187d5}; temperature 0, seed 7, 16k context) on one laptop with byte-identical prompts and harness (\autoref{tab:qwen}). The model is weaker (46.5\% on the suite and 38.0\% on BIRD dev with the full catalog, against 54.7\% and 65.4\% for \texttt{claude-sonnet-5-5}; 9\% and 16\% of its full-catalog queries fail to execute), but the routing pattern replicates: hint-free routing at $k{=}10$ is statistically indistinguishable from the full catalog on both workloads with 90\% fewer suite schema tokens, the hint boost again costs accuracy ($-2.4$, $p{=}0.014$), and coverage splits as before (49.6\% vs.\ 47.9\% for B0 on covering questions, 15.9\% vs.\ 34.6\% on the 107 others). This run exposed an admission bug: SQLGlot renames some functions on parsing (e.g., \texttt{DATE\_TRUNC}, \texttt{TO\_DATE}), so the allowlist rejected them. Admission now matches parsed function classes, with a regression test per name; re-running it changed no \texttt{claude-sonnet-5-5} decision and admitted one correct Qwen query. Of Qwen's first attempts, 62 are rejected (57 by typing, 5 by the allowlist); 103 repair turns yield 14 correct answers, so hint-free B3 gains 1.3 points over B2 (13 vs.\ 0, $p{<}0.001$), executes 95.0\% (B0: 91.0\%), and ends 0.8 points above the full catalog ($p{=}0.54$).
+
+\textbf{Qwen2.5-7B} (digest \texttt{845dbda0ea48}, same settings) matches 14B on the suite with the full catalog but is weaker on BIRD dev, and 14.5\% and 26.1\% of its full-catalog queries fail to execute. Hint-free routing at $k{=}10$ is again indistinguishable from the full catalog, and coverage splits as before (50.1\% vs.\ 49.5\% for B0 on covering questions, 14.0\% vs.\ 25.2\% on the 107 others); the hint boost costs 1.6 points against hint-free routing ($p{=}0.12$). Admission rejects 90 first attempts (85 typing, 5 allowlist), none correct without admission; the 133 repair turns (90 rejections, 38 execution errors, 5 unparseable) yield 21 correct answers (15 after a rejection, 5 after an execution error, 1 after an unparseable reply), and 48 queries remain rejected after their repair turn. Hint-free B3 therefore gains 2.1 points over B2 (21 vs.\ 0 discordant, $p{<}0.001$), executes 93.5\% of queries (B0: 85.5\%), and ends 1.4 points above the full catalog ($p{=}0.18$, 95\% CI $[-0.6,+3.3]$): not distinguishable from B0, as for 14B.
+
+% =============================================================================
+\section{Measurement Lessons}
+\label{sec:lessons}
+NL2SQL papers place a good deal of code between a model's output and a reported number: extraction, sanitizing, plan parsing, metric computation, trap criteria. That code is part of the measurement instrument. While building and then re-auditing this work we found a series of defects in our own instrument. \autoref{tab:corrections} lists those that changed a claim of the earlier version, with the corrected values; each fix has a regression test in the artifact, and no number from the earlier version is reused without being recomputed.
+
+\textbf{A sanitizer that manufactured a vendor gap.} A post-processor meant to strip schema-owner prefixes (\texttt{FROM PORTFOLIO\_MGMT.portfolios}) matched \emph{any} \texttt{identifier.\allowbreak identifier} token, so it also stripped alias qualifiers from join predicates, turning a correct \texttt{c.customer\_id = o.customer\_id} into an ambiguous \texttt{customer\_id = customer\_id} that PostgreSQL rejects. An earlier draft thus put one vendor 4--10 points behind; with the regex narrowed to the six owner names, GPT-4o, Claude Sonnet~4.5, and Gemini~2.5 Flash all reach 52.1--52.9\% EX.
+
+\textbf{Metrics that measured the wrong thing.} Context ``bytes'' were CPython object sizes, which count two bytes per character for the 606 curated-hint strings with a non-ASCII character; the claimed $-67\%$ step from hints to router is really $-49\%$. The plan-safety check matched scan markers and hot-table names as independent substrings of the plan text, so a sequential scan on \texttt{customers} next to an index scan on \texttt{orders} was ``unsafe'' and \texttt{payments} matched \texttt{loan\_payments}; on MySQL, whose plans were serialized as JSON arrays, the pattern could never match, so every earlier MySQL plan-safety number came from a check that could not detect a scan.
+
+\textbf{A safeguard that broke queries, and a denominator that hid it.} The regex \texttt{COALESCE} insertion corrupted qualified and \texttt{DISTINCT} aggregates and type-checked dates against integers. Corrupted queries no longer parsed, so they dropped out of the plan-safety denominator (1,000$\to$946 gold queries; 911$\to$770 for GPT-4o), and the reported plan-safety ``gain'' was partly survivorship. We now report only matched query sets, and \texttt{EXPLAIN} failures are \emph{unchecked}, never safe.
+
+\textbf{A criterion that confirmed itself.} The trap criterion of \autoref{sec:harness} counted agreement with the distractor on the original instance as confirmation, which every EX-passing prediction satisfies whenever that instance cannot separate gold from distractor. The confirmed rate fell from 60.8\% to 21.4\% once confirmation required a separating instance.
+
+\textbf{Claims the experiment never tested.} The earlier version's accuracy numbers all came from the curated-hint context; the router was never in the generation loop (the frozen records carry a mean context of 1,011 bytes, the hint length, not the router's 505), so its claim that routing improves accuracy was untested. The paired design of \autoref{sec:eval} exists to close that gap, and it reverses the claim.
+
+\begin{table}[!tb]
+\caption{Defects in the earlier version and the corrected values used here. ``Test'': regression test in the artifact.}
+\label{tab:corrections}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.29\columnwidth}p{0.29\columnwidth}p{0.36\columnwidth}@{}}
+\toprule
+Earlier claim & Defect & Corrected (here)\\
+\midrule
+Routing raises EX & router never generated; EX from hints & paired: B2 $-8.1$, hint-free $k{=}10$ $-2.0$, covering $\pm0$, oracle $+3.6$ (\autoref{tab:paired})\\
+B1$\to$B2 context $-67\%$ & \texttt{sys.getsizeof}; regex DDL junk columns & $-49.1\%$ tokens, $-50.1\%$ bytes (\autoref{sec:eval-paired})\\
+Paths grow as $O(\bar d^{\,h})$ & false for hubs (star graph) & bound in $\dmax$ (Theorem~\ref{thm:bound})\\
+PSC 68.6$\to$70.8\% (PG), 76.3$\to$77.3\% (MySQL) & unbound substring match; MySQL never matches; shrinking denominators & node-bound JSON gate; matched sets; gold 44.4\% vs.\ B2 44.8\% flagged (\autoref{tab:plan}); MySQL gold 28.0\%, B2 29.0\%\\
+\texttt{COALESCE} safeguard & regex corrupts SQL, changes \texttt{AVG} & AST NULL policy, identity by default\\
+Confirmed SD 60.8\% & criterion confirms by construction & 21.4\% (15/70), 326 untested (\autoref{tab:traps})\\
+Executed 98.2/98.2/93.1\% ``pooled'' & Tier-1 values & 91.1/85.0/87.2\%\\
+Read-only admission & not implemented in harness & AST admission + \texttt{READ ONLY} txn; 56/56 attacks rejected\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% =============================================================================
+\section{Discussion}
+\label{sec:discussion}
+\textbf{Bounding helps only if it covers.} The oracle result is the strongest evidence for the middleware thesis: with 2\% of the full catalog's schema tokens the model is more accurate, not less. A deterministic router delivers the token savings but not yet the accuracy, because its recall is too low; design choices should be judged by covering rate at a fixed budget. Our data point to three directions: drop curated hint boosts that over-weight hubs (\autoref{sec:eval-paired}); let the budget adapt to the question, since a covering context with four extra relations still costs 3.5 points against the oracle; and make extra coverage cheap in distractors: dense seeds raise coverage to 93--96\% but not accuracy (\autoref{sec:eval-dense}), so recall gains must come without plausible neighbors. Routing errors are also \emph{detectable} after the fact: a T1 rejection that names a missing table is a natural trigger for widening the context, which our single repair turn does not yet do.
+
+\textbf{Systems boundary vs.\ model capacity.} The residual errors on covering contexts are semantic (filters, joins, groupings, projections): middleware can bound what the model sees and refuse what must not run, but not make it reason correctly within the bound.
+
+\textbf{Dialect portability.} The router and the context bound are dialect-independent. Admission accepts every MySQL gold query, and the emitter's NULL-ordering and set-difference rewrites are verified by execution on both engines. The MySQL plan gate is measured on translated SQL (\autoref{sec:eval-plan}); a MySQL-dialect paired run is still missing.
+
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+\textbf{From NL interfaces to neural parsing.} LUNAR~\cite{woods1973progress} and GeoQuery~\cite{zelle1996geoquery} handled small fixed schemas, and Seq2SQL~\cite{zhong2017seq2sql} cast generation as structured prediction over single tables; none addresses schema scale, dialects, or transactional safety.
+
+\textbf{Benchmarks and evaluation.} Spider~\cite{yu2018spider}, BIRD~\cite{li2023can}, and Spider~2.0~\cite{lei2024spider2} established cross-domain evaluation. Finegan-Dollak et~al.~\cite{finegan2018improving} and Zhong et~al.~\cite{zhong2020semantic} refined evaluation methodology and warned that string match underestimates equivalence and that a single test instance can miss intent divergence, a concern our trap criterion makes operational. SParC~\cite{yu2019sparc} and CoSQL~\cite{yu2019cosql} stress multi-turn context; KaggleDBQA~\cite{lee2021kaggledbqa} and EHRSQL~\cite{lee2022ehrsql} move toward realistic domain schemas. BEAVER~\cite{chen2024beaver} and Spider~2.0 document the drop on enterprise warehouses. Robustness suites~\cite{gan2021towards,chang2023dr} probe paraphrase and schema perturbation, which is complementary to the scale perturbation of \autoref{sec:eval-scale}. None of these targets read-only admission, plan safety, or interference with writers.
+
+\textbf{Schema linking and structured decoding.} IRNet~\cite{guo2019irnet} and RAT-SQL~\cite{wang2020ratsql} introduced relation-aware schema encoding; global reasoning over database structure~\cite{bogin2019global} and editing-based generation~\cite{zhang2019editing} extended linking to conversational settings; TranX~\cite{yin2018tranx} generalized AST decoding; BRIDGE~\cite{lin2020bridge}, IGSQL~\cite{cai2020igsql}, LGESQL~\cite{cao2021lgesql}, SmBoP~\cite{rubin2021smbop}, ShadowGNN~\cite{chen2021shadowgnn}, S2SQL~\cite{hui2022s2sql}, and RESDSQL~\cite{li2023resdsql} refine encoders and ranking; PICARD~\cite{scholak2021picard} constrains decoding to valid SQL; UnifiedSKG~\cite{xie2022unifiedskg} unifies structured grounding tasks. This family links schema elements \emph{inside} the model over the full presented schema. LLM-era pipelines such as CHESS~\cite{talaei2024chess} select schema elements with retrieval and model calls; CRUSH4SQL~\cite{kothyari2023crush4sql} and JAR~\cite{chen2024jar} retrieve table sets collectively and join-aware, and DBCopilot~\cite{wang2025dbcopilot} trains a router over massive multi-database catalogs. Long-context prompting~\cite{chung2025longcontext} takes the opposite position, giving a strong model the whole schema; our B0 is that design point. DRL's router is deterministic, makes no model calls, and is evaluated against lexical top-$k$ and an oracle on identical questions; our results show that such a router is only as good as its recall, which motivates the recall-oriented retrieval these systems use.
+
+\textbf{Prompting and fine-tuning.} DIN-SQL~\cite{pourreza2023dinsql}, DAIL-SQL~\cite{gao2023dail}, and divide-and-conquer prompting~\cite{liu2023divide} decompose questions and select demonstrations; CodeS~\cite{li2024codes} fine-tunes open models. DRL does not compete on prompting: it bounds a generator's input and gates its output, and any of these generators can sit inside it.
+
+\textbf{Surveys and industry middleware.} Surveys~\cite{affolter2019comparative,katsogiannis2023deep} identify enterprise gaps (schema complexity, ambiguity, trust) and note that inconsistent linking assumptions and harnesses make reported accuracies hard to compare (\autoref{sec:lessons}). Commercial stacks retrieve schema by vector similarity and rarely report admission or plan metrics.
+
+\textbf{Query plans as admission criteria.} Classical optimization analyzes plans of queries assumed correct. DRL uses the plan as an \emph{admission} input for generated SQL, and our measurements show that this is a policy decision whose cost (rejected correct answers) must be reported alongside its benefit.
+
+\begin{table}[t]
+\caption{DRL relative to related system families. Ctx: hard context bound outside the model; Adm: read-only admission; Plan: plan gate; Div: divergence screening; Paired: paired evaluation against full-schema and oracle contexts. $\sim$: partial.}
+\label{tab:comparison}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+System family & Ctx & Adm & Plan & Div & Paired\\
+\midrule
+Schema-linking encoders~\cite{wang2020ratsql,cao2021lgesql,li2023resdsql} & $\sim$ & -- & -- & -- & --\\
+Constrained decoding~\cite{scholak2021picard} & -- & $\sim$ & -- & -- & --\\
+Prompting/decomposition~\cite{pourreza2023dinsql,gao2023dail} & $\sim$ & -- & -- & -- & --\\
+LLM schema retrieval~\cite{talaei2024chess} & \checkmark & -- & -- & -- & $\sim$\\
+\textbf{DRL (this paper)} & \checkmark & \checkmark & \checkmark & $\sim$ & \checkmark\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\autoref{tab:comparison} summarizes the positioning. Its purpose is narrow: no family in it targets the conjunction of bounded context, admission, and plan policy with a paired measurement of what bounding costs. We mark DRL's divergence screening as partial because \SDop{} is a screening signal with 21.7\% precision. Schema-linking and decomposition methods were designed for Spider-scale schemas, where hard caps and plan safety are out of scope by design.
+
+% =============================================================================
+\section{Threat Model and Deployment}
+\label{sec:deploy}
+DRL assumes an untrusted generator and a trusted catalog, parser, and plan verifier. Natural-language inputs, accidental or adversarial, may try to elicit DDL or DML, cross-schema access, locking reads, or full scans of hot relations. DRL enforces (i)~fail-closed read-only admission, (ii)~execution in a read-only transaction with statement and lock timeouts under a \texttt{SELECT}-only role, (iii)~a hard $|V_q|\le k$ context bound, and (iv)~an optional plan gate on hot relations.
+
+\textbf{Attack surface.} We distinguish three caller classes. (1)~\emph{Accidental over-broad queries}, such as ``all customer records'' against a hot table: the plan gate can reject or flag the resulting full scan before it reaches a pool shared with writers, regardless of whether the SQL answers the question. (2)~\emph{Prompt-injected writes}, such as an input that elicits \texttt{DROP TABLE} or a data-modifying CTE: admission rejects them even if the injection succeeds in the model, and the read-only transaction and role reject them again if admission had a bug. (3)~\emph{Credential-scoped exfiltration} by a caller whose database credentials are broader than the interface's intended scope: DRL provides no defense here by design. The router bounds what the \emph{model sees}, not what the connection may \emph{read}; ``the model only saw five tables'' does not mean ``the query can only touch five tables''. Authorization belongs to the database's privilege model (row-level security, view-scoped roles).
+
+\textbf{Deployment sketch.} DRL runs as a sidecar or gateway in front of connection pools shared with OLTP writers. Per request: route, prompt with $\mathcal{S}(V_q)$, generate, extract one statement, admit and type, apply the declared NULL policy, \texttt{EXPLAIN} and gate, execute read-only, or send one structured repair turn. The deterministic stages add well under 5\,ms per request; the model call dominates. Extraction and sanitizing sit on the correctness path (\autoref{sec:lessons}) and should be versioned and tested like the router.
+
+\textbf{Release gating.} The suite can gate middleware releases independently of the model: router covering and join-safe rates, router p95 latency, admission verdicts on gold and adversarial queries, plan-gate verdicts on gold SQL, and extraction of a fixed set of known-correct outputs must not regress.
+
+% =============================================================================
+\section{Threats to Validity and Limitations}
+\label{sec:threats}
+\textbf{Internal validity.} The commercial run uses one model and one sampling draw per question with provider-default sampling; McNemar tests capture sampling over questions but not over repeated draws, so small differences such as B3's +0.8 may not replicate. The temperature-0 Qwen2.5-14B and 7B runs (\autoref{sec:eval-open}) reproduce the routing pattern with two more models.
+
+\textbf{External validity.} The six schemas are synthetic but built to exhibit enterprise properties; their namespace reuse and hub structure are design parameters of the suite, not measurements of an external population of catalogs, and the suite was authored by one researcher. BIRD dev, a 951-table BIRD+Spider merge, and BEAVER serve as external checks. Providers may update weights behind stable model names; we release raw responses with timestamps.
+
+\textbf{Construct validity.} EX both over- and under-estimates correctness: it accepts answers that are right on one instance for the wrong reason (the motivation for \SDop{} and traps), and it rejects answers with extra or reordered columns. We apply a tie-tolerant comparison only to the 34 gold queries with boundary ties and report its uses. Covering and join-safety are measured against the tables in the gold SQL, so a question answerable from a different but equivalent table set counts as non-covering. Plan verdicts come from static \texttt{EXPLAIN} on a freshly seeded, single-tenant database; a cost-based planner may choose differently under concurrent load or other statistics, so they describe plan shape, not latency.
+
+\textbf{Limitations.} The router is lexical with a degree tie-break; it has no semantic signal and a weak fallback. The repair loop has one turn and cannot widen the context. Typing does not check literal types. The emitter's SQL Server mappings are unvalidated. The trap manifest leaves 326 of 396 items untested, and \texttt{CONNECT BY} traps have no counterpart in the suite. We do not address write-path NL2SQL. The MySQL gate is measured on translated SQL; the writer study is two hosts with five repeats; EX vs.\ $N$ is one 7B model and seed; the plan gate has no human audit; and BEAVER EX is near the floor for both open models.
+
+% =============================================================================
+\section{Artifact Availability}
+\label{sec:artifact}
+The artifact (URL in the header) contains the DDL and deterministic seed scripts for all six schemas, the 1,000-question suite with gold SQL for PostgreSQL and MySQL, the hint files, the trap manifest, the DRL modules (router, admission, RAST typing, NULL policy, plan gate, pipeline), the paired runner with batch and local back-ends, all analysis and figure scripts, every raw model response with its prompt hash, and every result file behind a number in this paper. The modules ship with 170 unit and integration tests, including fake-model end-to-end runs of the paired runner against live PostgreSQL and MySQL-compatible servers. The commercial batches cost US\$17.64 in total (main run \$13.66, $k{=}10$ follow-up \$3.96, hint-free repair turn \$0.02). The frozen predictions of the earlier version are included, unchanged, so that every correction in \autoref{tab:corrections} can be audited.
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+DRL bounds what the model sees, refuses what must not run, and makes plan policy explicit, all deterministically. Our paired evaluation supports three narrow claims. First, bounding is cheap in accuracy when it covers: hint-free routing at $k{=}10$ with admission and one repair turn uses a tenth of the schema tokens and is statistically indistinguishable from the full catalog for Qwen2.5-14B and 7B, and 1.6 points below it for \texttt{claude-sonnet-5-5}. Second, the checks pay for themselves: admission plus repair adds 1.3 to 2.1 points over routing alone for the open-weight models (0.4 for \texttt{claude-sonnet-5-5}), adds 1.3 to 1.8 points on top of dense and hybrid retrievers as well, raises the executed share of routed queries to 93.5--100\%, and rejects no correct answer for two of three models. Third, the remaining limit is recall at a fixed budget, but more coverage is not automatically more accuracy: dense seeds with FK closure cover 95.6\% of suite questions without beating the lexical router, colliding table names cost a small model 8.5 points, and on BEAVER's abbreviated names lexical seeds fail outright, so dense seeding is the next step. A hot-table plan gate is a workload policy whose cost must be measured per deployment.
+
+%\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+% =============================================================================
+\appendix
+\section{Prompt}
+\label{app:prompt}
+Every condition uses this template (version \texttt{drl-v20-prompt-1}); only \texttt{\{SCHEMA\}} differs between conditions. On BIRD the dialect line is the SQLite one and the evidence string is appended when used. The repair turn sends: ``The previous SQL was rejected by the middleware: \{reason\}. Return a corrected single SELECT statement in one sql fenced block. No prose.''
+\begin{lstlisting}
+[system]
+You are a PostgreSQL SQL generator.
+Return exactly ONE runnable SELECT or WITH ... SELECT statement in a
+single ```sql fenced block.
+Use ONLY tables and columns from the schema below. No DDL/DML. No prose.
+Qualify column names with table aliases in joins.
+PostgreSQL rules: use LIMIT n (not FETCH FIRST), EXCEPT (not MINUS),
+COALESCE(x,y) (not NVL), CASE WHEN (not DECODE), STRING_AGG(col, sep
+ORDER BY ...) (not LISTAGG), EXTRACT(YEAR FROM col) for date parts,
+WITH RECURSIVE for hierarchies (not CONNECT BY).
+
+Schema:
+{SCHEMA}            -- one "table(col, ...)" line per relation
+[user]
+{QUESTION}
+
+Return only the SQL statement.
+\end{lstlisting}
+
+\section{RAST Typing Rules}
+\label{app:rast}
+Each RAST node $\tau$ has an output schema $\mathrm{sch}(\tau)$, a list of (column, nullability) pairs:
+\begin{gather*}
+\mathrm{sch}(\mathrm{Scan}(t)) = \mathrm{Attr}(t),\\
+\mathrm{sch}(\mathrm{Filter}(\tau,p)) = \mathrm{sch}(\mathrm{Sort}(\tau,\vec a,o)) = \mathrm{sch}(\tau),\\
+\mathrm{sch}(\mathrm{Join}(\tau_1,\tau_2,\theta)) = \mathrm{sch}(\tau_1)\cup\mathrm{sch}(\tau_2),\\
+\mathrm{sch}(\mathrm{Project}(\tau,\vec a)) = \{a\in\vec a\},\quad \mathrm{sch}(\mathrm{Agg}(\tau,g,\vec a)) = g\cup\{a\in\vec a\}
+\end{gather*}
+(T1) Every column referenced in $p$, $\theta$, $\vec a$, or a sort key must resolve in the schema of the node's scope: its own inputs, CTEs in scope, derived tables, and, for correlated subqueries, enclosing scopes; \texttt{SELECT}-list aliases resolve in \texttt{ORDER BY}. Unqualified names that resolve in more than one input are ambiguous and fail. (T2) In $\mathrm{Project}(\mathrm{Agg}(\dots))$ every non-aggregated column must appear in $g$, checked per scope. Nullability is threaded from the catalog's declarations through $\mathrm{sch}(\cdot)$, which lets a NULL policy apply only to columns that can be NULL. The earlier implementation accepted any column that existed \emph{anywhere} in the catalog; the current one uses SQLGlot's qualification and is tested on scope cases (CTEs, derived tables, correlated references, ambiguity). On the suite it raises no false positive on the 1,000 gold queries, and on B2's outputs it produced the 6 typing rejections of \autoref{sec:eval-admit}.
+
+\end{document}

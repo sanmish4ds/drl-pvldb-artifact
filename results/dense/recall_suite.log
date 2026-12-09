@@ -1,0 +1,27 @@
+{
+ "dense": {
+  "all_gold_recall@10": 0.933,
+  "join_safe": 0.899,
+  "ctx_tokens_mean": 218.057
+ },
+ "hybrid": {
+  "all_gold_recall@10": 0.899,
+  "join_safe": 0.869,
+  "ctx_tokens_mean": 212.951
+ },
+ "bm25": {
+  "all_gold_recall@10": 0.84,
+  "join_safe": 0.811,
+  "ctx_tokens_mean": 211.284
+ },
+ "drl_nh": {
+  "all_gold_recall@10": 0.893,
+  "join_safe": 0.878,
+  "ctx_tokens_mean": 172.139
+ },
+ "drld": {
+  "all_gold_recall@10": 0.956,
+  "join_safe": 0.93,
+  "ctx_tokens_mean": 219.997
+ }
+}

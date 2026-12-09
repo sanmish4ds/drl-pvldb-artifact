@@ -1,0 +1,14 @@
+records.jsonl
+B2NH   EX 20.6 cov 60.4 exec 45.2 ctx 343 (answered 500)
+DENSE  EX 22.8 cov 71.6 exec 43.2 ctx 438 (answered 500)
+DRLD   EX 22.4 cov 79.6 exec 47.0 ctx 381 (answered 500)
+HYB    EX 20.8 cov 70.0 exec 47.6 ctx 345 (answered 500)
+B0     EX 13.2 cov 100.0 exec 25.4 ctx 21668 (answered 500)
+  B2NH vs B0: +7.4 [+3.6,+11.4] p=0.0003
+  DENSE vs B0: +9.6 [+5.6,+13.6] p=6.6e-06
+  HYB vs B0: +7.6 [+3.8,+11.6] p=0.00021
+  DRLD vs B0: +9.2 [+5.2,+13.2] p=1.6e-05
+  DENSE vs B2NH: +2.2 [-2.0,+6.4] p=0.34
+  HYB vs B2NH: +0.2 [-3.8,+4.4] p=1
+  DRLD vs B2NH: +1.8 [-2.2,+5.8] p=0.44
+  DRLD vs DENSE: -0.4 [-3.6,+3.0] p=0.91

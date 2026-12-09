@@ -1,0 +1,56 @@
+{
+ "dw": {
+  "n": 5787,
+  "dbs": [
+   "dw"
+  ],
+  "gold_tables_mean": 3.74,
+  "gold_tables_max": 6,
+  "categories": {
+   "domain-specific complex query": 2572,
+   "complex query": 2572,
+   "domain-specific query": 643
+  },
+  "distinct_gold_tables": 54
+ },
+ "nova": {
+  "n": 1053,
+  "dbs": [
+   "nova"
+  ],
+  "gold_tables_mean": 3.12,
+  "gold_tables_max": 5,
+  "categories": {
+   "complex query": 468,
+   "domain-specific complex query": 468,
+   "domain-specific query": 117
+  },
+  "distinct_gold_tables": 11
+ },
+ "neutron": {
+  "n": 1017,
+  "dbs": [
+   "neutron"
+  ],
+  "gold_tables_mean": 2.68,
+  "gold_tables_max": 5,
+  "categories": {
+   "complex query": 452,
+   "domain-specific complex query": 452,
+   "domain-specific query": 113
+  },
+  "distinct_gold_tables": 23
+ },
+ "dw_real": {
+  "n": 121,
+  "dbs": [
+   "dw"
+  ],
+  "gold_tables_mean": 3.93,
+  "gold_tables_max": 7,
+  "categories": {
+   "real": 121
+  },
+  "distinct_gold_tables": 62
+ }
+}

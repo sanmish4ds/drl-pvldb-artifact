@@ -1,0 +1,120 @@
+{
+ "max_table_rows": {
+  "SALES_ORDER": 15000,
+  "UNIVERSITY": 3000,
+  "PORTFOLIO_MGMT": 20000,
+  "HEALTHCARE": 15000,
+  "CORE_BANKING": 50000,
+  "INSURANCE": 8000
+ },
+ "thresholds": {
+  "5000": {
+   "gold": {
+    "checked": 1000,
+    "unsafe": 416,
+    "unsafe_rate": 0.416,
+    "unsafe_and_correct": 416
+   },
+   "B0": {
+    "checked": 984,
+    "unsafe": 424,
+    "unsafe_rate": 0.43089430894308944,
+    "unsafe_and_correct": 209
+   },
+   "B2": {
+    "checked": 965,
+    "unsafe": 430,
+    "unsafe_rate": 0.44559585492227977,
+    "unsafe_and_correct": 202
+   },
+   "B3": {
+    "checked": 999,
+    "unsafe": 434,
+    "unsafe_rate": 0.4344344344344344,
+    "unsafe_and_correct": 203
+   },
+   "n_hot_tables": 9
+  },
+  "10000": {
+   "gold": {
+    "checked": 1000,
+    "unsafe": 224,
+    "unsafe_rate": 0.224,
+    "unsafe_and_correct": 224
+   },
+   "B0": {
+    "checked": 984,
+    "unsafe": 234,
+    "unsafe_rate": 0.23780487804878048,
+    "unsafe_and_correct": 106
+   },
+   "B2": {
+    "checked": 965,
+    "unsafe": 222,
+    "unsafe_rate": 0.23005181347150258,
+    "unsafe_and_correct": 99
+   },
+   "B3": {
+    "checked": 999,
+    "unsafe": 222,
+    "unsafe_rate": 0.2222222222222222,
+    "unsafe_and_correct": 99
+   },
+   "n_hot_tables": 5
+  },
+  "20000": {
+   "gold": {
+    "checked": 1000,
+    "unsafe": 134,
+    "unsafe_rate": 0.134,
+    "unsafe_and_correct": 134
+   },
+   "B0": {
+    "checked": 984,
+    "unsafe": 140,
+    "unsafe_rate": 0.14227642276422764,
+    "unsafe_and_correct": 67
+   },
+   "B2": {
+    "checked": 965,
+    "unsafe": 134,
+    "unsafe_rate": 0.138860103626943,
+    "unsafe_and_correct": 60
+   },
+   "B3": {
+    "checked": 999,
+    "unsafe": 134,
+    "unsafe_rate": 0.13413413413413414,
+    "unsafe_and_correct": 60
+   },
+   "n_hot_tables": 2
+  },
+  "40000": {
+   "gold": {
+    "checked": 1000,
+    "unsafe": 89,
+    "unsafe_rate": 0.089,
+    "unsafe_and_correct": 89
+   },
+   "B0": {
+    "checked": 984,
+    "unsafe": 88,
+    "unsafe_rate": 0.08943089430894309,
+    "unsafe_and_correct": 36
+   },
+   "B2": {
+    "checked": 965,
+    "unsafe": 91,
+    "unsafe_rate": 0.09430051813471503,
+    "unsafe_and_correct": 33
+   },
+   "B3": {
+    "checked": 999,
+    "unsafe": 91,
+    "unsafe_rate": 0.09109109109109109,
+    "unsafe_and_correct": 33
+   },
+   "n_hot_tables": 1
+  }
+ }
+}

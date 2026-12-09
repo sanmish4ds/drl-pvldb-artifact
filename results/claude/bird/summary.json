@@ -1,0 +1,57 @@
+{
+ "B0": {
+  "n": 1534,
+  "ex": 0.6531942633637549,
+  "outcomes": {
+   "delivered_correct": 1002,
+   "delivered_incorrect": 528,
+   "gold_error": 2,
+   "unparseable": 2
+  },
+  "invalid_column": 0,
+  "ex_by_difficulty": {
+   "simple": 0.7037837837837838,
+   "moderate": 0.5732758620689655,
+   "challenging": 0.5862068965517241
+  },
+  "input_tokens": 994167,
+  "output_tokens": 155910
+ },
+ "B2": {
+  "n": 1534,
+  "ex": 0.6251629726205997,
+  "outcomes": {
+   "delivered_correct": 959,
+   "delivered_incorrect": 565,
+   "exec_error": 5,
+   "unparseable": 3,
+   "gold_error": 2
+  },
+  "invalid_column": 3,
+  "ex_by_difficulty": {
+   "simple": 0.68,
+   "moderate": 0.5474137931034483,
+   "challenging": 0.5241379310344828
+  },
+  "input_tokens": 841364,
+  "output_tokens": 160021
+ },
+ "ORACLE": {
+  "n": 1534,
+  "ex": 0.6694915254237288,
+  "outcomes": {
+   "delivered_correct": 1027,
+   "delivered_incorrect": 501,
+   "unparseable": 4,
+   "gold_error": 2
+  },
+  "invalid_column": 0,
+  "ex_by_difficulty": {
+   "simple": 0.7178378378378378,
+   "moderate": 0.5991379310344828,
+   "challenging": 0.5862068965517241
+  },
+  "input_tokens": 639067,
+  "output_tokens": 157289
+ }
+}

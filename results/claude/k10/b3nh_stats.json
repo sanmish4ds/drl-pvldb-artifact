@@ -1,0 +1,79 @@
+{
+ "per_setup": {
+  "B3NH@10": {
+   "n": 1000,
+   "ex": 0.531,
+   "wilson95": [
+    0.5000096789361564,
+    0.5617530533514874
+   ],
+   "exec": 1.0,
+   "outcomes": {
+    "delivered_correct": 531,
+    "delivered_incorrect": 469
+   },
+   "first_attempt_stages": {
+    "executed": 982,
+    "exec_error": 15,
+    "rejected": 2,
+    "unparseable": 1
+   },
+   "first_attempt_rejected": [
+    "t1a-0078",
+    "t1a-0134"
+   ],
+   "rejected_were_correct_in_B2NH@10": [],
+   "repair_turns": 18,
+   "repaired_now_correct": 4,
+   "covering": 0.893,
+   "ex_cov": 0.5722284434490481,
+   "ex_noncov": 0.18691588785046728,
+   "ctx_tokens_mean": 172.139,
+   "join_safe": 0.878,
+   "input_tokens_api_total": 585596,
+   "input_tokens_api_B2NH@10": 573363
+  }
+ },
+ "paired": {
+  "B3NH@10 vs B0": {
+   "delta": -0.016,
+   "boot95": [
+    -0.03,
+    -0.002
+   ],
+   "B0_only": 33,
+   "B3NH@10_only": 17,
+   "mcnemar_p": 0.032839137564268955
+  },
+  "B3NH@10 vs B2NH@10": {
+   "delta": 0.004,
+   "boot95": [
+    0.001,
+    0.008
+   ],
+   "B2NH@10_only": 0,
+   "B3NH@10_only": 4,
+   "mcnemar_p": 0.125
+  },
+  "B3NH@10 vs B3@10": {
+   "delta": 0.038,
+   "boot95": [
+    0.021,
+    0.055
+   ],
+   "B3@10_only": 18,
+   "B3NH@10_only": 56,
+   "mcnemar_p": 1.109114621055738e-05
+  },
+  "B3NH@10 vs ORACLE": {
+   "delta": -0.052,
+   "boot95": [
+    -0.069,
+    -0.035
+   ],
+   "ORACLE_only": 65,
+   "B3NH@10_only": 13,
+   "mcnemar_p": 1.8077031054085966e-09
+  }
+ }
+}

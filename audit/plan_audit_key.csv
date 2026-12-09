@@ -1,0 +1,101 @@
+item_id,gate_verdict_r5000,hot_relations_full_scanned,answer_correct,source
+PA068,PASS,,True,gold
+PA038,PASS,,True,B3
+PA043,FLAGGED (full scan of hot relation),diagnoses,True,B3
+PA019,PASS,,True,B2
+PA089,FLAGGED (full scan of hot relation),transactions,False,B3
+PA023,PASS,,True,B0
+PA011,FLAGGED (full scan of hot relation),positions,True,gold
+PA050,PASS,,False,B3
+PA056,PASS,,True,B0
+PA033,PASS,,True,B3
+PA069,FLAGGED (full scan of hot relation),orders,True,B2
+PA063,FLAGGED (full scan of hot relation),orders,True,B0
+PA027,FLAGGED (full scan of hot relation),orders,True,B0
+PA005,PASS,,False,B3
+PA092,FLAGGED (full scan of hot relation),order_lines,False,B0
+PA084,PASS,,False,B2
+PA031,PASS,,True,B0
+PA040,FLAGGED (full scan of hot relation),orders,False,B3
+PA059,FLAGGED (full scan of hot relation),order_lines,True,gold
+PA035,PASS,,False,B2
+PA012,PASS,,True,B3
+PA021,FLAGGED (full scan of hot relation),orders,True,gold
+PA030,PASS,,False,B0
+PA020,FLAGGED (full scan of hot relation),transactions,True,gold
+PA009,FLAGGED (full scan of hot relation),transactions,False,B0
+PA054,PASS,,False,B2
+PA007,PASS,,False,B3
+PA004,FLAGGED (full scan of hot relation),transactions,True,B0
+PA032,PASS,,False,B2
+PA053,PASS,,True,B0
+PA052,PASS,,True,B0
+PA025,PASS,,False,B2
+PA048,FLAGGED (full scan of hot relation),orders,True,B2
+PA026,PASS,,False,B0
+PA014,FLAGGED (full scan of hot relation),claims,True,B2
+PA070,PASS,,True,gold
+PA049,FLAGGED (full scan of hot relation),transactions,True,B3
+PA034,FLAGGED (full scan of hot relation),positions,False,B0
+PA065,PASS,,False,B3
+PA080,FLAGGED (full scan of hot relation),transactions,False,B0
+PA067,FLAGGED (full scan of hot relation),positions,True,gold
+PA093,FLAGGED (full scan of hot relation),transactions,True,B3
+PA044,PASS,,False,B3
+PA074,FLAGGED (full scan of hot relation),orders,True,B2
+PA081,FLAGGED (full scan of hot relation),transactions,True,B0
+PA073,PASS,,False,B2
+PA047,FLAGGED (full scan of hot relation),order_lines;orders,False,B0
+PA075,PASS,,True,B2
+PA082,FLAGGED (full scan of hot relation),encounters,True,B2
+PA001,PASS,,True,gold
+PA077,PASS,,False,B3
+PA061,PASS,,True,gold
+PA055,PASS,,True,B0
+PA099,FLAGGED (full scan of hot relation),transactions,False,B3
+PA076,FLAGGED (full scan of hot relation),orders,True,B0
+PA051,FLAGGED (full scan of hot relation),transactions,False,B2
+PA100,FLAGGED (full scan of hot relation),transactions,True,gold
+PA090,FLAGGED (full scan of hot relation),claims,True,B0
+PA072,PASS,,True,gold
+PA046,FLAGGED (full scan of hot relation),orders,True,gold
+PA066,PASS,,False,B2
+PA010,FLAGGED (full scan of hot relation),order_lines;orders,True,B3
+PA024,FLAGGED (full scan of hot relation),orders,True,B3
+PA036,PASS,,True,gold
+PA096,FLAGGED (full scan of hot relation),transactions,True,gold
+PA037,FLAGGED (full scan of hot relation),transactions,True,gold
+PA041,FLAGGED (full scan of hot relation),transactions,False,B0
+PA039,PASS,,True,B0
+PA017,PASS,,True,B0
+PA022,PASS,,True,gold
+PA060,FLAGGED (full scan of hot relation),orders,False,B2
+PA016,PASS,,False,B3
+PA062,FLAGGED (full scan of hot relation),order_lines,False,B0
+PA018,FLAGGED (full scan of hot relation),transactions,True,gold
+PA058,PASS,,True,gold
+PA079,PASS,,True,B3
+PA085,PASS,,False,B0
+PA094,FLAGGED (full scan of hot relation),orders,True,B2
+PA078,PASS,,True,B0
+PA087,FLAGGED (full scan of hot relation),encounters,False,B3
+PA028,PASS,,True,B0
+PA045,PASS,,False,B2
+PA095,FLAGGED (full scan of hot relation),transactions,False,B2
+PA083,PASS,,True,gold
+PA086,PASS,,True,gold
+PA002,PASS,,True,B0
+PA064,FLAGGED (full scan of hot relation),encounters,True,B3
+PA006,FLAGGED (full scan of hot relation),transactions,True,B3
+PA029,PASS,,True,gold
+PA042,PASS,,True,gold
+PA057,PASS,,True,B0
+PA071,FLAGGED (full scan of hot relation),encounters,True,gold
+PA003,FLAGGED (full scan of hot relation),transactions,False,B2
+PA013,PASS,,False,B3
+PA015,FLAGGED (full scan of hot relation),orders,True,gold
+PA097,FLAGGED (full scan of hot relation),encounters,True,gold
+PA008,PASS,,True,B3
+PA091,FLAGGED (full scan of hot relation),encounters,True,B2
+PA098,FLAGGED (full scan of hot relation),encounters,True,B3
+PA088,FLAGGED (full scan of hot relation),transactions,True,B2

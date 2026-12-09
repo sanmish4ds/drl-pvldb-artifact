@@ -1,0 +1,525 @@
+{
+ "engine": "MySQL 9.7.1 (Mac mini), EXPLAIN FORMAT=JSON inside START TRANSACTION READ ONLY, same path as scripts/mysql_plan_gate.py",
+ "gold_source": "suite mysql_gold_sql (verification_suite_1000_mysql.json); NOT SQLGlot output; the suite's own MySQL validation_stats already lists fail=71",
+ "n_gold": 946,
+ "n_failed": 71,
+ "by_cause": {
+  "unaliased_derived_table (ER 1248; legal in PostgreSQL 16+/Oracle 23ai, not MySQL)": 49,
+  "FETCH FIRST n ROWS ONLY (ER 1064; SQL:2008 row limiting, MySQL needs LIMIT)": 18,
+  "TO_CHAR(date, fmt) (ER 1305; Oracle/PostgreSQL function, no MySQL builtin)": 4
+ },
+ "by_cause_and_origin": {
+  "unaliased_derived_table | mysql_gold identical to generic gold": 28,
+  "unaliased_derived_table | mysql-specific rewrite still invalid": 21,
+  "FETCH | mysql-specific rewrite still invalid": 13,
+  "FETCH | mysql_gold identical to generic gold": 5,
+  "TO_CHAR(date, | mysql-specific rewrite still invalid": 4
+ },
+ "by_schema": {
+  "SALES_ORDER": 22,
+  "PORTFOLIO_MGMT": 15,
+  "HEALTHCARE": 12,
+  "CORE_BANKING": 15,
+  "INSURANCE": 7
+ },
+ "mariadb_11_8_box_failures": 52,
+ "items": [
+  {
+   "qid": "t1a-005",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-023",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0078",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0085",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0104",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0146",
+   "schema": "SALES_ORDER",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t1a-0125",
+   "schema": "SALES_ORDER",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t1a-0176",
+   "schema": "SALES_ORDER",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t1a-0150",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0182",
+   "schema": "SALES_ORDER",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t1a-0187",
+   "schema": "SALES_ORDER",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": true,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 40 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t1a-0191",
+   "schema": "SALES_ORDER",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t1a-0184",
+   "schema": "SALES_ORDER",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t1a-0186",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0193",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0218",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0221",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0223",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0234",
+   "schema": "SALES_ORDER",
+   "cause": "TO_CHAR(date,",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1305, 'FUNCTION sales_order.TO_CHAR does not exist')"
+  },
+  {
+   "qid": "t1a-0238",
+   "schema": "SALES_ORDER",
+   "cause": "TO_CHAR(date,",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1305, 'FUNCTION sales_order.TO_CHAR does not exist')"
+  },
+  {
+   "qid": "t1a-0269",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t1a-0270",
+   "schema": "SALES_ORDER",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2a-057",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2a-113",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-018",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-021",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-036",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-064",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-069",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-071",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-106",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-107",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-108",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-109",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-110",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2b-112",
+   "schema": "HEALTHCARE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2a-0060",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "TO_CHAR(date,",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1305, 'FUNCTION portfolio_mgmt.TO_CHAR does not exist')"
+  },
+  {
+   "qid": "t2a-0053",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": true,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t2a-0062",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2a-0059",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2a-0067",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": true,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t2a-0068",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": true,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t2a-0066",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": true,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t2a-0079",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2a-0080",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t2a-0081",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 40 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t2a-0136",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t2a-0143",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 40 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t2a-0145",
+   "schema": "PORTFOLIO_MGMT",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t3a-015",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-075",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-076",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-077",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-078",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-110",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-113",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-114",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3b-080",
+   "schema": "INSURANCE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3b-081",
+   "schema": "INSURANCE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3b-082",
+   "schema": "INSURANCE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3b-083",
+   "schema": "INSURANCE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3b-115",
+   "schema": "INSURANCE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3b-116",
+   "schema": "INSURANCE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3b-119",
+   "schema": "INSURANCE",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-0270",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-0342",
+   "schema": "CORE_BANKING",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t3a-0358",
+   "schema": "CORE_BANKING",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 30 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t3a-0359",
+   "schema": "CORE_BANKING",
+   "cause": "FETCH",
+   "mysql_gold_is_generic_gold": false,
+   "err": "ProgrammingError: (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FETCH FIRST 7 ROWS ONLY' at line 1\")"
+  },
+  {
+   "qid": "t3a-0377",
+   "schema": "CORE_BANKING",
+   "cause": "TO_CHAR(date,",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1305, 'FUNCTION core_banking.TO_CHAR does not exist')"
+  },
+  {
+   "qid": "t3a-0244",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": true,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  },
+  {
+   "qid": "t3a-0245",
+   "schema": "CORE_BANKING",
+   "cause": "unaliased_derived_table",
+   "mysql_gold_is_generic_gold": false,
+   "err": "OperationalError: (1248, 'Every derived table must have its own alias')"
+  }
+ ]
+}

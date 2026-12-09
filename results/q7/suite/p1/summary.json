@@ -1,0 +1,95 @@
+{
+  "B0": {
+    "n": 1000,
+    "outcomes": {
+      "unparseable": 8,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 137,
+      "delivered_incorrect": 386,
+      "delivered_correct": 469,
+      "gold_error": 0
+    },
+    "ex": 0.469,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 68,
+    "invalid_table": 11,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 68,
+    "mean_input_tokens_api": 1909.338,
+    "mean_output_tokens_api": 46.368,
+    "mean_input_tokens_o200k": 1907.925,
+    "mean_context_tokens_o200k": 1754.693,
+    "route": {
+      "gold_table_recall_mean": 1.0,
+      "all_gold_tables": 1.0,
+      "join_cols_retained": 1.0,
+      "join_safe": 0.964,
+      "minimal": 0.0
+    }
+  },
+  "B2": {
+    "n": 1000,
+    "outcomes": {
+      "unparseable": 6,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 140,
+      "delivered_incorrect": 408,
+      "delivered_correct": 446,
+      "gold_error": 0
+    },
+    "ex": 0.446,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 73,
+    "invalid_table": 9,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 73,
+    "mean_input_tokens_api": 379.196,
+    "mean_output_tokens_api": 46.613,
+    "mean_input_tokens_o200k": 367.945,
+    "mean_context_tokens_o200k": 214.713,
+    "route": {
+      "gold_table_recall_mean": 0.8839,
+      "all_gold_tables": 0.834,
+      "join_cols_retained": 0.7988571428571428,
+      "join_safe": 0.808,
+      "minimal": 0.0
+    }
+  },
+  "B2NH": {
+    "n": 1000,
+    "outcomes": {
+      "unparseable": 5,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 127,
+      "delivered_incorrect": 406,
+      "delivered_correct": 462,
+      "gold_error": 0
+    },
+    "ex": 0.462,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 50,
+    "invalid_table": 21,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 50,
+    "mean_input_tokens_api": 336.234,
+    "mean_output_tokens_api": 46.692,
+    "mean_input_tokens_o200k": 325.371,
+    "mean_context_tokens_o200k": 172.139,
+    "route": {
+      "gold_table_recall_mean": 0.9363666666666667,
+      "all_gold_tables": 0.893,
+      "join_cols_retained": 0.888,
+      "join_safe": 0.878,
+      "minimal": 0.008
+    }
+  }
+}

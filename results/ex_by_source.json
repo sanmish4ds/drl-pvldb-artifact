@@ -1,0 +1,232 @@
+{
+ "claude-sonnet-5-5": {
+  "B0": {
+   "all": {
+    "n": 1000,
+    "ex": 54.7
+   },
+   "human": {
+    "n": 519,
+    "ex": 71.1
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 37.0
+   }
+  },
+  "Oracle": {
+   "all": {
+    "n": 1000,
+    "ex": 58.3,
+    "delta": 3.6,
+    "cond_only": 39,
+    "b0_only": 3,
+    "p": 0.0
+   },
+   "human": {
+    "n": 519,
+    "ex": 75.0,
+    "delta": 3.9,
+    "cond_only": 21,
+    "b0_only": 1,
+    "p": 0.0
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 40.3,
+    "delta": 3.3,
+    "cond_only": 18,
+    "b0_only": 2,
+    "p": 0.0004
+   }
+  },
+  "B2NH@10": {
+   "all": {
+    "n": 1000,
+    "ex": 52.7,
+    "delta": -2.0,
+    "cond_only": 13,
+    "b0_only": 33,
+    "p": 0.0045
+   },
+   "human": {
+    "n": 519,
+    "ex": 66.9,
+    "delta": -4.2,
+    "cond_only": 5,
+    "b0_only": 27,
+    "p": 0.0001
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 37.4,
+    "delta": 0.4,
+    "cond_only": 8,
+    "b0_only": 6,
+    "p": 0.7905
+   }
+  },
+  "B3NH@10": {
+   "all": {
+    "n": 1000,
+    "ex": 53.1,
+    "delta": -1.6,
+    "cond_only": 17,
+    "b0_only": 33,
+    "p": 0.0328
+   },
+   "human": {
+    "n": 519,
+    "ex": 67.1,
+    "delta": -4.0,
+    "cond_only": 6,
+    "b0_only": 27,
+    "p": 0.0003
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 38.0,
+    "delta": 1.0,
+    "cond_only": 11,
+    "b0_only": 6,
+    "p": 0.3323
+   }
+  }
+ },
+ "qwen2.5-14b": {
+  "B0": {
+   "all": {
+    "n": 1000,
+    "ex": 46.5
+   },
+   "human": {
+    "n": 519,
+    "ex": 59.2
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 32.8
+   }
+  },
+  "B2NH@10": {
+   "all": {
+    "n": 1000,
+    "ex": 46.0,
+    "delta": -0.5,
+    "cond_only": 60,
+    "b0_only": 65,
+    "p": 0.7207
+   },
+   "human": {
+    "n": 519,
+    "ex": 56.8,
+    "delta": -2.3,
+    "cond_only": 37,
+    "b0_only": 49,
+    "p": 0.2354
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 34.3,
+    "delta": 1.5,
+    "cond_only": 23,
+    "b0_only": 16,
+    "p": 0.3368
+   }
+  },
+  "B3NH@10": {
+   "all": {
+    "n": 1000,
+    "ex": 47.3,
+    "delta": 0.8,
+    "cond_only": 68,
+    "b0_only": 60,
+    "p": 0.5363
+   },
+   "human": {
+    "n": 519,
+    "ex": 57.8,
+    "delta": -1.3,
+    "cond_only": 39,
+    "b0_only": 46,
+    "p": 0.5154
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 36.0,
+    "delta": 3.1,
+    "cond_only": 29,
+    "b0_only": 14,
+    "p": 0.0315
+   }
+  }
+ },
+ "qwen2.5-7b": {
+  "B0": {
+   "all": {
+    "n": 1000,
+    "ex": 46.9
+   },
+   "human": {
+    "n": 519,
+    "ex": 56.8
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 36.2
+   }
+  },
+  "B2NH@10": {
+   "all": {
+    "n": 1000,
+    "ex": 46.2,
+    "delta": -0.7,
+    "cond_only": 45,
+    "b0_only": 52,
+    "p": 0.5426
+   },
+   "human": {
+    "n": 519,
+    "ex": 55.9,
+    "delta": -1.0,
+    "cond_only": 29,
+    "b0_only": 34,
+    "p": 0.6147
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 35.8,
+    "delta": -0.4,
+    "cond_only": 16,
+    "b0_only": 18,
+    "p": 0.8642
+   }
+  },
+  "B3NH@10": {
+   "all": {
+    "n": 1000,
+    "ex": 48.3,
+    "delta": 1.4,
+    "cond_only": 55,
+    "b0_only": 41,
+    "p": 0.1843
+   },
+   "human": {
+    "n": 519,
+    "ex": 57.6,
+    "delta": 0.8,
+    "cond_only": 32,
+    "b0_only": 28,
+    "p": 0.6989
+   },
+   "gold_executed": {
+    "n": 481,
+    "ex": 38.3,
+    "delta": 2.1,
+    "cond_only": 23,
+    "b0_only": 13,
+    "p": 0.1325
+   }
+  }
+ }
+}

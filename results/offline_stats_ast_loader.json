@@ -1,0 +1,187 @@
+{
+  "n_questions": 1000,
+  "catalog_loader": "ast",
+  "tokenizer": "o200k_base (tiktoken)",
+  "contexts": {
+    "B0": {
+      "characters": {
+        "mean": 7114.4,
+        "median": 4514.0,
+        "p95": 16350.0,
+        "min": 711,
+        "max": 16350
+      },
+      "utf8_bytes": {
+        "mean": 7114.4,
+        "median": 4514.0,
+        "p95": 16350.0,
+        "min": 711,
+        "max": 16350
+      },
+      "tokens": {
+        "mean": 1754.7,
+        "median": 1098.0,
+        "p95": 4022.0,
+        "min": 169,
+        "max": 4022
+      },
+      "getsizeof": {
+        "mean": 7155.4,
+        "median": 4555.0,
+        "p95": 16391.0,
+        "min": 752,
+        "max": 16391
+      }
+    },
+    "B1": {
+      "characters": {
+        "mean": 1010.2,
+        "median": 1097.0,
+        "p95": 1228.0,
+        "min": 661,
+        "max": 1228
+      },
+      "utf8_bytes": {
+        "mean": 1011.4,
+        "median": 1099.0,
+        "p95": 1230.0,
+        "min": 663,
+        "max": 1230
+      },
+      "tokens": {
+        "mean": 237.4,
+        "median": 260.0,
+        "p95": 288.0,
+        "min": 159,
+        "max": 288
+      },
+      "getsizeof": {
+        "mean": 2381.8,
+        "median": 3352.0,
+        "p95": 3745.0,
+        "min": 776,
+        "max": 3745
+      }
+    },
+    "B2": {
+      "characters": {
+        "mean": 504.9,
+        "median": 524.0,
+        "p95": 603.0,
+        "min": 334,
+        "max": 635
+      },
+      "utf8_bytes": {
+        "mean": 504.9,
+        "median": 524.0,
+        "p95": 603.0,
+        "min": 334,
+        "max": 635
+      },
+      "tokens": {
+        "mean": 120.9,
+        "median": 130.0,
+        "p95": 145.0,
+        "min": 76,
+        "max": 147
+      },
+      "getsizeof": {
+        "mean": 545.9,
+        "median": 565.0,
+        "p95": 644.0,
+        "min": 375,
+        "max": 676
+      }
+    }
+  },
+  "reductions_mean": {
+    "getsizeof": {
+      "B0->B1": -66.7,
+      "B1->B2": -77.1,
+      "B0->B2": -92.4
+    },
+    "characters": {
+      "B0->B1": -85.8,
+      "B1->B2": -50.0,
+      "B0->B2": -92.9
+    },
+    "utf8_bytes": {
+      "B0->B1": -85.8,
+      "B1->B2": -50.1,
+      "B0->B2": -92.9
+    },
+    "tokens": {
+      "B0->B1": -86.5,
+      "B1->B2": -49.1,
+      "B0->B2": -93.1
+    }
+  },
+  "router": {
+    "selected_tables": {
+      "mean": 5,
+      "median": 5.0,
+      "p95": 5.0,
+      "min": 5,
+      "max": 5
+    },
+    "gold_table_recall_mean": 0.8374,
+    "full_recall_fraction": 0.77,
+    "note": "B2 router uses curated tier hints (hintBoost); hint-free mode still TODO"
+  },
+  "schema_degree": {
+    "SALES_ORDER": {
+      "tables": 10,
+      "graph_nodes": 10,
+      "fk_edges": 11,
+      "mean_degree": 2.2,
+      "max_degree": 4,
+      "hub": "orders"
+    },
+    "UNIVERSITY": {
+      "tables": 10,
+      "graph_nodes": 10,
+      "fk_edges": 11,
+      "mean_degree": 2.2,
+      "max_degree": 5,
+      "hub": "sections"
+    },
+    "PORTFOLIO_MGMT": {
+      "tables": 48,
+      "graph_nodes": 48,
+      "fk_edges": 60,
+      "mean_degree": 2.5,
+      "max_degree": 16,
+      "hub": "securities"
+    },
+    "HEALTHCARE": {
+      "tables": 52,
+      "graph_nodes": 52,
+      "fk_edges": 75,
+      "mean_degree": 2.88,
+      "max_degree": 17,
+      "hub": "encounters"
+    },
+    "CORE_BANKING": {
+      "tables": 177,
+      "graph_nodes": 177,
+      "fk_edges": 219,
+      "mean_degree": 2.47,
+      "max_degree": 42,
+      "hub": "customers"
+    },
+    "INSURANCE": {
+      "tables": 168,
+      "graph_nodes": 168,
+      "fk_edges": 198,
+      "mean_degree": 2.36,
+      "max_degree": 40,
+      "hub": "policies"
+    }
+  },
+  "gold_typing_check": {
+    "t1_fail": 0,
+    "t2_fail": 0,
+    "parse_fail": 0,
+    "examples": []
+  }
+}

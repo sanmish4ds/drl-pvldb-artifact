@@ -1,0 +1,47 @@
+{
+ "B2NH": {
+  "n": 500,
+  "delivered_incorrect": 171,
+  "covering": 302,
+  "unparseable": 12,
+  "exec_error": 206,
+  "delivered_correct": 111,
+  "ex": 0.222
+ },
+ "DENSE": {
+  "n": 500,
+  "delivered_incorrect": 136,
+  "covering": 358,
+  "exec_error": 206,
+  "delivered_correct": 142,
+  "unparseable": 16,
+  "ex": 0.284
+ },
+ "DRLD": {
+  "n": 500,
+  "delivered_incorrect": 145,
+  "covering": 398,
+  "exec_error": 197,
+  "delivered_correct": 149,
+  "unparseable": 9,
+  "ex": 0.298
+ },
+ "HYB": {
+  "n": 500,
+  "delivered_incorrect": 161,
+  "covering": 350,
+  "exec_error": 207,
+  "delivered_correct": 124,
+  "unparseable": 8,
+  "ex": 0.248
+ },
+ "B0": {
+  "n": 500,
+  "delivered_incorrect": 99,
+  "covering": 500,
+  "exec_error": 300,
+  "delivered_correct": 98,
+  "unparseable": 3,
+  "ex": 0.196
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "pending_repairs": 0,
+ "summary": {
+  "B0": {
+   "n": 1000,
+   "correct": 469,
+   "outcomes": {
+    "delivered_correct": 469,
+    "exec_error": 137,
+    "delivered_incorrect": 386,
+    "unparseable": 8
+   },
+   "ex": 0.469
+  },
+  "B2": {
+   "n": 1000,
+   "correct": 446,
+   "outcomes": {
+    "delivered_correct": 446,
+    "exec_error": 140,
+    "delivered_incorrect": 408,
+    "unparseable": 6
+   },
+   "ex": 0.446
+  },
+  "B2NH": {
+   "n": 1000,
+   "correct": 462,
+   "outcomes": {
+    "delivered_correct": 462,
+    "exec_error": 127,
+    "delivered_incorrect": 406,
+    "unparseable": 5
+   },
+   "ex": 0.462
+  },
+  "B3NH": {
+   "n": 1000,
+   "correct": 483,
+   "outcomes": {
+    "delivered_correct": 483,
+    "delivered_incorrect": 452,
+    "rejected": 48,
+    "exec_error": 13,
+    "unparseable": 4
+   },
+   "ex": 0.483
+  }
+ }
+}

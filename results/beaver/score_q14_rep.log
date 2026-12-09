@@ -1,0 +1,89 @@
+{
+ "pending_repairs": 0,
+ "B0": {
+  "n": 287,
+  "exec_error": 213,
+  "delivered_correct": 5,
+  "unparseable": 9,
+  "delivered_incorrect": 60,
+  "ex": 0.017
+ },
+ "B0+B3": {
+  "n": 287,
+  "delivered_incorrect": 73,
+  "rejected": 120,
+  "exec_error": 78,
+  "delivered_correct": 7,
+  "unparseable": 9,
+  "ex": 0.024
+ },
+ "B2NH": {
+  "n": 287,
+  "delivered_incorrect": 98,
+  "exec_error": 164,
+  "unparseable": 15,
+  "delivered_correct": 10,
+  "ex": 0.035
+ },
+ "B2NH+B3": {
+  "n": 287,
+  "delivered_incorrect": 100,
+  "rejected": 133,
+  "exec_error": 31,
+  "unparseable": 10,
+  "delivered_correct": 13,
+  "ex": 0.045
+ },
+ "DENSE": {
+  "n": 287,
+  "delivered_incorrect": 80,
+  "exec_error": 193,
+  "delivered_correct": 10,
+  "unparseable": 4,
+  "ex": 0.035
+ },
+ "DENSE+B3": {
+  "n": 287,
+  "delivered_incorrect": 107,
+  "rejected": 109,
+  "exec_error": 52,
+  "delivered_correct": 11,
+  "unparseable": 8,
+  "ex": 0.038
+ },
+ "DRLD": {
+  "n": 287,
+  "delivered_incorrect": 82,
+  "exec_error": 185,
+  "delivered_correct": 14,
+  "unparseable": 6,
+  "ex": 0.049
+ },
+ "DRLD+B3": {
+  "n": 287,
+  "delivered_incorrect": 105,
+  "rejected": 108,
+  "exec_error": 51,
+  "delivered_correct": 14,
+  "unparseable": 9,
+  "ex": 0.049
+ },
+ "HYB": {
+  "n": 287,
+  "delivered_incorrect": 91,
+  "exec_error": 178,
+  "delivered_correct": 12,
+  "unparseable": 6,
+  "ex": 0.042
+ },
+ "HYB+B3": {
+  "n": 287,
+  "delivered_incorrect": 114,
+  "rejected": 97,
+  "exec_error": 54,
+  "delivered_correct": 15,
+  "unparseable": 7,
+  "ex": 0.052
+ }
+}
+EXIT 0

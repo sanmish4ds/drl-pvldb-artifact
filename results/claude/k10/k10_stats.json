@@ -1,0 +1,391 @@
+{
+ "suite": {
+  "per_setup": {
+   "B0": {
+    "n": 1000,
+    "ex": 0.547,
+    "wilson95": [
+     0.5160256008817753,
+     0.5776146706511041
+    ],
+    "exec": 0.984,
+    "outcomes": {
+     "delivered_correct": 547,
+     "exec_error": 16,
+     "delivered_incorrect": 437
+    },
+    "covering": 1.0,
+    "n_cov": 1000,
+    "ex_cov": 0.547,
+    "ex_noncov": 0.0,
+    "B0_on_cov": 0.547,
+    "B0_on_noncov": 0.0,
+    "ctx_tokens_mean": 1754.693
+   },
+   "B2": {
+    "n": 1000,
+    "ex": 0.466,
+    "wilson95": [
+     0.4352704696798979,
+     0.49698975942397683
+    ],
+    "exec": 0.965,
+    "outcomes": {
+     "delivered_correct": 466,
+     "exec_error": 22,
+     "delivered_incorrect": 499,
+     "unparseable": 13
+    },
+    "covering": 0.773,
+    "n_cov": 773,
+    "ex_cov": 0.5601552393272963,
+    "ex_noncov": 0.14537444933920704,
+    "B0_on_cov": 0.5588615782664942,
+    "B0_on_noncov": 0.5066079295154186,
+    "ctx_tokens_mean": 121.292
+   },
+   "B2NH": {
+    "n": 1000,
+    "ex": 0.508,
+    "wilson95": [
+     0.47704236325445865,
+     0.5388964063681592
+    ],
+    "exec": 0.977,
+    "outcomes": {
+     "delivered_correct": 508,
+     "exec_error": 21,
+     "delivered_incorrect": 469,
+     "unparseable": 2
+    },
+    "covering": 0.85,
+    "n_cov": 850,
+    "ex_cov": 0.5694117647058824,
+    "ex_noncov": 0.16,
+    "B0_on_cov": 0.56,
+    "B0_on_noncov": 0.47333333333333333,
+    "ctx_tokens_mean": 109.201
+   },
+   "B3": {
+    "n": 1000,
+    "ex": 0.474,
+    "wilson95": [
+     0.44321022026391277,
+     0.5049887784625796
+    ],
+    "exec": 0.999,
+    "outcomes": {
+     "delivered_correct": 474,
+     "delivered_incorrect": 525,
+     "rejected": 1
+    },
+    "covering": 0.773,
+    "n_cov": 773,
+    "ex_cov": 0.5679172056921087,
+    "ex_noncov": 0.15418502202643172,
+    "B0_on_cov": 0.5588615782664942,
+    "B0_on_noncov": 0.5066079295154186,
+    "ctx_tokens_mean": 121.292
+   },
+   "ORACLE": {
+    "n": 1000,
+    "ex": 0.583,
+    "wilson95": [
+     0.5521788916695798,
+     0.6131858431650793
+    ],
+    "exec": 0.985,
+    "outcomes": {
+     "delivered_correct": 583,
+     "exec_error": 14,
+     "delivered_incorrect": 402,
+     "unparseable": 1
+    },
+    "covering": 1.0,
+    "n_cov": 1000,
+    "ex_cov": 0.583,
+    "ex_noncov": 0.0,
+    "B0_on_cov": 0.547,
+    "B0_on_noncov": 0.0,
+    "ctx_tokens_mean": 35.52
+   },
+   "B2@10": {
+    "n": 1000,
+    "ex": 0.486,
+    "wilson95": [
+     0.45513469165651527,
+     0.5169724615039037
+    ],
+    "exec": 0.981,
+    "outcomes": {
+     "delivered_correct": 486,
+     "exec_error": 17,
+     "delivered_incorrect": 495,
+     "unparseable": 2
+    },
+    "covering": 0.834,
+    "n_cov": 834,
+    "ex_cov": 0.5599520383693045,
+    "ex_noncov": 0.1144578313253012,
+    "B0_on_cov": 0.5563549160671463,
+    "B0_on_noncov": 0.5,
+    "ctx_tokens_mean": 214.713
+   },
+   "B2NH@10": {
+    "n": 1000,
+    "ex": 0.527,
+    "wilson95": [
+     0.49601066535500904,
+     0.557782682121326
+    ],
+    "exec": 0.984,
+    "outcomes": {
+     "delivered_correct": 527,
+     "exec_error": 15,
+     "delivered_incorrect": 457,
+     "unparseable": 1
+    },
+    "covering": 0.893,
+    "n_cov": 893,
+    "ex_cov": 0.5677491601343785,
+    "ex_noncov": 0.18691588785046728,
+    "B0_on_cov": 0.555431131019037,
+    "B0_on_noncov": 0.4766355140186916,
+    "ctx_tokens_mean": 172.139
+   },
+   "B3@10": {
+    "n": 1000,
+    "ex": 0.493,
+    "wilson95": [
+     0.4620988422512974,
+     0.5239547343289122
+    ],
+    "exec": 1.0,
+    "outcomes": {
+     "delivered_correct": 493,
+     "delivered_incorrect": 507
+    },
+    "covering": 0.834,
+    "n_cov": 834,
+    "ex_cov": 0.5683453237410072,
+    "ex_noncov": 0.1144578313253012,
+    "B0_on_cov": 0.5563549160671463,
+    "B0_on_noncov": 0.5,
+    "ctx_tokens_mean": 214.713
+   }
+  },
+  "paired": {
+   "B2@10 vs B0": {
+    "n": 1000,
+    "delta": -0.061,
+    "boot95": [
+     -0.078,
+     -0.045
+    ],
+    "B0_only": 67,
+    "B2@10_only": 6,
+    "mcnemar_p": 3.947260651544003e-14
+   },
+   "B2NH@10 vs B0": {
+    "n": 1000,
+    "delta": -0.02,
+    "boot95": [
+     -0.033,
+     -0.007
+    ],
+    "B0_only": 33,
+    "B2NH@10_only": 13,
+    "mcnemar_p": 0.004533861582189107
+   },
+   "B3@10 vs B0": {
+    "n": 1000,
+    "delta": -0.054,
+    "boot95": [
+     -0.071,
+     -0.037
+    ],
+    "B0_only": 66,
+    "B3@10_only": 12,
+    "mcnemar_p": 3.485851300097634e-10
+   },
+   "B2@10 vs B2": {
+    "n": 1000,
+    "delta": 0.02,
+    "boot95": [
+     0.008,
+     0.032
+    ],
+    "B2_only": 8,
+    "B2@10_only": 28,
+    "mcnemar_p": 0.0011932429624721445
+   },
+   "B2NH@10 vs B2NH": {
+    "n": 1000,
+    "delta": 0.019,
+    "boot95": [
+     0.009,
+     0.029
+    ],
+    "B2NH_only": 4,
+    "B2NH@10_only": 23,
+    "mcnemar_p": 0.00031074881553650103
+   },
+   "B3@10 vs B3": {
+    "n": 1000,
+    "delta": 0.019,
+    "boot95": [
+     0.007,
+     0.031
+    ],
+    "B3_only": 9,
+    "B3@10_only": 28,
+    "mcnemar_p": 0.002563207992352567
+   },
+   "B3@10 vs B2@10": {
+    "n": 1000,
+    "delta": 0.007,
+    "boot95": [
+     0.002,
+     0.013
+    ],
+    "B2@10_only": 0,
+    "B3@10_only": 7,
+    "mcnemar_p": 0.015625000000000003
+   },
+   "B3@10 vs B2NH@10": {
+    "n": 1000,
+    "delta": -0.034,
+    "boot95": [
+     -0.052,
+     -0.017
+    ],
+    "B2NH@10_only": 56,
+    "B3@10_only": 22,
+    "mcnemar_p": 0.00014948153872378
+   },
+   "ORACLE vs B2NH@10": {
+    "n": 1000,
+    "delta": 0.056,
+    "boot95": [
+     0.04,
+     0.073
+    ],
+    "B2NH@10_only": 9,
+    "ORACLE_only": 65,
+    "mcnemar_p": 1.3509940352772507e-11
+   }
+  }
+ },
+ "bird": {
+  "per_setup": {
+   "B2": {
+    "n": 1532,
+    "ex": 0.6259791122715405,
+    "wilson95": [
+     0.6014622088719875,
+     0.6498657926615039
+    ],
+    "exec": 0.9947780678851175,
+    "outcomes": {
+     "delivered_correct": 959,
+     "delivered_incorrect": 565,
+     "exec_error": 5,
+     "unparseable": 3
+    },
+    "covering": 0.9099216710182768,
+    "n_cov": 1394,
+    "ex_cov": 0.6678622668579627,
+    "ex_noncov": 0.2028985507246377,
+    "B0_on_cov": 0.6700143472022956,
+    "B0_on_noncov": 0.4927536231884058,
+    "ctx_tokens_mean": 189.41383812010443
+   },
+   "ORACLE": {
+    "n": 1532,
+    "ex": 0.6703655352480418,
+    "wilson95": [
+     0.646425409802613,
+     0.693453390198637
+    ],
+    "exec": 0.9973890339425587,
+    "outcomes": {
+     "delivered_correct": 1027,
+     "delivered_incorrect": 501,
+     "unparseable": 4
+    }
+   },
+   "B0": {
+    "n": 1532,
+    "ex": 0.6540469973890339,
+    "wilson95": [
+     0.6298684802650023,
+     0.6774548791231013
+    ],
+    "exec": 0.9986945169712794,
+    "outcomes": {
+     "delivered_correct": 1002,
+     "delivered_incorrect": 528,
+     "unparseable": 2
+    },
+    "ctx_tokens_mean": 253.1416449086162
+   },
+   "B2@10": {
+    "n": 1532,
+    "ex": 0.6338120104438643,
+    "wilson95": [
+     0.6093806361163916,
+     0.6575739769114103
+    ],
+    "exec": 0.9960835509138382,
+    "outcomes": {
+     "delivered_incorrect": 555,
+     "delivered_correct": 971,
+     "exec_error": 2,
+     "unparseable": 4
+    },
+    "covering": 0.9503916449086162,
+    "n_cov": 1456,
+    "ex_cov": 0.6572802197802198,
+    "ex_noncov": 0.18421052631578946,
+    "B0_on_cov": 0.6600274725274725,
+    "B0_on_noncov": 0.5394736842105263,
+    "ctx_tokens_mean": 209.70104438642298
+   }
+  },
+  "paired": {
+   "B2@10 vs B0": {
+    "n": 1532,
+    "delta": -0.020234986945169713,
+    "boot95": [
+     -0.03263707571801567,
+     -0.008485639686684074
+    ],
+    "B0_only": 59,
+    "B2@10_only": 28,
+    "mcnemar_p": 0.001168637497438256
+   },
+   "B2@10 vs B2": {
+    "n": 1532,
+    "delta": 0.007832898172323759,
+    "boot95": [
+     -0.0026109660574412533,
+     0.018276762402088774
+    ],
+    "B2_only": 26,
+    "B2@10_only": 38,
+    "mcnemar_p": 0.16864291143970936
+   },
+   "ORACLE vs B2@10": {
+    "n": 1532,
+    "delta": 0.03655352480417755,
+    "boot95": [
+     0.022845953002610966,
+     0.050913838120104436
+    ],
+    "B2@10_only": 32,
+    "ORACLE_only": 88,
+    "mcnemar_p": 3.1810603170367583e-07
+   }
+  }
+ }
+}

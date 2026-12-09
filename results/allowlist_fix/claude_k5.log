@@ -1,0 +1,72 @@
+{
+ "pending_repairs": 0,
+ "summary": {
+  "B0": {
+   "n": 1000,
+   "ex": 0.547,
+   "outcomes": {
+    "exec_error": 16,
+    "delivered_incorrect": 437,
+    "delivered_correct": 547
+   }
+  },
+  "B1": {
+   "n": 1000,
+   "ex": 0.574,
+   "outcomes": {
+    "exec_error": 58,
+    "delivered_incorrect": 368,
+    "delivered_correct": 574
+   }
+  },
+  "LEX": {
+   "n": 1000,
+   "ex": 0.48,
+   "outcomes": {
+    "unparseable": 4,
+    "exec_error": 23,
+    "delivered_incorrect": 493,
+    "delivered_correct": 480
+   }
+  },
+  "B2": {
+   "n": 1000,
+   "ex": 0.466,
+   "outcomes": {
+    "unparseable": 13,
+    "exec_error": 22,
+    "delivered_incorrect": 499,
+    "delivered_correct": 466
+   }
+  },
+  "B2NH": {
+   "n": 1000,
+   "ex": 0.508,
+   "outcomes": {
+    "unparseable": 2,
+    "exec_error": 21,
+    "delivered_incorrect": 469,
+    "delivered_correct": 508
+   }
+  },
+  "ORACLE": {
+   "n": 1000,
+   "ex": 0.583,
+   "outcomes": {
+    "unparseable": 1,
+    "exec_error": 14,
+    "delivered_incorrect": 402,
+    "delivered_correct": 583
+   }
+  },
+  "B3": {
+   "n": 1000,
+   "ex": 0.474,
+   "outcomes": {
+    "rejected": 1,
+    "delivered_incorrect": 525,
+    "delivered_correct": 474
+   }
+  }
+ }
+}

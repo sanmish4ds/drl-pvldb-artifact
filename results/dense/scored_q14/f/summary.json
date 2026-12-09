@@ -1,0 +1,64 @@
+{
+  "B2": {
+    "n": 1000,
+    "outcomes": {
+      "unparseable": 4,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 89,
+      "delivered_incorrect": 451,
+      "delivered_correct": 456,
+      "gold_error": 0
+    },
+    "ex": 0.456,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 34,
+    "invalid_table": 8,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 34,
+    "mean_input_tokens_api": 383.709,
+    "mean_output_tokens_api": 70.356,
+    "mean_input_tokens_o200k": 373.229,
+    "mean_context_tokens_o200k": 219.997,
+    "route": {
+      "gold_table_recall_mean": 0.9751666666666666,
+      "all_gold_tables": 0.956,
+      "join_cols_retained": 0.9588571428571429,
+      "join_safe": 0.93,
+      "minimal": 0.0
+    }
+  },
+  "B3": {
+    "n": 1000,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 25,
+      "rewrite_failure": 0,
+      "exec_error": 15,
+      "delivered_incorrect": 486,
+      "delivered_correct": 474,
+      "gold_error": 0
+    },
+    "ex": 0.474,
+    "repaired": 56,
+    "repaired_correct": 18,
+    "invalid_column": 24,
+    "invalid_table": 2,
+    "initial_rejected": 58,
+    "initial_unparseable": 4,
+    "invalid_column_any_attempt": 55,
+    "mean_input_tokens_api": 436.314,
+    "mean_output_tokens_api": 78.073,
+    "mean_input_tokens_o200k": 373.229,
+    "mean_context_tokens_o200k": 219.997,
+    "route": {
+      "gold_table_recall_mean": 0.9751666666666666,
+      "all_gold_tables": 0.956,
+      "join_cols_retained": 0.9588571428571429,
+      "join_safe": 0.93,
+      "minimal": 0.0
+    }
+  }
+}

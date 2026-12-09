@@ -1,0 +1,82 @@
+{
+ "pilot_batch_id": "msgbatch_01KgGhMALGxtWQbqp7UGD2bg",
+ "requests": 20,
+ "input_tokens": 18243,
+ "output_tokens": 1917,
+ "cost_batch_usd": 0.027828,
+ "input_ratio_actual_over_est": 0.9880791628899064,
+ "mean_output_per_request": 95.85,
+ "projection_batch_usd": 13.272776691133751,
+ "projection_rows": [
+  [
+   "suite|B0",
+   1000,
+   3114762,
+   81333,
+   3.521
+  ],
+  [
+   "suite|B1",
+   1000,
+   753650,
+   73500,
+   1.121
+  ],
+  [
+   "suite|LEX",
+   1000,
+   473802,
+   152000,
+   1.234
+  ],
+  [
+   "suite|B2",
+   1000,
+   482801,
+   123667,
+   1.101
+  ],
+  [
+   "suite|B2NH",
+   1000,
+   467614,
+   73500,
+   0.835
+  ],
+  [
+   "suite|ORACLE",
+   1000,
+   347310,
+   85500,
+   0.775
+  ],
+  [
+   "suite|B3_repairs_15pct",
+   150,
+   97121,
+   14378,
+   0.169
+  ],
+  [
+   "bird|B0",
+   1534,
+   990066,
+   130390,
+   1.642
+  ],
+  [
+   "bird|B2",
+   1534,
+   849000,
+   145730,
+   1.578
+  ],
+  [
+   "bird|ORACLE",
+   1534,
+   633207,
+   132691,
+   1.297
+  ]
+ ]
+}

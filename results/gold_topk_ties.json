@@ -1,0 +1,348 @@
+{
+ "postgres": {
+  "count": 34,
+  "items": [
+   {
+    "id": "t1a-042",
+    "limit": 5,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-043",
+    "limit": 5,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t1b-038",
+    "limit": 10,
+    "rows_tied_at_boundary": 4
+   },
+   {
+    "id": "t1a-0080",
+    "limit": 10,
+    "rows_tied_at_boundary": 9
+   },
+   {
+    "id": "t1a-0025",
+    "limit": 5,
+    "rows_tied_at_boundary": 8
+   },
+   {
+    "id": "t1a-0142",
+    "limit": 20,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-0124",
+    "limit": 20,
+    "rows_tied_at_boundary": 6
+   },
+   {
+    "id": "t1a-0034",
+    "limit": 5,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-0190",
+    "limit": 5,
+    "rows_tied_at_boundary": 20
+   },
+   {
+    "id": "t1a-0155",
+    "limit": 20,
+    "rows_tied_at_boundary": 30
+   },
+   {
+    "id": "t1a-0194",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t1a-0054",
+    "limit": 10,
+    "rows_tied_at_boundary": 11
+   },
+   {
+    "id": "t1a-0193",
+    "limit": 50,
+    "rows_tied_at_boundary": 13
+   },
+   {
+    "id": "t1a-0210",
+    "limit": 20,
+    "rows_tied_at_boundary": 19
+   },
+   {
+    "id": "t1a-0212",
+    "limit": 20,
+    "rows_tied_at_boundary": 3000
+   },
+   {
+    "id": "t1a-0217",
+    "limit": 20,
+    "rows_tied_at_boundary": 6
+   },
+   {
+    "id": "t1a-0158",
+    "limit": 10,
+    "rows_tied_at_boundary": 5
+   },
+   {
+    "id": "t1a-0159",
+    "limit": 3,
+    "rows_tied_at_boundary": 11
+   },
+   {
+    "id": "t1a-0161",
+    "limit": 10,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-0162",
+    "limit": 5,
+    "rows_tied_at_boundary": 4
+   },
+   {
+    "id": "t1a-0163",
+    "limit": 25,
+    "rows_tied_at_boundary": 12
+   },
+   {
+    "id": "t1a-0164",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t1a-0170",
+    "limit": 15,
+    "rows_tied_at_boundary": 1509
+   },
+   {
+    "id": "t2b-009",
+    "limit": 10,
+    "rows_tied_at_boundary": 6
+   },
+   {
+    "id": "t2b-076",
+    "limit": 10,
+    "rows_tied_at_boundary": 5
+   },
+   {
+    "id": "t2a-0055",
+    "limit": 20,
+    "rows_tied_at_boundary": 263
+   },
+   {
+    "id": "t2a-0078",
+    "limit": 20,
+    "rows_tied_at_boundary": 29
+   },
+   {
+    "id": "t2a-0076",
+    "limit": 20,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t2a-0039",
+    "limit": 1,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t3a-111",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t3b-086",
+    "limit": 5,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t3a-0299",
+    "limit": 5,
+    "rows_tied_at_boundary": 20
+   },
+   {
+    "id": "t3a-0208",
+    "limit": 10,
+    "rows_tied_at_boundary": 54
+   },
+   {
+    "id": "t3a-0222",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   }
+  ]
+ },
+ "mysql": {
+  "count": 33,
+  "items": [
+   {
+    "id": "t1a-042",
+    "limit": 5,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-043",
+    "limit": 5,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t1b-038",
+    "limit": 10,
+    "rows_tied_at_boundary": 4
+   },
+   {
+    "id": "t1a-0080",
+    "limit": 10,
+    "rows_tied_at_boundary": 9
+   },
+   {
+    "id": "t1a-0025",
+    "limit": 5,
+    "rows_tied_at_boundary": 8
+   },
+   {
+    "id": "t1a-0142",
+    "limit": 20,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-0124",
+    "limit": 20,
+    "rows_tied_at_boundary": 6
+   },
+   {
+    "id": "t1a-0034",
+    "limit": 5,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-0190",
+    "limit": 5,
+    "rows_tied_at_boundary": 20
+   },
+   {
+    "id": "t1a-0155",
+    "limit": 20,
+    "rows_tied_at_boundary": 30
+   },
+   {
+    "id": "t1a-0194",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t1a-0054",
+    "limit": 10,
+    "rows_tied_at_boundary": 11
+   },
+   {
+    "id": "t1a-0210",
+    "limit": 20,
+    "rows_tied_at_boundary": 19
+   },
+   {
+    "id": "t1a-0212",
+    "limit": 20,
+    "rows_tied_at_boundary": 3000
+   },
+   {
+    "id": "t1a-0217",
+    "limit": 20,
+    "rows_tied_at_boundary": 6
+   },
+   {
+    "id": "t1a-0158",
+    "limit": 10,
+    "rows_tied_at_boundary": 5
+   },
+   {
+    "id": "t1a-0159",
+    "limit": 3,
+    "rows_tied_at_boundary": 11
+   },
+   {
+    "id": "t1a-0161",
+    "limit": 10,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t1a-0162",
+    "limit": 5,
+    "rows_tied_at_boundary": 250
+   },
+   {
+    "id": "t1a-0163",
+    "limit": 25,
+    "rows_tied_at_boundary": 12
+   },
+   {
+    "id": "t1a-0164",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t1a-0170",
+    "limit": 15,
+    "rows_tied_at_boundary": 1509
+   },
+   {
+    "id": "t2b-009",
+    "limit": 10,
+    "rows_tied_at_boundary": 6
+   },
+   {
+    "id": "t2b-076",
+    "limit": 10,
+    "rows_tied_at_boundary": 5
+   },
+   {
+    "id": "t2a-0055",
+    "limit": 20,
+    "rows_tied_at_boundary": 263
+   },
+   {
+    "id": "t2a-0078",
+    "limit": 20,
+    "rows_tied_at_boundary": 29
+   },
+   {
+    "id": "t2a-0076",
+    "limit": 20,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t2a-0039",
+    "limit": 1,
+    "rows_tied_at_boundary": 2
+   },
+   {
+    "id": "t3a-111",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t3b-086",
+    "limit": 5,
+    "rows_tied_at_boundary": 3
+   },
+   {
+    "id": "t3a-0299",
+    "limit": 5,
+    "rows_tied_at_boundary": 20
+   },
+   {
+    "id": "t3a-0208",
+    "limit": 10,
+    "rows_tied_at_boundary": 54
+   },
+   {
+    "id": "t3a-0222",
+    "limit": 10,
+    "rows_tied_at_boundary": 3
+   }
+  ]
+ },
+ "contract": "EX = exact bag match, or (gold ORDER BY..LIMIT n with a tie at row n) any n-row result containing all rows strictly above the boundary key plus rows from the boundary-tied set"
+}

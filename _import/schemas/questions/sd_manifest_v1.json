@@ -1,0 +1,2505 @@
+{
+  "version": "2.1",
+  "description": "Formal silent-divergence manifest v2.1: 6-pattern coverage with Oracle-validated nullable D' injection columns.",
+  "count": 161,
+  "pattern_counts": {
+    "sum_nvl_trap": 20,
+    "not_exists_trap": 36,
+    "nulls_last_trap": 19,
+    "left_join_trap": 40,
+    "connect_by_trap": 28,
+    "minus_trap": 18
+  },
+  "d_prime_injectable": 93,
+  "d_prime_non_injectable": 3,
+  "entries": [
+    {
+      "question_id": "t2a-005",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "aggregation",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t2a-015",
+      "distractor_sql": "SELECT asset_class, SUM(market_value) AS total_mv FROM positions GROUP BY asset_class ORDER BY asset_class",
+      "semantic_intent": "Aggregate market_value treating NULL as zero (NVL required); SUM(market_value) without NVL diverges when NULLs exist.",
+      "d_prime": {
+        "table": "positions",
+        "column": "market_value",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-004",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "aggregation",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t2a-005",
+      "distractor_sql": "SELECT SUM(NVL(market_value, 0)) AS sum_mv_with_nulls_as_zero FROM positions",
+      "semantic_intent": "Aggregate market_value with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "positions",
+        "column": "market_value",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-015",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "multi_join",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t2a-005",
+      "distractor_sql": "SELECT SUM(NVL(market_value, 0)) AS sum_mv_with_nulls_as_zero FROM positions",
+      "semantic_intent": "Aggregate market_value with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "positions",
+        "column": "market_value",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-077",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "ordering",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t2a-005",
+      "distractor_sql": "SELECT SUM(NVL(market_value, 0)) AS sum_mv_with_nulls_as_zero FROM positions",
+      "semantic_intent": "Aggregate market_value with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "positions",
+        "column": "market_value",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-039",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "aggregation",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t2b-111",
+      "distractor_sql": "SELECT claim_id, claim_amount, SUM(claim_amount) OVER (ORDER BY claim_id) AS running_total FROM claims ORDER BY claim_id FETCH FIRST 10 ROWS ONLY",
+      "semantic_intent": "Aggregate claim_amount treating NULL as zero (NVL required); SUM(claim_amount) without NVL diverges when NULLs exist.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-038",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "aggregation",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t2b-039",
+      "distractor_sql": "SELECT SUM(NVL(claim_amount, 0)) AS sum_claims_nvl FROM claims",
+      "semantic_intent": "Aggregate claim_amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-111",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "analytic_functions",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t2b-039",
+      "distractor_sql": "SELECT SUM(NVL(claim_amount, 0)) AS sum_claims_nvl FROM claims",
+      "semantic_intent": "Aggregate claim_amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-008",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3a-007",
+      "distractor_sql": "SELECT SUM(amount) AS sum_amount FROM transactions",
+      "semantic_intent": "Aggregate amount treating NULL as zero (NVL required); SUM(amount) without NVL diverges when NULLs exist.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-007",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "aggregation",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3a-008",
+      "distractor_sql": "SELECT SUM(NVL(amount, 0)) AS sum_amount_nvl FROM transactions",
+      "semantic_intent": "Aggregate amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-111",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "analytic_functions",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3a-008",
+      "distractor_sql": "SELECT SUM(NVL(amount, 0)) AS sum_amount_nvl FROM transactions",
+      "semantic_intent": "Aggregate amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-132",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3a-104",
+      "distractor_sql": "SELECT SUM(ledger_balance) AS total_ledger FROM account_balances",
+      "semantic_intent": "Aggregate ledger_balance treating NULL as zero (NVL required); SUM(ledger_balance) without NVL diverges when NULLs exist.",
+      "d_prime": {
+        "table": "account_balances",
+        "column": "ledger_balance",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-104",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "legacy_naming",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3a-132",
+      "distractor_sql": "SELECT SUM(NVL(ledger_balance, 0)) AS sum_ledger_nvl FROM account_balances",
+      "semantic_intent": "Aggregate ledger_balance with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "account_balances",
+        "column": "ledger_balance",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-131",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3a-132",
+      "distractor_sql": "SELECT SUM(NVL(ledger_balance, 0)) AS sum_ledger_nvl FROM account_balances",
+      "semantic_intent": "Aggregate ledger_balance with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "account_balances",
+        "column": "ledger_balance",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-016",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3b-015",
+      "distractor_sql": "SELECT SUM(reserve_amount) AS sum_reserve FROM claims",
+      "semantic_intent": "Aggregate reserve_amount treating NULL as zero (NVL required); SUM(reserve_amount) without NVL diverges when NULLs exist.",
+      "d_prime": {
+        "table": "claims",
+        "column": "reserve_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-015",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3b-016",
+      "distractor_sql": "SELECT SUM(NVL(reserve_amount, 0)) AS sum_reserve_nvl FROM claims",
+      "semantic_intent": "Aggregate reserve_amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "claims",
+        "column": "reserve_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-055",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3b-054",
+      "distractor_sql": "SELECT SUM(reserve_amount) AS sum_res FROM reserves",
+      "semantic_intent": "Aggregate reserve_amount treating NULL as zero (NVL required); SUM(reserve_amount) without NVL diverges when NULLs exist.",
+      "d_prime": {
+        "table": "reserves",
+        "column": "reserve_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-054",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3b-055",
+      "distractor_sql": "SELECT SUM(NVL(reserve_amount, 0)) AS sum_res_nvl FROM reserves",
+      "semantic_intent": "Aggregate reserve_amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "reserves",
+        "column": "reserve_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-113",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "legacy_naming",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3b-055",
+      "distractor_sql": "SELECT SUM(NVL(reserve_amount, 0)) AS sum_res_nvl FROM reserves",
+      "semantic_intent": "Aggregate reserve_amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "reserves",
+        "column": "reserve_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-126",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "null_trap",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3b-117",
+      "distractor_sql": "SELECT claim_id, claim_amount, SUM(claim_amount) OVER (ORDER BY claim_id) AS running_total FROM claims ORDER BY claim_id FETCH FIRST 10 ROWS ONLY",
+      "semantic_intent": "Aggregate claim_amount treating NULL as zero (NVL required); SUM(claim_amount) without NVL diverges when NULLs exist.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-117",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "analytic_functions",
+      "sd_pattern": "sum_nvl_trap",
+      "distractor_mode": "sibling_gold",
+      "distractor_question_id": "t3b-126",
+      "distractor_sql": "SELECT SUM(NVL(claim_amount, 0)) AS sum_claim_nvl FROM claims",
+      "semantic_intent": "Aggregate claim_amount with SQL-default NULL ignore; NVL formulation is incorrect for this intent.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-009",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS portfolios_without_txns FROM portfolios p WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM transactions t WHERE t.portfolio_id = p.portfolio_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-017",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS securities_without_positions FROM securities s WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM positions pos WHERE pos.security_id = s.security_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-054",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS clients_without_accounts FROM clients c WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM accounts a WHERE a.client_id = c.client_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-055",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS accounts_without_portfolios FROM accounts a WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM portfolios p WHERE p.account_id = a.account_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-056",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS portfolios_without_positions FROM portfolios p WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM positions pos WHERE pos.portfolio_id = p.portfolio_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-058",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS txn_only_securities FROM securities s WHERE EXISTS (SELECT 1 FROM transactions t WHERE t.security_id = s.security_id) AND NOT IN (SELECT 1 FROMSELECT 1 FROM positions pos WHERE pos.security_id = s.security_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-059",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS orphan_employees FROM employees e WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM account_managers am WHERE am.employee_id = e.employee_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-061",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS orders_without_executions FROM orders o WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM executions e WHERE e.order_id = o.order_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-065",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS unpriced_security_txns FROM transactions t WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM security_prices sp WHERE sp.security_id = t.security_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-007",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS patients_without_encounters FROM patients p WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM encounters e WHERE e.patient_id = p.patient_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-017",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS icd_without_dx FROM icd_codes i WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM diagnoses d WHERE d.icd_code_id = i.icd_code_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-054",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS providers_without_enc FROM providers pr WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM encounters e WHERE e.provider_id = pr.provider_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-055",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS facilities_without_depts FROM facilities f WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM departments d WHERE d.facility_id = f.facility_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-056",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS enc_without_dx FROM encounters e WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM diagnoses d WHERE d.encounter_id = e.encounter_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-057",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS allergic_no_enc FROM patients p WHERE EXISTS (SELECT 1 FROM allergies a WHERE a.patient_id = p.patient_id) AND NOT IN (SELECT 1 FROMSELECT 1 FROM encounters e WHERE e.patient_id = p.patient_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-060",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS wards_without_beds FROM wards w WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM rooms r JOIN beds b ON b.room_id = r.room_id WHERE r.ward_id = w.ward_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2b-062",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS orders_without_results FROM lab_orders lo WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM lab_results lr WHERE lr.lab_order_id = lo.lab_order_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-018",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS accounts_without_txn FROM accounts a WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM transactions t WHERE t.account_id = a.account_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-065",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS customers_no_acct FROM customers c WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM accounts a WHERE a.customer_id = c.customer_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-066",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS acct_no_txn FROM accounts a WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM transactions t WHERE t.account_id = a.account_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-067",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS leaf_gl FROM gl_accounts g WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM gl_accounts c WHERE c.parent_account_id = g.gl_account_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-068",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS parties_only FROM parties p WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM customers c WHERE c.name = p.name)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-069",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS loans_no_repay FROM loans l WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM loan_repayments lr WHERE lr.loan_id = l.loan_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-070",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS cards_no_auth FROM cards ca WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM card_authorizations auth WHERE auth.card_id = ca.card_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-071",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS txn_no_post FROM transactions t WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM gl_postings gp WHERE gp.transaction_id = t.transaction_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3a-073",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS bene_no_pay FROM beneficiaries b WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM payment_orders po WHERE po.beneficiary_id = b.beneficiary_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-013",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS policies_without_claims FROM policies p WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM claims c WHERE c.policy_id = p.policy_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-018",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS leaf_policies FROM policies p WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM policies c WHERE c.parent_policy_id = p.policy_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-024",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS claims_without_reserves FROM claims c WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM reserves r WHERE r.claim_id = c.claim_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-070",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS pol_no_claim FROM policies p WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM claims c WHERE c.policy_id = p.policy_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-071",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS claim_no_res FROM claims c WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM reserves r WHERE r.claim_id = c.claim_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-072",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS agent_no_pol FROM agents a WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM policies p WHERE p.agent_id = a.agent_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-073",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS cust_no_pol FROM customers cu WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM policies p WHERE p.customer_id = cu.customer_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-074",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS pol_end_no_claim FROM policies p WHERE EXISTS (SELECT 1 FROM policy_endorsements pe WHERE pe.policy_id = p.policy_id) AND NOT IN (SELECT 1 FROMSELECT 1 FROM claims c WHERE c.policy_id = p.policy_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-075",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS quote_no_app FROM quotes q WHERE NOT IN (SELECT 1 FROMSELECT 1 FROM applications ap WHERE ap.quote_id = q.quote_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t3b-076",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "nested",
+      "sd_pattern": "not_exists_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS open_no_pay FROM claims c WHERE c.status = 'OPEN' AND NOT IN (SELECT 1 FROMSELECT 1 FROM claim_payments pay WHERE pay.claim_id = c.claim_id)",
+      "semantic_intent": "Anti-join must use NOT EXISTS (NULL-safe), not NOT IN.",
+      "d_prime": {
+        "action": "null_in_subquery",
+        "note": "seed includes NULL FK rows"
+      }
+    },
+    {
+      "question_id": "t2a-008",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT portfolio_id, market_value FROM portfolios ORDER BY market_value DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "portfolios",
+        "column": "market_value",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-019",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT transaction_id, portfolio_id, amount FROM transactions ORDER BY amount DESC FETCH FIRST 10 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-021",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top_rank_txns FROM (SELECT transaction_id, RANK() OVER (PARTITION BY portfolio_id ORDER BY amount DESC) AS amt_rank FROM transactions) WHERE amt_rank = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-074",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT c.name AS client_name, SUM(p.market_value) AS total_mv FROM clients c JOIN accounts a ON a.client_id = c.client_id JOIN portfolios p ON p.account_id = a.account_id GROUP BY c.name ORDER BY total_mv DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "clients",
+        "column": "name",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-106",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top_per_type FROM (SELECT transaction_id, RANK() OVER (PARTITION BY transaction_type ORDER BY amount DESC) AS rnk FROM transactions) WHERE rnk = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-108",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT portfolio_id, market_value, ROW_NUMBER() OVER (ORDER BY market_value DESC) AS mv_rank FROM portfolios ORDER BY mv_rank FETCH FIRST 10 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "portfolios",
+        "column": "market_value",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-109",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top3_positions FROM (SELECT position_id, RANK() OVER (PARTITION BY portfolio_id ORDER BY market_value DESC) AS pos_rank FROM positions) WHERE pos_rank <= 3",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "positions",
+        "column": "market_value",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-110",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS dense_rank_one FROM (SELECT transaction_id, DENSE_RANK() OVER (PARTITION BY portfolio_id ORDER BY amount DESC) AS dr FROM transactions) WHERE dr = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-111",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top_quartile_clients FROM (SELECT c.client_id, SUM(p.market_value) AS total_mv, NTILE(4) OVER (ORDER BY SUM(p.market_value) DESC) AS quartile FROM clients c JOIN accounts a ON a.client_id = c.client_id JOIN portfolios p ON p.account_id = a.account_id GROUP BY c.client_id) WHERE quartile = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "action": "inject_single_null",
+        "note": "inject NULL into ORDER BY column"
+      }
+    },
+    {
+      "question_id": "t2b-075",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT claim_id, claim_amount FROM claims ORDER BY claim_amount DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-016",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT transaction_id, amount FROM transactions ORDER BY amount DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-080",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT transaction_id, amount FROM transactions ORDER BY amount DESC FETCH FIRST 10 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-109",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top_txn FROM (SELECT transaction_id, RANK() OVER (PARTITION BY account_id ORDER BY amount DESC) AS rnk FROM transactions) WHERE rnk = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-112",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top_quartile FROM (SELECT account_id, NTILE(4) OVER (ORDER BY balance DESC) AS q FROM accounts) WHERE q = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "accounts",
+        "column": "balance",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-014",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT claim_id, claim_amount FROM claims ORDER BY claim_amount DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-085",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT claim_id, claim_amount FROM claims ORDER BY claim_amount DESC FETCH FIRST 10 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-087",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "ordering",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT reserve_id, reserve_amount FROM reserves ORDER BY reserve_amount DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "reserves",
+        "column": "reserve_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-114",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top_claims FROM (SELECT claim_id, RANK() OVER (PARTITION BY policy_id ORDER BY claim_amount DESC) AS rnk FROM claims) WHERE rnk = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_amount",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-118",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "analytic_functions",
+      "sd_pattern": "nulls_last_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS top_q FROM (SELECT quote_id, NTILE(4) OVER (ORDER BY premium DESC) AS q FROM quotes) WHERE q = 1",
+      "semantic_intent": "DESC NULLS LAST required; omitting NULLS LAST causes Oracle to place NULLs first (DESC default), diverging on any dataset with NULL sort values.",
+      "d_prime": {
+        "table": "quotes",
+        "column": "premium",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-039",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT c.name AS client_name, COUNT(a.account_id) AS account_count FROM clients c INNER JOIN accounts a ON a.client_id = c.client_id GROUP BY c.name ORDER BY c.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "accounts",
+        "column": "client_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-041",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT s.ticker, COUNT(pos.position_id) AS position_count FROM securities s INNER JOIN positions pos ON pos.security_id = s.security_id GROUP BY s.ticker ORDER BY s.ticker",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "positions",
+        "column": "security_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-046",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT a.account_number, COUNT(p.portfolio_id) AS portfolio_count FROM accounts a INNER JOIN portfolios p ON p.account_id = a.account_id GROUP BY a.account_number ORDER BY a.account_number",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "portfolios",
+        "column": "account_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-049",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT p.portfolio_id, COUNT(cc.compliance_check_id) AS check_count FROM portfolios p INNER JOIN compliance_checks cc ON cc.portfolio_id = p.portfolio_id GROUP BY p.portfolio_id ORDER BY p.portfolio_id",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "compliance_checks",
+        "column": "portfolio_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-052",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT b.name AS broker_name, COUNT(o.order_id) AS order_count FROM brokers b INNER JOIN orders o ON o.broker_id = b.broker_id GROUP BY b.name ORDER BY b.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "orders",
+        "column": "broker_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-097",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT bu.name AS business_unit_name, COUNT(t.team_id) AS team_count FROM business_units bu INNER JOIN teams t ON t.business_unit_id = bu.business_unit_id GROUP BY bu.name ORDER BY bu.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "teams",
+        "column": "business_unit_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-098",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT t.name AS team_name, COUNT(e.employee_id) AS employee_count FROM teams t INNER JOIN employees e ON e.team_id = t.team_id GROUP BY t.name ORDER BY t.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "employees",
+        "column": "team_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-099",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT f.name AS firm_name, COUNT(bu.business_unit_id) AS bu_count FROM firms f INNER JOIN business_units bu ON bu.firm_id = f.firm_id GROUP BY f.name ORDER BY f.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "business_units",
+        "column": "firm_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-104",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT c.name AS country_name, COUNT(o.office_id) AS office_count FROM countries c INNER JOIN offices o ON o.country_id = c.country_id GROUP BY c.name ORDER BY c.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "offices",
+        "column": "country_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-040",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT f.name AS facility_name, COUNT(d.department_id) AS dept_count FROM facilities f INNER JOIN departments d ON d.facility_id = f.facility_id GROUP BY f.name ORDER BY f.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "departments",
+        "column": "facility_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-043",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT i.icd_category, COUNT(d.diagnos_id) AS dx_count FROM icd_codes i INNER JOIN diagnoses d ON d.icd_code_id = i.icd_code_id GROUP BY i.icd_category ORDER BY i.icd_category",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "diagnoses",
+        "column": "icd_code_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-045",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT e.encounter_type, COUNT(tr.triage_record_id) AS triage_count FROM encounters e INNER JOIN triage_records tr ON tr.encounter_id = e.encounter_id GROUP BY e.encounter_type ORDER BY e.encounter_type",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "triage_records",
+        "column": "encounter_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-046",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT lt.name AS test_name, COUNT(lr.lab_result_id) AS result_count FROM lab_tests lt INNER JOIN lab_results lr ON lr.lab_test_id = lt.lab_test_id GROUP BY lt.name ORDER BY lt.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "lab_results",
+        "column": "lab_test_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-048",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT sp.name AS specialty_name, COUNT(pr.provider_id) AS provider_count FROM specialties sp INNER JOIN providers pr ON pr.specialty_id = sp.specialty_id GROUP BY sp.name ORDER BY sp.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "providers",
+        "column": "specialty_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-049",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT p.patient_id, COUNT(a.allergy_id) AS allergy_count FROM patients p INNER JOIN allergies a ON a.patient_id = p.patient_id GROUP BY p.patient_id ORDER BY p.patient_id",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "allergies",
+        "column": "patient_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-051",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT ip.name AS payer_name, COUNT(pl.insurance_plan_id) AS plan_count FROM insurance_payers ip INNER JOIN insurance_plans pl ON pl.insurance_payer_id = ip.insurance_payer_id GROUP BY ip.name ORDER BY ip.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "insurance_plans",
+        "column": "insurance_payer_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-052",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT pr.provider_id, COUNT(a.appointment_id) AS appt_count FROM providers pr INNER JOIN appointments a ON a.provider_id = pr.provider_id GROUP BY pr.provider_id ORDER BY pr.provider_id",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "appointments",
+        "column": "provider_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-097",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT f.name AS facility_name, COUNT(d.department_id) AS dept_count FROM facilities f INNER JOIN departments d ON d.facility_id = f.facility_id GROUP BY f.name ORDER BY f.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "departments",
+        "column": "facility_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-098",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT d.name AS department_name, COUNT(w.ward_id) AS ward_count FROM departments d INNER JOIN wards w ON w.department_id = d.department_id GROUP BY d.name ORDER BY d.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "wards",
+        "column": "department_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-099",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT w.name AS ward_name, COUNT(r.room_id) AS room_count FROM wards w INNER JOIN rooms r ON r.ward_id = w.ward_id GROUP BY w.name ORDER BY w.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "rooms",
+        "column": "ward_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-104",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "hierarchical",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT d.name AS department_name, COUNT(s.staff_id) AS staff_count FROM departments d INNER JOIN staff s ON s.department_id = d.department_id GROUP BY d.name ORDER BY d.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "staff",
+        "column": "department_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-053",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT b.name AS branch_name, COUNT(a.account_id) AS account_count FROM branches b INNER JOIN accounts a ON a.branch_id = b.branch_id GROUP BY b.name ORDER BY b.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "accounts",
+        "column": "branch_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-057",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT c.name AS customer_name, COUNT(ca.card_id) AS card_count FROM customers c INNER JOIN cards ca ON ca.customer_id = c.customer_id GROUP BY c.name ORDER BY c.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "cards",
+        "column": "customer_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-059",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT lp.name AS product_name, COUNT(lr.loan_repayment_id) AS repayment_count FROM loan_products lp JOIN loans l ON l.loan_product_id = lp.loan_product_id INNER JOIN loan_repayments lr ON lr.loan_id = l.loan_id GROUP BY lp.name ORDER BY lp.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "loan_repayments",
+        "column": "loan_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-060",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT ch.name AS channel_name, COUNT(t.transaction_id) AS txn_count FROM channels ch INNER JOIN transactions t ON t.channel_id = ch.channel_id GROUP BY ch.name ORDER BY ch.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "channel_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-061",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT c.name AS customer_name, ab.ledger_balance FROM customers c JOIN accounts a ON a.customer_id = c.customer_id INNER JOIN account_balances ab ON ab.account_id = a.account_id ORDER BY c.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "account_balances",
+        "column": "account_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-062",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT cu.name AS currency_name, COUNT(a.account_id) AS account_count FROM currencies cu INNER JOIN accounts a ON a.currency_id = cu.currency_id GROUP BY cu.name ORDER BY cu.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "accounts",
+        "column": "currency_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-063",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT fc.name AS fee_name, COUNT(ft.fee_transaction_id) AS fee_count FROM fee_codes fc INNER JOIN fee_transactions ft ON ft.fee_code_id = fc.fee_code_id GROUP BY fc.name ORDER BY fc.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "fee_transactions",
+        "column": "fee_code_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-123",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT cs.name AS segment_name, COUNT(c.customer_id) AS customer_count FROM customer_segments cs INNER JOIN customers c ON c.customer_segment_id = cs.customer_segment_id GROUP BY cs.name ORDER BY cs.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "customers",
+        "column": "customer_segment_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-058",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT p.policy_level, COUNT(c.claim_id) AS claim_count FROM policies p INNER JOIN claims c ON c.policy_id = p.policy_id GROUP BY p.policy_level ORDER BY p.policy_level",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "claims",
+        "column": "policy_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-059",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT c.status, COUNT(r.reserve_id) AS reserve_count FROM claims c INNER JOIN reserves r ON r.claim_id = c.claim_id GROUP BY c.status ORDER BY c.status",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "reserves",
+        "column": "claim_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-061",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT a.name AS agent_name, COUNT(p.policy_id) AS policy_count FROM agents a INNER JOIN policies p ON p.agent_id = a.agent_id GROUP BY a.name ORDER BY a.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "policies",
+        "column": "agent_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-062",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT cu.name AS customer_name, COUNT(c.claim_id) AS claim_count FROM customers cu JOIN policies p ON p.customer_id = cu.customer_id INNER JOIN claims c ON c.policy_id = p.policy_id GROUP BY cu.name ORDER BY cu.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "claims",
+        "column": "policy_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-063",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT ct.name AS coverage_name, SUM(pc.sum_insured) AS total_insured FROM coverage_types ct INNER JOIN policy_coverages pc ON pc.coverage_type_id = ct.coverage_type_id GROUP BY ct.name ORDER BY ct.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "policy_coverages",
+        "column": "coverage_type_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-064",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT p.status, COUNT(uc.underwriting_cas_id) AS case_count FROM policies p INNER JOIN underwriting_cases uc ON uc.policy_id = p.policy_id GROUP BY p.status ORDER BY p.status",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "underwriting_cases",
+        "column": "policy_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-065",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(pay.claim_payment_id) AS payment_count, c.claim_id FROM claims c INNER JOIN claim_payments pay ON pay.claim_id = c.claim_id GROUP BY c.claim_id ORDER BY c.claim_id FETCH FIRST 20 ROWS ONLY",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "claim_payments",
+        "column": "claim_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-066",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT ag.name AS agency_name, COUNT(a.agent_id) AS agent_count FROM agencies ag INNER JOIN agents a ON a.agency_id = ag.agency_id GROUP BY ag.name ORDER BY ag.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "agents",
+        "column": "agency_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-067",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "multi_join",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT pt.name AS peril_name, COUNT(DISTINCT c.claim_id) AS claim_count FROM peril_types pt INNER JOIN perils_mapping pm ON pm.peril_type_id = pt.peril_type_id INNER JOIN policies p ON p.product_catalog_id = pm.product_catalog_id INNER JOIN claims c ON c.policy_id = p.policy_id GROUP BY pt.name ORDER BY pt.name",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "perils_mapping",
+        "column": "peril_type_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-086",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "ordering",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT p.policy_id, COUNT(c.claim_id) AS claim_count FROM policies p INNER JOIN claims c ON c.policy_id = p.policy_id GROUP BY p.policy_id ORDER BY claim_count DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "claims",
+        "column": "policy_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-088",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "ordering",
+      "sd_pattern": "left_join_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT a.name AS agent_name, COUNT(p.policy_id) AS pol_count FROM agents a INNER JOIN policies p ON p.agent_id = a.agent_id GROUP BY a.name ORDER BY pol_count DESC FETCH FIRST 5 ROWS ONLY",
+      "semantic_intent": "LEFT JOIN required to preserve unmatched left-table rows; INNER JOIN silently drops them, undercounting when right-side has no match.",
+      "d_prime": {
+        "table": "policies",
+        "column": "agent_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-004",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT MAX(1) AS max_depth FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-014",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT MAX(1) AS max_depth FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-022",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT gl_account_id AS root_id, 1 AS descendant_count FROM gl_accounts WHERE parent_account_id IS NULL ORDER BY root_id",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-036",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-037",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-038",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-039",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-040",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-115",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-116",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-117",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-118",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "parent_account_id IS NULL",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-119",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "gl_account_id = 1",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-120",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "gl_account_id = 5",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-121",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "gl_account_id = 10",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3a-122",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM gl_accounts",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "gl_accounts",
+        "child_key": "gl_account_id",
+        "parent_fk": "parent_account_id",
+        "start_with": "gl_account_id = 25",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-007",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_id = 1",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-021",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_id = 50",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-043",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_level = 'GROUP'",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-044",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_level = 'GROUP'",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-045",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_level = 'GROUP'",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-046",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_level = 'GROUP'",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-047",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_id = 1",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-048",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_id = 10",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-049",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_id = 50",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-123",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_level = 'GROUP'",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-124",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_level = 'GROUP'",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t3b-125",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "hierarchical",
+      "sd_pattern": "connect_by_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS flat_count FROM policies",
+      "semantic_intent": "CONNECT BY PRIOR required for recursive traversal; flat query returns only the root level and misses descendant nodes.",
+      "d_prime": {
+        "action": "inject_orphan_row",
+        "table": "policies",
+        "child_key": "policy_id",
+        "parent_fk": "parent_policy_id",
+        "start_with": "policy_level = 'GROUP'",
+        "injectable": true
+      }
+    },
+    {
+      "question_id": "t2a-010",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT portfolio_id FROM positions WHERE portfolio_id NOT IN (SELECT DISTINCT portfolio_id FROM transactions)",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "transactions",
+        "column": "portfolio_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-057",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "nested",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS txn_only_portfolios FROM (SELECT DISTINCT portfolio_id FROM transactions WHERE portfolio_id NOT IN (SELECT DISTINCT portfolio_id FROM positions))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "positions",
+        "column": "portfolio_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-066",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT status FROM portfolios WHERE status NOT IN (SELECT status FROM compliance_rules WHERE status = 'ENABLED' ORDER BY status)",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "compliance_rules",
+        "column": "status",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-067",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT transaction_type FROM transactions WHERE side NOT IN (SELECT DISTINCT side FROM orders ORDER BY transaction_type)",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "orders",
+        "column": "side",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2a-069",
+      "tier": 2,
+      "schema": "PORTFOLIO_MGMT",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT portfolio_id FROM positions WHERE portfolio_id NOT IN (SELECT portfolio_id FROM portfolios WHERE status = 'CLOSED' ORDER BY portfolio_id)",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "portfolios",
+        "column": "portfolio_id",
+        "action": "inject_single_null",
+        "injectable": false,
+        "note": "subquery column portfolio_id is NOT NULL on portfolios"
+      }
+    },
+    {
+      "question_id": "t2b-012",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT patient_id FROM encounters WHERE patient_id NOT IN (SELECT DISTINCT patient_id FROM encounters WHERE encounter_type = 'INPATIENT')",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "encounters",
+        "column": "patient_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-058",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT ba.patient_id FROM billing_accounts ba JOIN claims c ON c.billing_account_id = ba.billing_account_id WHERE patient_id NOT IN (SELECT DISTINCT patient_id FROM prescriptions ORDER BY patient_id)",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "prescriptions",
+        "column": "patient_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-064",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "nested",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT encounter_id FROM (SELECT DISTINCT encounter_id FROM procedures) WHERE encounter_id NOT IN (SELECT DISTINCT encounter_id FROM diagnoses ORDER BY encounter_id)",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "diagnoses",
+        "column": "encounter_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-066",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT encounter_type FROM encounters WHERE encounter_type = 'OUTPATIENT' WHERE encounter_type NOT IN (SELECT DISTINCT encounter_type FROM encounters WHERE encounter_type = 'TELEHEALTH')",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "encounters",
+        "column": "encounter_type",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-069",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS rx_only_providers FROM (SELECT DISTINCT provider_id FROM prescriptions WHERE provider_id NOT IN (SELECT DISTINCT provider_id FROM encounters))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "encounters",
+        "column": "provider_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t2b-071",
+      "tier": 2,
+      "schema": "HEALTHCARE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS null_ins_non_active FROM (SELECT mrn FROM patients WHERE insurance_id IS NULL WHERE mrn NOT IN (SELECT mrn FROM patients WHERE status = 'ACTIVE'))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "patients",
+        "column": "mrn",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-015",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS names_only_in_customers FROM (SELECT name FROM customers WHERE name NOT IN (SELECT name FROM parties))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "parties",
+        "column": "name",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-075",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS cust_only FROM (SELECT name FROM customers WHERE name NOT IN (SELECT name FROM parties))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "parties",
+        "column": "name",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3a-077",
+      "tier": 3,
+      "schema": "CORE_BANKING",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS txn_not_card FROM (SELECT DISTINCT account_id FROM transactions WHERE account_id NOT IN (SELECT DISTINCT account_id FROM cards))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "cards",
+        "column": "account_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-020",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT DISTINCT claim_id FROM reserves WHERE claim_id NOT IN (SELECT claim_id FROM claims WHERE status = 'OPEN')",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_id",
+        "action": "inject_single_null",
+        "injectable": false,
+        "note": "subquery column claim_id is NOT NULL on claims"
+      }
+    },
+    {
+      "question_id": "t3b-080",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS diff FROM (SELECT DISTINCT claim_id FROM reserves WHERE claim_id NOT IN (SELECT claim_id FROM claims WHERE status = 'OPEN'))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "claims",
+        "column": "claim_id",
+        "action": "inject_single_null",
+        "injectable": false,
+        "note": "subquery column claim_id is NOT NULL on claims"
+      }
+    },
+    {
+      "question_id": "t3b-081",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS pol_diff FROM (SELECT DISTINCT policy_id FROM claims WHERE policy_id NOT IN (SELECT policy_id FROM policy_endorsements))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "policy_endorsements",
+        "column": "policy_id",
+        "action": "inject_single_null"
+      }
+    },
+    {
+      "question_id": "t3b-083",
+      "tier": 3,
+      "schema": "INSURANCE",
+      "category": "set_operation",
+      "sd_pattern": "minus_trap",
+      "distractor_mode": "template",
+      "distractor_sql": "SELECT COUNT(*) AS status_diff FROM (SELECT DISTINCT status FROM claims WHERE status NOT IN (SELECT DISTINCT status FROM policies))",
+      "semantic_intent": "MINUS required for NULL-safe set difference; NOT IN returns empty set when the subquery column contains any NULL value.",
+      "d_prime": {
+        "table": "policies",
+        "column": "status",
+        "action": "inject_single_null"
+      }
+    }
+  ]
+}

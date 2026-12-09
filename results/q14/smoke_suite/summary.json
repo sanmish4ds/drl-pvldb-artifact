@@ -1,0 +1,33 @@
+{
+ "B0": {
+  "n": 10,
+  "correct": 3,
+  "outcomes": {
+   "delivered_incorrect": 6,
+   "delivered_correct": 3,
+   "exec_error": 1
+  },
+  "ex": 0.3
+ },
+ "B2NH": {
+  "n": 10,
+  "correct": 3,
+  "outcomes": {
+   "delivered_incorrect": 5,
+   "delivered_correct": 3,
+   "unparseable": 1,
+   "exec_error": 1
+  },
+  "ex": 0.3
+ },
+ "B3NH": {
+  "n": 10,
+  "correct": 3,
+  "outcomes": {
+   "delivered_incorrect": 6,
+   "delivered_correct": 3,
+   "rejected": 1
+  },
+  "ex": 0.3
+ }
+}

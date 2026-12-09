@@ -1,0 +1,174 @@
+{
+  "config": {
+    "db": "drl_pgbench",
+    "scale": 2,
+    "duration": 10,
+    "repeats": 2,
+    "writers": 2,
+    "analytic_clients": 1,
+    "out": "results/pgbench_smoke"
+  },
+  "results": [
+    {
+      "repeat": 0,
+      "mode": "expensive_DRL",
+      "n_writer_tx": 79784,
+      "tps": 7978.4,
+      "latency_p50_ms": 0.196,
+      "latency_p95_ms": 0.583,
+      "latency_p99_ms": 0.806,
+      "analytic": {
+        "delivered": 0,
+        "rejected": 758,
+        "errors": 0
+      },
+      "elapsed_s": 10.026071663000039,
+      "exit_code": 0
+    },
+    {
+      "repeat": 0,
+      "mode": "writer_only",
+      "n_writer_tx": 80143,
+      "tps": 8014.3,
+      "latency_p50_ms": 0.189,
+      "latency_p95_ms": 0.574,
+      "latency_p99_ms": 0.781,
+      "analytic": {
+        "delivered": 0,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.028304587000093,
+      "exit_code": 0
+    },
+    {
+      "repeat": 0,
+      "mode": "expensive_no_admission",
+      "n_writer_tx": 83740,
+      "tps": 8374.0,
+      "latency_p50_ms": 0.187,
+      "latency_p95_ms": 0.554,
+      "latency_p99_ms": 0.765,
+      "analytic": {
+        "delivered": 138,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.029678326999601,
+      "exit_code": 0
+    },
+    {
+      "repeat": 0,
+      "mode": "cheap_no_admission",
+      "n_writer_tx": 79325,
+      "tps": 7932.5,
+      "latency_p50_ms": 0.194,
+      "latency_p95_ms": 0.579,
+      "latency_p99_ms": 0.761,
+      "analytic": {
+        "delivered": 28039,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.03104120900025,
+      "exit_code": 0
+    },
+    {
+      "repeat": 0,
+      "mode": "cheap_DRL",
+      "n_writer_tx": 83064,
+      "tps": 8306.4,
+      "latency_p50_ms": 0.189,
+      "latency_p95_ms": 0.543,
+      "latency_p99_ms": 0.708,
+      "analytic": {
+        "delivered": 5222,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.028755145000105,
+      "exit_code": 0
+    },
+    {
+      "repeat": 1,
+      "mode": "expensive_no_admission",
+      "n_writer_tx": 75040,
+      "tps": 7504.0,
+      "latency_p50_ms": 0.19,
+      "latency_p95_ms": 0.613,
+      "latency_p99_ms": 1.324,
+      "analytic": {
+        "delivered": 141,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.030328945999827,
+      "exit_code": 0
+    },
+    {
+      "repeat": 1,
+      "mode": "writer_only",
+      "n_writer_tx": 86372,
+      "tps": 8637.2,
+      "latency_p50_ms": 0.188,
+      "latency_p95_ms": 0.522,
+      "latency_p99_ms": 0.731,
+      "analytic": {
+        "delivered": 0,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.031271505000404,
+      "exit_code": 0
+    },
+    {
+      "repeat": 1,
+      "mode": "expensive_DRL",
+      "n_writer_tx": 80491,
+      "tps": 8049.1,
+      "latency_p50_ms": 0.189,
+      "latency_p95_ms": 0.554,
+      "latency_p99_ms": 0.761,
+      "analytic": {
+        "delivered": 0,
+        "rejected": 763,
+        "errors": 0
+      },
+      "elapsed_s": 10.02877258799981,
+      "exit_code": 0
+    },
+    {
+      "repeat": 1,
+      "mode": "cheap_DRL",
+      "n_writer_tx": 78333,
+      "tps": 7833.3,
+      "latency_p50_ms": 0.191,
+      "latency_p95_ms": 0.561,
+      "latency_p99_ms": 0.75,
+      "analytic": {
+        "delivered": 5231,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.030576107999877,
+      "exit_code": 0
+    },
+    {
+      "repeat": 1,
+      "mode": "cheap_no_admission",
+      "n_writer_tx": 81297,
+      "tps": 8129.7,
+      "latency_p50_ms": 0.193,
+      "latency_p95_ms": 0.544,
+      "latency_p99_ms": 0.742,
+      "analytic": {
+        "delivered": 27450,
+        "rejected": 0,
+        "errors": 0
+      },
+      "elapsed_s": 10.028484802000094,
+      "exit_code": 0
+    }
+  ],
+  "warning": "smoke test only: small warm-cache DB, closed-loop load, few repeats; not evidence of production isolation"
+}

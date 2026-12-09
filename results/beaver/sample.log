@@ -1,0 +1,56 @@
+gold error dw_real_69 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_98 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_97 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_86 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_99 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_85 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_105 ValueError: forbidden AST: PropertyEQ
+gold error dw_real_89 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_101 OperationalError: (4016, 'Window function is not allowed in window specification')
+gold error dw_real_102 OperationalError: (4016, 'Window function is not allowed in window specification')
+gold error dw_real_92 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_real_100 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'dw.GR
+gold error dw_real_79 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+dw_real 108
+gold error neutron_577 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_566 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error neutron_67 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_48 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_769 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_361 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_922 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error neutron_767 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error neutron_587 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_94 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_739 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_189 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_962 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error neutron_408 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_76 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_701 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_680 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_0 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_645 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_151 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_161 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_861 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_347 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'neutr
+gold error neutron_842 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_66 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_11 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error neutron_215 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+neutron 90
+gold error dw_3577 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error dw_1155 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error dw_4348 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error dw_2717 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error dw_1689 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error dw_2746 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error dw_3482 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error dw_154 OperationalError: (1370, "execute command denied to user 'drl_beaver'@'localhost' for routine 'dw.GR
+gold error dw_5781 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error dw_4305 OperationalError: (4017, "Window frame is not allowed with 'dense_rank'")
+gold error dw_2914 OperationalError: (1221, 'Incorrect usage of CUBE/ROLLUP and ORDER BY')
+gold error dw_5469 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+gold error dw_3182 OperationalError: (4017, "Window frame is not allowed with 'row_number'")
+dw 89

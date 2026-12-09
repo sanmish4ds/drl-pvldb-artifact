@@ -1,0 +1,7 @@
+{
+ "n": 200,
+ "matched": 200,
+ "byte_identical": 198,
+ "hosts": "Mac mini (M4) vs MacBook Pro (M5 Pro)",
+ "model": "qwen2.5:7b-instruct 845dbda0ea48"
+}

@@ -1,0 +1,18 @@
+{
+ "source": "Anthropic /v1/messages/count_tokens (free), 90 stratified requests, run on Mac mini 2026-11-20",
+ "model": "claude-sonnet-5-5",
+ "ratios": {
+  "bird|B0": 1.6455594311778912,
+  "bird|B2": 1.6809835045129162,
+  "bird|ORACLE": 1.7132987910189983,
+  "suite|B0": 1.6522354845235687,
+  "suite|B1": 1.952671755725191,
+  "suite|B2": 1.7799043062200957,
+  "suite|B2NH": 1.8033395176252318,
+  "suite|LEX": 1.7756062251176257,
+  "suite|ORACLE": 1.8622340425531916,
+  "overall": 1.7391553717511397
+ },
+ "output_ratio_assumed": 1.0,
+ "note": "output tokens scaled by the same per-setup Claude/o200k ratio (SQL text); output_ratio_assumed is an extra multiplier"
+}

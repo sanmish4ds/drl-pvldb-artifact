@@ -1,0 +1,542 @@
+[
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird396__B0",
+  "o200k_input": 543,
+  "claude_input": 885
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird377__B0",
+  "o200k_input": 526,
+  "claude_input": 861
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird752__B0",
+  "o200k_input": 226,
+  "claude_input": 434
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird273__B0",
+  "o200k_input": 193,
+  "claude_input": 374
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird795__B0",
+  "o200k_input": 219,
+  "claude_input": 422
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird919__B0",
+  "o200k_input": 386,
+  "claude_input": 626
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird86__B0",
+  "o200k_input": 506,
+  "claude_input": 743
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird847__B0",
+  "o200k_input": 423,
+  "claude_input": 674
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird72__B0",
+  "o200k_input": 516,
+  "claude_input": 767
+ },
+ {
+  "stratum": "bird|B0",
+  "custom_id": "bird234__B0",
+  "o200k_input": 189,
+  "claude_input": 347
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird613__B2",
+  "o200k_input": 306,
+  "claude_input": 523
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird890__B2",
+  "o200k_input": 272,
+  "claude_input": 452
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird399__B2",
+  "o200k_input": 437,
+  "claude_input": 718
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird568__B2",
+  "o200k_input": 182,
+  "claude_input": 317
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird523__B2",
+  "o200k_input": 553,
+  "claude_input": 890
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird1463__B2",
+  "o200k_input": 195,
+  "claude_input": 343
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird295__B2",
+  "o200k_input": 175,
+  "claude_input": 337
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird1229__B2",
+  "o200k_input": 346,
+  "claude_input": 562
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird577__B2",
+  "o200k_input": 304,
+  "claude_input": 530
+ },
+ {
+  "stratum": "bird|B2",
+  "custom_id": "bird340__B2",
+  "o200k_input": 443,
+  "claude_input": 729
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird1515__ORACLE",
+  "o200k_input": 179,
+  "claude_input": 300
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird675__ORACLE",
+  "o200k_input": 199,
+  "claude_input": 340
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird633__ORACLE",
+  "o200k_input": 280,
+  "claude_input": 495
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird784__ORACLE",
+  "o200k_input": 167,
+  "claude_input": 315
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird939__ORACLE",
+  "o200k_input": 221,
+  "claude_input": 381
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird1189__ORACLE",
+  "o200k_input": 245,
+  "claude_input": 428
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird1213__ORACLE",
+  "o200k_input": 291,
+  "claude_input": 458
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird61__ORACLE",
+  "o200k_input": 298,
+  "claude_input": 482
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird533__ORACLE",
+  "o200k_input": 182,
+  "claude_input": 317
+ },
+ {
+  "stratum": "bird|ORACLE",
+  "custom_id": "bird678__ORACLE",
+  "o200k_input": 254,
+  "claude_input": 452
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t2a-0066__B0",
+  "o200k_input": 1250,
+  "claude_input": 2034
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t1a-036__B0",
+  "o200k_input": 330,
+  "claude_input": 577
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t3a-0204__B0",
+  "o200k_input": 4169,
+  "claude_input": 6757
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t1a-0182__B0",
+  "o200k_input": 336,
+  "claude_input": 596
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t1a-0174__B0",
+  "o200k_input": 326,
+  "claude_input": 575
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t2a-0059__B0",
+  "o200k_input": 1249,
+  "claude_input": 2035
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t2a-025__B0",
+  "o200k_input": 1249,
+  "claude_input": 2032
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t1a-0051__B0",
+  "o200k_input": 322,
+  "claude_input": 569
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t1a-0176__B0",
+  "o200k_input": 328,
+  "claude_input": 579
+ },
+ {
+  "stratum": "suite|B0",
+  "custom_id": "t1a-0193__B0",
+  "o200k_input": 327,
+  "claude_input": 580
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t2a-0060__B1",
+  "o200k_input": 411,
+  "claude_input": 812
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t2a-065__B1",
+  "o200k_input": 415,
+  "claude_input": 818
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t2a-0097__B1",
+  "o200k_input": 418,
+  "claude_input": 828
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t3b-008__B1",
+  "o200k_input": 310,
+  "claude_input": 603
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t1a-0125__B1",
+  "o200k_input": 448,
+  "claude_input": 814
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t3a-0226__B1",
+  "o200k_input": 359,
+  "claude_input": 718
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t2a-102__B1",
+  "o200k_input": 411,
+  "claude_input": 811
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t2a-039__B1",
+  "o200k_input": 414,
+  "claude_input": 812
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t2b-027__B1",
+  "o200k_input": 330,
+  "claude_input": 640
+ },
+ {
+  "stratum": "suite|B1",
+  "custom_id": "t2a-106__B1",
+  "o200k_input": 414,
+  "claude_input": 818
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t1a-0058__B2",
+  "o200k_input": 247,
+  "claude_input": 441
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t3a-0301__B2",
+  "o200k_input": 287,
+  "claude_input": 503
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t3b-107__B2",
+  "o200k_input": 287,
+  "claude_input": 516
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t3b-081__B2",
+  "o200k_input": 280,
+  "claude_input": 510
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t2a-0071__B2",
+  "o200k_input": 295,
+  "claude_input": 525
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t3a-0302__B2",
+  "o200k_input": 275,
+  "claude_input": 477
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t1a-033__B2",
+  "o200k_input": 245,
+  "claude_input": 440
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t1b-006__B2",
+  "o200k_input": 245,
+  "claude_input": 437
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t2b-025__B2",
+  "o200k_input": 269,
+  "claude_input": 475
+ },
+ {
+  "stratum": "suite|B2",
+  "custom_id": "t2b-038__B2",
+  "o200k_input": 287,
+  "claude_input": 512
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t3a-086__B2NH",
+  "o200k_input": 288,
+  "claude_input": 517
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t2a-0105__B2NH",
+  "o200k_input": 298,
+  "claude_input": 525
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t3b-028__B2NH",
+  "o200k_input": 248,
+  "claude_input": 449
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t3a-0227__B2NH",
+  "o200k_input": 243,
+  "claude_input": 442
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t3a-0272__B2NH",
+  "o200k_input": 285,
+  "claude_input": 509
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t2a-0100__B2NH",
+  "o200k_input": 284,
+  "claude_input": 524
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t3b-075__B2NH",
+  "o200k_input": 248,
+  "claude_input": 450
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t1a-0138__B2NH",
+  "o200k_input": 262,
+  "claude_input": 461
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t2a-0063__B2NH",
+  "o200k_input": 257,
+  "claude_input": 471
+ },
+ {
+  "stratum": "suite|B2NH",
+  "custom_id": "t3b-110__B2NH",
+  "o200k_input": 282,
+  "claude_input": 512
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t2a-018__LEX",
+  "o200k_input": 288,
+  "claude_input": 508
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t3b-011__LEX",
+  "o200k_input": 277,
+  "claude_input": 488
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t3a-006__LEX",
+  "o200k_input": 287,
+  "claude_input": 517
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t2b-016__LEX",
+  "o200k_input": 279,
+  "claude_input": 498
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t3a-043__LEX",
+  "o200k_input": 284,
+  "claude_input": 496
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t2a-0012__LEX",
+  "o200k_input": 288,
+  "claude_input": 501
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t2a-052__LEX",
+  "o200k_input": 274,
+  "claude_input": 473
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t1a-0170__LEX",
+  "o200k_input": 255,
+  "claude_input": 462
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t3a-0222__LEX",
+  "o200k_input": 278,
+  "claude_input": 507
+ },
+ {
+  "stratum": "suite|LEX",
+  "custom_id": "t1a-0256__LEX",
+  "o200k_input": 253,
+  "claude_input": 456
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t1a-0120__ORACLE",
+  "o200k_input": 213,
+  "claude_input": 385
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t2b-008__ORACLE",
+  "o200k_input": 188,
+  "claude_input": 357
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t3a-0487__ORACLE",
+  "o200k_input": 189,
+  "claude_input": 356
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t2a-0027__ORACLE",
+  "o200k_input": 177,
+  "claude_input": 333
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t1a-0246__ORACLE",
+  "o200k_input": 171,
+  "claude_input": 324
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t3a-0381__ORACLE",
+  "o200k_input": 191,
+  "claude_input": 347
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t1a-0122__ORACLE",
+  "o200k_input": 217,
+  "claude_input": 403
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t1a-0041__ORACLE",
+  "o200k_input": 163,
+  "claude_input": 307
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t1b-022__ORACLE",
+  "o200k_input": 175,
+  "claude_input": 330
+ },
+ {
+  "stratum": "suite|ORACLE",
+  "custom_id": "t3a-0305__ORACLE",
+  "o200k_input": 196,
+  "claude_input": 359
+ }
+]

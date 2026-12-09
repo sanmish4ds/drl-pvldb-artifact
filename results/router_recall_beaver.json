@@ -1,0 +1,74 @@
+{
+  "benchmark": "beaver",
+  "n_questions": 7857,
+  "max_tables": 5,
+  "results": {
+    "q|DRL": {
+      "n": 7857,
+      "all_gold_recall": 0.03843706249204531,
+      "all_gold_recall_wilson95": [
+        0.03440668051234272,
+        0.04291857687485613
+      ],
+      "mean_recall": 0.2846463875100759,
+      "join_safe": 0.030164184803360063,
+      "minimal": 0.0,
+      "mean_tokens": 287.15909380170547,
+      "mean_full_schema_tokens": 5965.615120274914,
+      "mean_tables_selected": 3.477154130075092
+    },
+    "q|LEX@budget": {
+      "n": 7857,
+      "all_gold_recall": 0.03360061092019855,
+      "all_gold_recall_wilson95": [
+        0.02983844603372457,
+        0.03781863536580396
+      ],
+      "mean_recall": 0.3380064486020958,
+      "join_safe": 0.012982054219167621,
+      "minimal": 0.0,
+      "mean_tokens": 284.383861524755,
+      "mean_full_schema_tokens": 5965.615120274914,
+      "mean_tables_selected": 7.28420516736668
+    },
+    "q+evidence|DRL": {
+      "n": 7857,
+      "all_gold_recall": 0.03843706249204531,
+      "all_gold_recall_wilson95": [
+        0.03440668051234272,
+        0.04291857687485613
+      ],
+      "mean_recall": 0.2846463875100759,
+      "join_safe": 0.030164184803360063,
+      "minimal": 0.0,
+      "mean_tokens": 287.15909380170547,
+      "mean_full_schema_tokens": 5965.615120274914,
+      "mean_tables_selected": 3.477154130075092
+    },
+    "q+evidence|LEX@budget": {
+      "n": 7857,
+      "all_gold_recall": 0.03360061092019855,
+      "all_gold_recall_wilson95": [
+        0.02983844603372457,
+        0.03781863536580396
+      ],
+      "mean_recall": 0.3380064486020958,
+      "join_safe": 0.012982054219167621,
+      "minimal": 0.0,
+      "mean_tokens": 284.383861524755,
+      "mean_full_schema_tokens": 5965.615120274914,
+      "mean_tables_selected": 7.28420516736668
+    },
+    "q|paired_DRL_vs_LEX": {
+      "drl_only": 218,
+      "lex_only": 180,
+      "mcnemar_exact_p": 0.06351176625075594
+    },
+    "q+evidence|paired_DRL_vs_LEX": {
+      "drl_only": 218,
+      "lex_only": 180,
+      "mcnemar_exact_p": 0.06351176625075594
+    }
+  },
+  "gold_parse_failures": 0
+}

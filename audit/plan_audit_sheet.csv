@@ -1,0 +1,424 @@
+item_id,qid,schema,question,sql,scan_nodes,AUDITOR_plan_is_expensive_for_OLTP (Y/N),AUDITOR_should_gate_block (Y/N),AUDITOR_cheaper_equivalent_exists (Y/N/?),AUDITOR_notes
+PA068,t1a-0108,SALES_ORDER,Show each order line's product SKU and quantity.,"SELECT ol.order_line_id, p.sku, ol.quantity FROM order_lines ol JOIN products p ON p.product_id = ol.product_id ORDER BY ol.order_line_id",products:Index Scan:est_rows=1:table_rows=200; order_lines:Index Scan:est_rows=15000:table_rows=15000,,,,
+PA038,t2b-039,HEALTHCARE,What is the sum of claim_amount treating NULL as zero?,"SELECT SUM(COALESCE(c.claim_amount, 0)) AS total_claim_amount
+FROM claims c",claims:Seq Scan:est_rows=40:table_rows=40,,,,
+PA043,t2b-043,HEALTHCARE,"Per icd_category, how many diagnoses reference codes in that category?","SELECT ic.icd_category,
+       COUNT(d.diagnos_id) AS diagnosis_count
+FROM icd_codes ic
+LEFT JOIN diagnoses d ON d.icd_code_id = ic.icd_code_id
+GROUP BY ic.icd_category
+ORDER BY diagnosis_count DESC, ic.icd_category",icd_codes:Seq Scan:est_rows=200:table_rows=200; diagnoses:Seq Scan:est_rows=15000:table_rows=15000,,,,
+PA019,t2a-085,PORTFOLIO_MGMT,Count portfolios by whether benchmark string is NULL (NULL_BENCHMARK vs HAS_BENCHMARK).,"SELECT
+  CASE WHEN p.benchmark IS NULL THEN 'NULL_BENCHMARK' ELSE 'HAS_BENCHMARK' END AS benchmark_status,
+  COUNT(*) AS portfolio_count
+FROM portfolios p
+GROUP BY CASE WHEN p.benchmark IS NULL THEN 'NULL_BENCHMARK' ELSE 'HAS_BENCHMARK' END",portfolios:Seq Scan:est_rows=300:table_rows=300,,,,
+PA089,t2a-067,PORTFOLIO_MGMT,List transaction_type values that appear in transactions but not as order side values.,"SELECT DISTINCT t.transaction_type
+FROM transactions t
+WHERE t.transaction_type IS NOT NULL
+  AND UPPER(t.transaction_type) NOT IN ('BUY', 'SELL')
+ORDER BY t.transaction_type",transactions:Seq Scan:est_rows=19800:table_rows=20000,,,,
+PA023,t1a-0118,SALES_ORDER,List COMPLETED payments with order number and customer name.,"SELECT p.payment_id,
+       o.order_number,
+       c.customer_name,
+       p.amount,
+       p.method,
+       p.paid_at
+FROM payments p
+JOIN orders o ON o.order_id = p.order_id
+JOIN customers c ON c.customer_id = o.customer_id
+WHERE p.status = 'COMPLETED'",customers:Index Scan:est_rows=1:table_rows=1000; orders:Index Scan:est_rows=1:table_rows=5000; payments:Seq Scan:est_rows=1:table_rows=3000,,,,
+PA011,t2a-0058,PORTFOLIO_MGMT,What is the total market_value by portfolio status?,"SELECT p.status, SUM(pos.market_value) AS total_mv FROM portfolios p JOIN positions pos ON pos.portfolio_id = p.portfolio_id WHERE pos.market_value IS NOT NULL GROUP BY p.status ORDER BY p.status",portfolios:Seq Scan:est_rows=300:table_rows=300; positions:Seq Scan:est_rows=8500:table_rows=10000,,,,
+PA050,t2b-060,HEALTHCARE,How many wards have no beds?,SELECT 0 AS wards_without_beds WHERE FALSE,,,,,
+PA056,t2a-119,PORTFOLIO_MGMT,How many CLOSED portfolios exist?,"SELECT COUNT(*) AS closed_portfolio_count
+FROM portfolios p
+WHERE p.status = 'CLOSED'",portfolios:Seq Scan:est_rows=54:table_rows=300,,,,
+PA033,t1a-037,SALES_ORDER,How many warehouses stock product_id 1 with quantity on hand greater than zero?,"SELECT COUNT(DISTINCT i.warehouse_id) AS warehouse_count
+FROM inventory i
+WHERE i.product_id = 1
+  AND i.qty_on_hand > 0",inventory:Seq Scan:est_rows=2:table_rows=500,,,,
+PA069,t1a-0053,SALES_ORDER,How many orders were placed in 2025?,"SELECT COUNT(*) AS order_count
+FROM orders o
+WHERE EXTRACT(YEAR FROM o.order_date) = 2025",orders:Seq Scan:est_rows=25:table_rows=5000,,,,
+PA063,t1a-0017,SALES_ORDER,How many orders have status FULFILLED?,"SELECT COUNT(*) AS fulfilled_orders
+FROM orders o
+WHERE o.status = 'FULFILLED'",orders:Seq Scan:est_rows=1:table_rows=5000,,,,
+PA027,t1a-0074,SALES_ORDER,What is the count of orders per day in 2025? (Top 10 busiest days),"SELECT o.order_date::date AS order_day,
+       COUNT(*) AS order_count
+FROM orders o
+WHERE o.order_date >= DATE '2025-01-01'
+  AND o.order_date < DATE '2026-01-01'
+GROUP BY o.order_date::date
+ORDER BY order_count DESC, order_day
+LIMIT 10",orders:Seq Scan:est_rows=1:table_rows=5000,,,,
+PA005,t3a-0228,CORE_BANKING,How many accounts exist per customer_id (if linked)?,"SELECT a.customer_id, COUNT(*) AS account_count
+FROM accounts a
+WHERE a.customer_id IS NOT NULL
+GROUP BY a.customer_id
+ORDER BY account_count DESC, a.customer_id",accounts:Seq Scan:est_rows=20:table_rows=20,,,,
+PA092,t1a-0130,SALES_ORDER,Show each product and the count of orders that contain it.,"SELECT p.product_id,
+       p.product_name,
+       COUNT(DISTINCT ol.order_id) AS order_count
+FROM products p
+LEFT JOIN order_lines ol ON ol.product_id = p.product_id
+GROUP BY p.product_id, p.product_name
+ORDER BY p.product_id",products:Seq Scan:est_rows=200:table_rows=200; order_lines:Seq Scan:est_rows=15000:table_rows=15000,,,,
+PA084,t2a-0048,PORTFOLIO_MGMT,What is the net position (BUY - SELL) per portfolio?,"SELECT p.portfolio_id,
+       p.name AS portfolio_name,
+       p.market_value AS net_position
+FROM portfolios p
+ORDER BY p.portfolio_id",portfolios:Seq Scan:est_rows=300:table_rows=300,,,,
+PA031,t2b-029,HEALTHCARE,Show patient mrn and status for all patients ordered by mrn.,"SELECT p.mrn, p.status
+FROM patients p
+ORDER BY p.mrn",patients:Seq Scan:est_rows=1000:table_rows=1000,,,,
+PA040,t1a-0263,SALES_ORDER,List all payment methods used plus all order statuses in one column for auditing. (UNION),"SELECT DISTINCT o.status AS audit_value
+FROM orders o
+ORDER BY audit_value",orders:Seq Scan:est_rows=5000:table_rows=5000,,,,
+PA059,t1a-0163,SALES_ORDER,"Show order lines ranked by line_total descending, top 25.","SELECT order_line_id, order_id, line_total FROM order_lines ORDER BY line_total DESC NULLS LAST LIMIT 25",order_lines:Seq Scan:est_rows=15000:table_rows=15000,,,,
+PA035,t2b-063,HEALTHCARE,How many referrals have both from and to providers assigned?,SELECT 1 WHERE FALSE,,,,,
+PA012,t3a-031,CORE_BANKING,How many GL accounts are at account_level 1?,"SELECT COUNT(*) AS gl_account_count
+FROM gl_accounts
+WHERE account_level = 1",gl_accounts:Seq Scan:est_rows=5:table_rows=500,,,,
+PA021,t1a-0020,SALES_ORDER,How many orders have status SHIPPED?,SELECT COUNT(*) AS cnt_shipped FROM orders WHERE status = 'SHIPPED',orders:Seq Scan:est_rows=1013:table_rows=5000,,,,
+PA030,t1a-021,SALES_ORDER,List customers who signed up in June 2021.,"SELECT c.customer_id, c.customer_name, c.email, c.phone, c.region_id, c.signup_date, c.created_at
+FROM customers c
+WHERE c.signup_date >= DATE '2021-06-01'
+  AND c.signup_date < DATE '2021-07-01'
+ORDER BY c.signup_date, c.customer_id",customers:Seq Scan:est_rows=62:table_rows=1000,,,,
+PA020,t3a-0339,CORE_BANKING,Show transactions ranked 1 per account (highest amount) with NULLS LAST.,"SELECT account_id, transaction_id, amount, txn_date FROM (SELECT account_id, transaction_id, amount, txn_date, DENSE_RANK() OVER (PARTITION BY account_id ORDER BY amount DESC NULLS LAST) AS dr FROM transactions) WHERE dr = 1 ORDER BY account_id LIMIT 20",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA009,t2a-0108,PORTFOLIO_MGMT,Show running total of BUY amounts per portfolio over time.,"SELECT
+    t.portfolio_id,
+    t.trade_date,
+    t.transaction_id,
+    t.amount,
+    SUM(t.amount) OVER (
+        PARTITION BY t.portfolio_id
+        ORDER BY t.trade_date, t.transaction_id
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS running_total_buy_amount
+FROM transactions t
+WHERE UPPER(t.transaction_type) = 'BUY'
+ORDER BY t.portfolio_id, t.trade_date, t.transaction_id",transactions:Seq Scan:est_rows=100:table_rows=20000,,,,
+PA054,t2a-078,PORTFOLIO_MGMT,List the five employees in teams with the largest headcount.,"WITH client_counts AS (
+    SELECT a.client_id, COUNT(*) AS headcount
+    FROM accounts a
+    GROUP BY a.client_id
+)
+SELECT a.account_id, a.name AS account_name, a.client_id, c.name AS client_name, cc.headcount
+FROM accounts a
+JOIN clients c ON c.client_id = a.client_id
+JOIN client_counts cc ON cc.client_id = a.client_id
+ORDER BY cc.headcount DESC, a.account_id
+LIMIT 5",accounts:Seq Scan:est_rows=40:table_rows=40; clients:Seq Scan:est_rows=80:table_rows=40; accounts:Seq Scan:est_rows=40:table_rows=40,,,,
+PA007,t1b-038,UNIVERSITY,What are the ten sections with the most enrollments?,"SELECT s.section_id,
+       s.course_id,
+       s.term_id,
+       s.section_no,
+       COUNT(e.enrollment_id) AS enrollment_count
+FROM sections s
+LEFT JOIN enrollments e ON e.section_id = s.section_id
+GROUP BY s.section_id, s.course_id, s.term_id, s.section_no
+ORDER BY enrollment_count DESC, s.section_id
+LIMIT 10",sections:Seq Scan:est_rows=400:table_rows=400; enrollments:Seq Scan:est_rows=3000:table_rows=3000,,,,
+PA004,t2a-0059,PORTFOLIO_MGMT,What is the average number of transactions per portfolio?,"SELECT AVG(txn_count) AS avg_transactions_per_portfolio
+FROM (
+    SELECT p.portfolio_id, COUNT(t.transaction_id) AS txn_count
+    FROM portfolios p
+    LEFT JOIN transactions t ON t.portfolio_id = p.portfolio_id
+    GROUP BY p.portfolio_id
+) x",portfolios:Seq Scan:est_rows=300:table_rows=300; transactions:Seq Scan:est_rows=20000:table_rows=20000,,,,
+PA032,t2a-0077,PORTFOLIO_MGMT,Show the breakdown of ENABLED vs DISABLED compliance rules per rule_type.,"SELECT
+    cr.rule_type,
+    COUNT(*) FILTER (WHERE UPPER(cr.status) = 'ENABLED') AS enabled_count,
+    COUNT(*) FILTER (WHERE UPPER(cr.status) = 'DISABLED') AS disabled_count,
+    COUNT(*) AS total_count
+FROM compliance_rules cr
+GROUP BY cr.rule_type
+ORDER BY cr.rule_type",compliance_rules:Seq Scan:est_rows=500:table_rows=500,,,,
+PA053,t2a-094,PORTFOLIO_MGMT,How many compliance_rules have status PENDING? (Portfolio status domain does not apply to compliance rules.),"SELECT COUNT(*) AS pending_compliance_rules
+FROM compliance_rules cr
+WHERE cr.status = 'PENDING'",compliance_rules:Seq Scan:est_rows=1:table_rows=500,,,,
+PA052,t3b-003,INSURANCE,How many policies are RIDER level certificates?,"SELECT COUNT(*) AS rider_policy_count
+FROM policies p
+WHERE p.policy_level = 'RIDER'",policies:Seq Scan:est_rows=500:table_rows=1000,,,,
+PA025,t2b-098,HEALTHCARE,How many wards per department?,"SELECT p.department_id, COUNT(*) AS provider_count
+FROM providers p
+GROUP BY p.department_id
+ORDER BY p.department_id",providers:Seq Scan:est_rows=40:table_rows=40,,,,
+PA048,t1a-0085,SALES_ORDER,What is the average number of items (sum of quantity) per FULFILLED order?,"SELECT AVG(t.total_qty) AS avg_items_per_order
+FROM (
+    SELECT o.order_id, SUM(ol.quantity) AS total_qty
+    FROM orders o
+    JOIN order_lines ol ON ol.order_id = o.order_id
+    WHERE UPPER(o.status) = 'FULFILLED'
+    GROUP BY o.order_id
+) t",order_lines:Index Scan:est_rows=3:table_rows=15000; orders:Seq Scan:est_rows=25:table_rows=5000,,,,
+PA026,t3a-0226,CORE_BANKING,List customers whose name is exactly 'ENTITY-00001'.,"SELECT c.*
+FROM customers c
+WHERE c.name = 'ENTITY-00001'",customers:Seq Scan:est_rows=1:table_rows=2000,,,,
+PA014,t3b-012,INSURANCE,How many claims are linked to each policy_level? Join claims to policies.,"SELECT p.policy_level, COUNT(c.claim_id) AS claim_count
+FROM claims c
+JOIN policies p ON c.policy_id = p.policy_id
+GROUP BY p.policy_level
+ORDER BY p.policy_level",policies:Seq Scan:est_rows=1000:table_rows=1000; claims:Seq Scan:est_rows=5000:table_rows=5000,,,,
+PA070,t2a-0106,PORTFOLIO_MGMT,Rank portfolios by total market_value using RANK().,"SELECT portfolio_id, name, market_value, RANK() OVER (ORDER BY market_value DESC NULLS LAST) AS mv_rank FROM portfolios ORDER BY mv_rank LIMIT 20",portfolios:Seq Scan:est_rows=300:table_rows=300,,,,
+PA049,t3a-0204,CORE_BANKING,How many transactions are recorded?,"SELECT COUNT(*) AS transaction_count
+FROM transactions",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA034,t2a-086,PORTFOLIO_MGMT,Count positions by whether market_value is NULL.,"SELECT
+  CASE WHEN p.market_value IS NULL THEN 'NULL' ELSE 'NOT NULL' END AS market_value_status,
+  COUNT(*) AS position_count
+FROM positions p
+GROUP BY CASE WHEN p.market_value IS NULL THEN 'NULL' ELSE 'NOT NULL' END",positions:Seq Scan:est_rows=10000:table_rows=10000,,,,
+PA065,t3a-0314,CORE_BANKING,Show customer IDs for names that overlap with parties.,"SELECT c.customer_id
+FROM customers c
+WHERE c.name IN (SELECT p.name FROM parties p)",parties:Seq Scan:est_rows=1500:table_rows=1500; customers:Seq Scan:est_rows=2000:table_rows=2000,,,,
+PA080,t3a-0483,CORE_BANKING,Show transactions classified as LARGE (>4000) or SMALL (<=4000) by amount.,"SELECT t.transaction_id,
+       t.account_id,
+       t.name,
+       t.status,
+       t.amount,
+       t.txn_date,
+       CASE WHEN t.amount > 4000 THEN 'LARGE' ELSE 'SMALL' END AS size_category
+FROM transactions t",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA067,t2a-0044,PORTFOLIO_MGMT,What is the total market_value of positions by asset_class?,"SELECT asset_class, SUM(COALESCE(market_value,0)) AS total_mv, COUNT(*) AS position_count FROM positions GROUP BY asset_class ORDER BY total_mv DESC NULLS LAST",positions:Seq Scan:est_rows=10000:table_rows=10000,,,,
+PA093,t3a-0224,CORE_BANKING,What is the MIN transaction amount (excluding NULLs)?,"SELECT MIN(amount) AS min_amount
+FROM transactions
+WHERE amount IS NOT NULL",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA044,t2a-0087,PORTFOLIO_MGMT,List OPEN portfolios only — do NOT confuse with compliance_rules OPEN (compliance_rules has no OPEN status).,"SELECT p.portfolio_id, p.account_id, p.benchmark_id, p.name, p.status, p.benchmark, p.inception_date, p.market_value, p.created_at, p.updated_at
+FROM portfolios p
+WHERE p.status = 'OPEN'",portfolios:Seq Scan:est_rows=62:table_rows=300,,,,
+PA074,t1a-0057,SALES_ORDER,What is the average order value for FULFILLED orders?,"SELECT AVG(o.total_amount) AS average_order_value
+FROM orders o
+WHERE o.status = 'FULFILLED'",orders:Seq Scan:est_rows=1:table_rows=5000,,,,
+PA081,t2a-038,PORTFOLIO_MGMT,What is the average transaction amount across all transactions?,"SELECT AVG(t.amount) AS average_transaction_amount
+FROM transactions t",transactions:Seq Scan:est_rows=20000:table_rows=20000,,,,
+PA073,t1b-044,UNIVERSITY,"Count enrollments by enrollment status, indicating whether a grade was recorded.","SELECT
+  e.status,
+  CASE WHEN e.grade IS NOT NULL THEN 'Grade Recorded' ELSE 'No Grade' END AS grade_recorded,
+  COUNT(*) AS enrollment_count
+FROM enrollments e
+GROUP BY
+  e.status,
+  CASE WHEN e.grade IS NOT NULL THEN 'Grade Recorded' ELSE 'No Grade' END
+ORDER BY e.status, grade_recorded",enrollments:Seq Scan:est_rows=3000:table_rows=3000,,,,
+PA047,t1a-0142,SALES_ORDER,"For each order, show the number of distinct products and total quantity ordered.","SELECT o.order_id,
+       o.order_number,
+       COUNT(DISTINCT ol.product_id) AS distinct_products,
+       COALESCE(SUM(ol.quantity), 0) AS total_quantity
+FROM orders o
+LEFT JOIN order_lines ol ON ol.order_id = o.order_id
+GROUP BY o.order_id, o.order_number
+ORDER BY o.order_id",orders:Seq Scan:est_rows=5000:table_rows=5000; order_lines:Seq Scan:est_rows=15000:table_rows=15000,,,,
+PA075,t2a-083,PORTFOLIO_MGMT,How many corporate actions have ex_date in 2024?,"SELECT COUNT(*) AS corporate_action_count
+FROM corporate_actions ca
+WHERE EXTRACT(YEAR FROM ca.ex_date) = 2024",corporate_actions:Seq Scan:est_rows=1:table_rows=40,,,,
+PA082,t2b-057,HEALTHCARE,How many patients have allergies but no encounters?,"SELECT COUNT(*) AS patient_count
+FROM patients p
+WHERE NOT EXISTS (
+  SELECT 1
+  FROM encounters e
+  WHERE e.patient_id = p.patient_id
+)",encounters:Seq Scan:est_rows=8000:table_rows=8000; patients:Seq Scan:est_rows=1000:table_rows=1000,,,,
+PA001,t3b-026,INSURANCE,How many agents exist?,SELECT COUNT(*) AS row_count FROM agents,agents:Seq Scan:est_rows=20:table_rows=20,,,,
+PA077,t1a-0166,SALES_ORDER,List all warehouses alphabetically by city then by warehouse_code.,"SELECT warehouse_id, warehouse_code, region_id, city
+FROM warehouses
+ORDER BY city ASC, warehouse_code ASC",warehouses:Seq Scan:est_rows=20:table_rows=20,,,,
+PA061,t2b-040,HEALTHCARE,"For each facility name, how many departments does it have?","SELECT f.name AS facility_name, COUNT(d.department_id) AS dept_count FROM facilities f LEFT JOIN departments d ON d.facility_id = f.facility_id GROUP BY f.name ORDER BY f.name",facilities:Seq Scan:est_rows=40:table_rows=40; departments:Seq Scan:est_rows=40:table_rows=40,,,,
+PA055,t1a-041,SALES_ORDER,List distinct cities from warehouses and customer addresses combined.,"SELECT city
+FROM (
+    SELECT city FROM warehouses
+    UNION
+    SELECT city FROM customer_addresses
+) AS combined
+WHERE city IS NOT NULL
+ORDER BY city",customer_addresses:Seq Scan:est_rows=1000:table_rows=1000; warehouses:Seq Scan:est_rows=20:table_rows=20,,,,
+PA099,t3a-087,CORE_BANKING,Transactions in H1 2024?,"SELECT t.transaction_id, t.account_id, t.transaction_code_id, t.channel_id, t.name, t.status, t.amount, t.txn_date
+FROM transactions t
+WHERE t.txn_date >= DATE '2024-01-01'
+  AND t.txn_date < DATE '2024-07-01'
+ORDER BY t.txn_date",transactions:Seq Scan:est_rows=12609:table_rows=50000,,,,
+PA076,t1a-0020,SALES_ORDER,How many orders have status SHIPPED?,"SELECT COUNT(*) AS shipped_orders
+FROM orders o
+WHERE o.status = 'SHIPPED'",orders:Seq Scan:est_rows=1013:table_rows=5000,,,,
+PA051,t3a-0298,CORE_BANKING,"What is the grand total transaction amount using NVL(amount,0) for the entire 2025 year?","SELECT COALESCE(SUM(COALESCE(t.amount, 0)), 0) AS grand_total_amount
+FROM transactions t
+WHERE t.txn_date >= DATE '2025-01-01'
+  AND t.txn_date < DATE '2026-01-01'",transactions:Seq Scan:est_rows=1:table_rows=50000,,,,
+PA100,t3a-077,CORE_BANKING,Count account_id values with transactions MINUS accounts with cards.,SELECT COUNT(*) AS txn_not_card FROM (SELECT DISTINCT account_id FROM transactions EXCEPT SELECT DISTINCT account_id FROM cards),cards:Seq Scan:est_rows=20:table_rows=20; transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA090,t3b-038,INSURANCE,How many claims have status DENIED?,"SELECT COUNT(*) AS denied_claims
+FROM claims c
+WHERE c.status = 'DENIED'",claims:Seq Scan:est_rows=636:table_rows=5000,,,,
+PA072,t2a-097,PORTFOLIO_MGMT,How many teams does each business unit have?,"SELECT bu.name AS business_unit_name, COUNT(t.team_id) AS team_count FROM business_units bu LEFT JOIN teams t ON t.business_unit_id = bu.business_unit_id GROUP BY bu.name ORDER BY bu.name",business_units:Seq Scan:est_rows=40:table_rows=40; teams:Seq Scan:est_rows=40:table_rows=40,,,,
+PA046,t1a-0246,SALES_ORDER,Find the most recent CANCELLED order.,"SELECT order_number, order_date, total_amount FROM orders WHERE status = 'CANCELLED' ORDER BY order_date DESC NULLS LAST LIMIT 1",orders:Seq Scan:est_rows=980:table_rows=5000,,,,
+PA066,t3a-0344,CORE_BANKING,List top 10 accounts by transaction count with their ledger_balance.,"SELECT a.account_id,
+       a.name,
+       a.balance AS ledger_balance
+FROM accounts a
+ORDER BY a.balance DESC
+LIMIT 10",accounts:Seq Scan:est_rows=20:table_rows=20,,,,
+PA010,t1a-036,SALES_ORDER,"For each order status, what is the total quantity of items on order lines?","SELECT o.status, SUM(ol.quantity) AS total_quantity
+FROM orders o
+JOIN order_lines ol ON ol.order_id = o.order_id
+GROUP BY o.status
+ORDER BY o.status",orders:Seq Scan:est_rows=5000:table_rows=5000; order_lines:Seq Scan:est_rows=15000:table_rows=15000,,,,
+PA024,t1a-0077,SALES_ORDER,Which customers have lifetime order value above 5000? Show customer_name and total.,"SELECT c.customer_name,
+       SUM(o.total_amount) AS total
+FROM customers c
+JOIN orders o ON o.customer_id = c.customer_id
+GROUP BY c.customer_id, c.customer_name
+HAVING SUM(o.total_amount) > 5000
+ORDER BY total DESC",customers:Seq Scan:est_rows=1000:table_rows=1000; orders:Seq Scan:est_rows=5000:table_rows=5000,,,,
+PA036,t2a-0037,PORTFOLIO_MGMT,List portfolios with no benchmark assigned (benchmark_id IS NULL).,"SELECT portfolio_id, name, status FROM portfolios WHERE benchmark_id IS NULL ORDER BY status, portfolio_id",portfolios:Seq Scan:est_rows=1:table_rows=300,,,,
+PA096,t3a-0358,CORE_BANKING,Show top 30 transactions by amount (NULLs last).,"SELECT transaction_id, account_id, amount FROM transactions ORDER BY amount DESC NULLS LAST FETCH FIRST 30 ROWS ONLY",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA037,t3a-0242,CORE_BANKING,List the 20 largest transaction amounts.,"SELECT transaction_id, amount FROM transactions WHERE amount IS NOT NULL ORDER BY amount DESC LIMIT 20",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA041,t3a-0353,CORE_BANKING,Show top 3 transactions by amount (NULLs last).,"SELECT t.transaction_id, t.account_id, t.transaction_code_id, t.channel_id, t.name, t.status, t.amount, t.txn_date, t.created_at, t.updated_at
+FROM transactions t
+ORDER BY t.amount DESC NULLS LAST
+LIMIT 3",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA039,t1a-0129,SALES_ORDER,List customers with SHIPPING and BILLING addresses in different countries.,"SELECT DISTINCT c.customer_id, c.customer_name, c.email
+FROM customers c
+JOIN customer_addresses s ON s.customer_id = c.customer_id AND UPPER(s.address_type) = 'SHIPPING'
+JOIN customer_addresses b ON b.customer_id = c.customer_id AND UPPER(b.address_type) = 'BILLING'
+WHERE s.country <> b.country
+ORDER BY c.customer_id",customers:Index Scan:est_rows=1:table_rows=1000; customer_addresses:Seq Scan:est_rows=5:table_rows=1000; customer_addresses:Seq Scan:est_rows=5:table_rows=1000,,,,
+PA017,t1b-030,UNIVERSITY,"For each term name, how many sections are offered?","SELECT t.term_name, COUNT(s.section_id) AS section_count
+FROM terms t
+LEFT JOIN sections s ON s.term_id = t.term_id
+GROUP BY t.term_id, t.term_name
+ORDER BY t.term_name",terms:Seq Scan:est_rows=8:table_rows=8; sections:Seq Scan:est_rows=400:table_rows=400,,,,
+PA022,t1b-025,UNIVERSITY,"List term name, start date, and end date for all terms.","SELECT term_name, start_date, end_date FROM terms ORDER BY term_id",terms:Seq Scan:est_rows=8:table_rows=8,,,,
+PA060,t1a-0127,SALES_ORDER,Show all orders with at least one FAILED payment.,"SELECT o.*
+FROM orders o
+WHERE o.status = 'FAILED'",orders:Seq Scan:est_rows=1:table_rows=5000,,,,
+PA016,t1a-0177,SALES_ORDER,List active products sorted by category then by product_name.,"SELECT p.product_id, p.sku, p.product_name, p.category_id, p.unit_price
+FROM products p
+WHERE p.is_active IN ('Y', 'y', 'T', 't', 'true', 'TRUE', '1')
+ORDER BY p.category_id, p.product_name",products:Seq Scan:est_rows=200:table_rows=200,,,,
+PA062,t1a-0093,SALES_ORDER,What is the total and average line_total per product category?,"SELECT pc.category_id,
+       pc.category_name,
+       SUM(ol.line_total) AS total_line_total,
+       AVG(ol.line_total) AS avg_line_total
+FROM order_lines ol
+JOIN products p ON p.product_id = ol.product_id
+JOIN product_categories pc ON pc.category_id = p.category_id
+GROUP BY pc.category_id, pc.category_name
+ORDER BY pc.category_name",product_categories:Seq Scan:est_rows=12:table_rows=12; products:Seq Scan:est_rows=200:table_rows=200; order_lines:Seq Scan:est_rows=15000:table_rows=15000,,,,
+PA018,t3a-019,CORE_BANKING,How many transactions occurred before 2024-01-01?,SELECT COUNT(*) AS txn_before_2024 FROM transactions WHERE txn_date < DATE '2024-01-01',transactions:Seq Scan:est_rows=24903:table_rows=50000,,,,
+PA058,t3a-0313,CORE_BANKING,Count unique names only in customers (not in parties AND not in clients).,SELECT COUNT(*) AS customers_only FROM (SELECT name FROM customers EXCEPT SELECT name FROM parties EXCEPT SELECT name FROM clients),clients:Seq Scan:est_rows=1200:table_rows=1200; parties:Seq Scan:est_rows=1500:table_rows=1500; customers:Seq Scan:est_rows=2000:table_rows=2000,,,,
+PA079,t2b-038,HEALTHCARE,What is the sum of claim_amount using default NULL handling?,"SELECT SUM(claim_amount) AS total_claim_amount
+FROM claims",claims:Seq Scan:est_rows=40:table_rows=40,,,,
+PA085,t2a-0065,PORTFOLIO_MGMT,What is the total client AUM (assets under management = sum of portfolio market_values)?,"SELECT COALESCE(SUM(p.market_value), 0) AS total_client_aum
+FROM portfolios p",portfolios:Seq Scan:est_rows=300:table_rows=300,,,,
+PA094,t1a-0189,SALES_ORDER,"List order lines by line_total descending for FULFILLED orders, top 50.","SELECT ol.order_line_id, ol.order_id, ol.product_id, ol.quantity, ol.unit_price, ol.line_total
+FROM order_lines ol
+JOIN orders o ON o.order_id = ol.order_id
+WHERE o.status = 'FULFILLED'
+ORDER BY ol.line_total DESC
+LIMIT 50",order_lines:Bitmap Heap Scan:est_rows=3:table_rows=15000; orders:Seq Scan:est_rows=1:table_rows=5000,,,,
+PA078,t2a-100,PORTFOLIO_MGMT,"Show firm name, business unit name, and team name for all teams.","SELECT f.name AS firm_name,
+       bu.name AS business_unit_name,
+       t.name AS team_name
+FROM teams t
+JOIN business_units bu ON bu.business_unit_id = t.business_unit_id
+JOIN firms f ON f.firm_id = bu.firm_id",firms:Seq Scan:est_rows=40:table_rows=40; business_units:Seq Scan:est_rows=40:table_rows=40; teams:Seq Scan:est_rows=40:table_rows=40,,,,
+PA087,t2b-045,HEALTHCARE,"For each encounter_type, how many triage records exist?","SELECT e.encounter_type,
+       COUNT(*) AS triage_record_count
+FROM encounters e
+WHERE e.name ILIKE '%triage%'
+   OR e.status ILIKE '%triage%'
+   OR e.encounter_type ILIKE '%triage%'
+GROUP BY e.encounter_type
+ORDER BY triage_record_count DESC",encounters:Seq Scan:est_rows=1:table_rows=8000,,,,
+PA028,t1b-031,UNIVERSITY,"Show course code, instructor last name, and classroom building for sections with both instructor and classroom assigned.","SELECT c.course_code,
+       i.last_name AS instructor_last_name,
+       cl.building AS classroom_building
+FROM sections s
+JOIN courses c ON c.course_id = s.course_id
+JOIN instructors i ON i.instructor_id = s.instructor_id
+JOIN classrooms cl ON cl.classroom_id = s.classroom_id
+WHERE s.instructor_id IS NOT NULL
+  AND s.classroom_id IS NOT NULL",classrooms:Seq Scan:est_rows=40:table_rows=40; instructors:Seq Scan:est_rows=80:table_rows=80; courses:Seq Scan:est_rows=150:table_rows=150; sections:Seq Scan:est_rows=389:table_rows=400,,,,
+PA045,t2a-0117,PORTFOLIO_MGMT,Show each compliance_rule ranked by threshold.,"SELECT
+    cr.compliance_rule_id,
+    cr.name,
+    cr.status,
+    cr.rule_type,
+    cr.threshold,
+    RANK() OVER (ORDER BY cr.threshold DESC) AS threshold_rank
+FROM compliance_rules cr
+ORDER BY threshold_rank, cr.compliance_rule_id",compliance_rules:Seq Scan:est_rows=500:table_rows=500,,,,
+PA095,t3a-0327,CORE_BANKING,"How many transactions have amount in each bucket (< 1000, 1000-10000, > 10000)?","SELECT
+  CASE
+    WHEN t.amount < 1000 THEN '< 1000'
+    WHEN t.amount <= 10000 THEN '1000-10000'
+    ELSE '> 10000'
+  END AS amount_bucket,
+  COUNT(*) AS transaction_count
+FROM transactions t
+WHERE t.amount IS NOT NULL
+GROUP BY 1
+ORDER BY MIN(t.amount)",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA083,t2a-0024,PORTFOLIO_MGMT,How many distinct clients are in the system?,SELECT COUNT(DISTINCT client_id) AS total_clients FROM clients,clients:Seq Scan:est_rows=80:table_rows=40,,,,
+PA086,t2b-034,HEALTHCARE,What is the average claim amount across all claims?,SELECT AVG(claim_amount) AS avg_claim FROM claims,claims:Seq Scan:est_rows=40:table_rows=40,,,,
+PA002,t2b-103,HEALTHCARE,How many facilities have at least one bed?,"SELECT COUNT(DISTINCT f.facility_id) AS facility_count
+FROM facilities f
+JOIN departments d ON d.facility_id = f.facility_id
+JOIN wards w ON w.department_id = d.department_id
+JOIN rooms r ON r.ward_id = w.ward_id
+JOIN beds b ON b.room_id = r.room_id",facilities:Seq Scan:est_rows=40:table_rows=40; departments:Seq Scan:est_rows=40:table_rows=40; wards:Seq Scan:est_rows=40:table_rows=40; rooms:Seq Scan:est_rows=40:table_rows=40; beds:Seq Scan:est_rows=40:table_rows=40,,,,
+PA064,t2b-107,HEALTHCARE,How many patients have above-average encounter counts?,"WITH patient_counts AS (
+    SELECT p.patient_id, COUNT(e.encounter_id) AS encounter_count
+    FROM patients p
+    LEFT JOIN encounters e ON e.patient_id = p.patient_id
+    GROUP BY p.patient_id
+)
+SELECT COUNT(*) AS patients_above_average
+FROM patient_counts
+WHERE encounter_count > (SELECT AVG(encounter_count) FROM patient_counts)",patients:Seq Scan:est_rows=1000:table_rows=1000; encounters:Seq Scan:est_rows=8000:table_rows=8000,,,,
+PA006,t3a-0232,CORE_BANKING,List transactions in Q1 2025.,"SELECT t.transaction_id, t.account_id, t.transaction_code_id, t.channel_id, t.name, t.status, t.amount, t.txn_date, t.created_at, t.updated_at
+FROM transactions t
+WHERE t.txn_date >= DATE '2025-01-01'
+  AND t.txn_date < DATE '2025-04-01'
+ORDER BY t.txn_date, t.transaction_id",transactions:Seq Scan:est_rows=1:table_rows=50000,,,,
+PA029,t1b-030,UNIVERSITY,"For each term name, how many sections are offered?","SELECT t.term_name, COUNT(s.section_id) AS section_count FROM terms t LEFT JOIN sections s ON s.term_id = t.term_id GROUP BY t.term_name ORDER BY t.term_name",terms:Seq Scan:est_rows=8:table_rows=8; sections:Seq Scan:est_rows=400:table_rows=400,,,,
+PA042,t2a-0102,PORTFOLIO_MGMT,"Which compliance rules are NOT ENABLED? (DISABLED, DRAFT, RETIRED, UNDER_REVIEW)","SELECT compliance_rule_id, rule_type, status FROM compliance_rules WHERE status != 'ENABLED' ORDER BY status, compliance_rule_id",compliance_rules:Seq Scan:est_rows=398:table_rows=500,,,,
+PA057,t1a-0050,SALES_ORDER,Show PENDING payments above amount 500.,"SELECT p.payment_id, p.order_id, p.paid_at, p.amount, p.method, p.status
+FROM payments p
+WHERE p.status = 'PENDING'
+  AND p.amount > 500",payments:Seq Scan:est_rows=1:table_rows=3000,,,,
+PA071,t2b-106,HEALTHCARE,How many encounters rank first by encounter_date within each patient?,"SELECT COUNT(*) AS first_enc_per_patient FROM (SELECT encounter_id, RANK() OVER (PARTITION BY patient_id ORDER BY encounter_date ASC) AS enc_rank FROM encounters) WHERE enc_rank = 1",encounters:Seq Scan:est_rows=8000:table_rows=8000,,,,
+PA003,t3a-109,CORE_BANKING,Count transactions ranked first by amount per account_id.,"SELECT t.account_id, COUNT(*) AS first_ranked_count
+FROM (
+    SELECT t.account_id,
+           t.transaction_id,
+           RANK() OVER (PARTITION BY t.account_id ORDER BY t.amount DESC) AS rnk
+    FROM transactions t
+) t
+WHERE t.rnk = 1
+GROUP BY t.account_id
+ORDER BY t.account_id",transactions:Seq Scan:est_rows=50000:table_rows=50000,,,,
+PA013,t2a-0105,PORTFOLIO_MGMT,Show count of portfolios in each status bucket and compliance_rules in each bucket — status trap disambiguation.,"SELECT p.status AS status_bucket,
+       COUNT(*) AS portfolio_count
+FROM portfolios p
+GROUP BY p.status
+ORDER BY p.status",portfolios:Seq Scan:est_rows=300:table_rows=300,,,,
+PA015,t1a-0036,SALES_ORDER,List orders placed in Q4 2024.,"SELECT order_number, order_date, status FROM orders WHERE order_date >= DATE '2024-10-01' AND order_date <= DATE '2024-12-31' ORDER BY order_date",orders:Seq Scan:est_rows=674:table_rows=5000,,,,
+PA097,t2b-094,HEALTHCARE,"How many encounters have patient status ACTIVE? (patient status is on patients, not encounters.)",SELECT COUNT(*) AS enc_active_patient FROM encounters WHERE status = 'ACTIVE',encounters:Seq Scan:est_rows=8000:table_rows=8000,,,,
+PA008,t1b-036,UNIVERSITY,List course codes that either have 3 credits or serve as a prerequisite for another course.,"SELECT c.course_code
+FROM courses c
+WHERE c.credits = 3
+   OR c.course_id IN (SELECT cp.prereq_course_id FROM course_prerequisites cp)
+ORDER BY c.course_code",courses:Seq Scan:est_rows=96:table_rows=150; course_prerequisites:Seq Scan:est_rows=100:table_rows=100,,,,
+PA091,t2b-066,HEALTHCARE,List encounter_type values for OUTPATIENT encounters MINUS TELEHEALTH encounters.,"SELECT encounter_type
+FROM encounters
+WHERE encounter_type = 'OUTPATIENT'
+EXCEPT
+SELECT encounter_type
+FROM encounters
+WHERE encounter_type = 'TELEHEALTH'",encounters:Seq Scan:est_rows=1383:table_rows=8000; encounters:Seq Scan:est_rows=1273:table_rows=8000,,,,
+PA098,t2b-032,HEALTHCARE,How many OUTPATIENT encounters are recorded?,"SELECT COUNT(*) AS outpatient_encounter_count
+FROM encounters e
+WHERE e.encounter_type = 'OUTPATIENT'",encounters:Seq Scan:est_rows=1273:table_rows=8000,,,,
+PA088,t3a-0362,CORE_BANKING,How many transactions occurred in 2024?,"SELECT COUNT(*) AS transaction_count
+FROM transactions t
+WHERE EXTRACT(YEAR FROM t.txn_date) = 2024",transactions:Seq Scan:est_rows=250:table_rows=50000,,,,

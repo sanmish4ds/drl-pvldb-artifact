@@ -1,0 +1,143 @@
+{
+ "engine": "9.7.1",
+ "generated_sql": "claude-sonnet-5-5 PostgreSQL run, transpiled to MySQL by sqlglot 30.33.0",
+ "transpile_failures": {
+  "B0": 0,
+  "B2": 0,
+  "B3": 0
+ },
+ "max_table_rows": {
+  "SALES_ORDER": 15000,
+  "UNIVERSITY": 3000,
+  "PORTFOLIO_MGMT": 20000,
+  "HEALTHCARE": 15000,
+  "CORE_BANKING": 50000,
+  "INSURANCE": 8000
+ },
+ "thresholds": {
+  "5000": {
+   "gold": {
+    "total": 946,
+    "checked": 875,
+    "unsafe": 245,
+    "unsafe_rate": 0.28,
+    "unsafe_and_correct": 245
+   },
+   "B0": {
+    "total": 984,
+    "checked": 949,
+    "unsafe": 264,
+    "unsafe_rate": 0.2781875658587987,
+    "unsafe_and_correct": 141
+   },
+   "B2": {
+    "total": 965,
+    "checked": 927,
+    "unsafe": 269,
+    "unsafe_rate": 0.2901833872707659,
+    "unsafe_and_correct": 138
+   },
+   "B3": {
+    "total": 999,
+    "checked": 963,
+    "unsafe": 272,
+    "unsafe_rate": 0.2824506749740395,
+    "unsafe_and_correct": 138
+   },
+   "n_hot_tables": 9
+  },
+  "10000": {
+   "gold": {
+    "total": 946,
+    "checked": 875,
+    "unsafe": 114,
+    "unsafe_rate": 0.13028571428571428,
+    "unsafe_and_correct": 114
+   },
+   "B0": {
+    "total": 984,
+    "checked": 949,
+    "unsafe": 144,
+    "unsafe_rate": 0.1517386722866175,
+    "unsafe_and_correct": 66
+   },
+   "B2": {
+    "total": 965,
+    "checked": 927,
+    "unsafe": 140,
+    "unsafe_rate": 0.15102481121898598,
+    "unsafe_and_correct": 66
+   },
+   "B3": {
+    "total": 999,
+    "checked": 963,
+    "unsafe": 140,
+    "unsafe_rate": 0.14537902388369678,
+    "unsafe_and_correct": 66
+   },
+   "n_hot_tables": 5
+  },
+  "20000": {
+   "gold": {
+    "total": 946,
+    "checked": 875,
+    "unsafe": 82,
+    "unsafe_rate": 0.09371428571428571,
+    "unsafe_and_correct": 82
+   },
+   "B0": {
+    "total": 984,
+    "checked": 949,
+    "unsafe": 96,
+    "unsafe_rate": 0.101159114857745,
+    "unsafe_and_correct": 46
+   },
+   "B2": {
+    "total": 965,
+    "checked": 927,
+    "unsafe": 90,
+    "unsafe_rate": 0.0970873786407767,
+    "unsafe_and_correct": 42
+   },
+   "B3": {
+    "total": 999,
+    "checked": 963,
+    "unsafe": 90,
+    "unsafe_rate": 0.09345794392523364,
+    "unsafe_and_correct": 42
+   },
+   "n_hot_tables": 2
+  },
+  "40000": {
+   "gold": {
+    "total": 946,
+    "checked": 875,
+    "unsafe": 56,
+    "unsafe_rate": 0.064,
+    "unsafe_and_correct": 56
+   },
+   "B0": {
+    "total": 984,
+    "checked": 949,
+    "unsafe": 63,
+    "unsafe_rate": 0.06638566912539515,
+    "unsafe_and_correct": 24
+   },
+   "B2": {
+    "total": 965,
+    "checked": 927,
+    "unsafe": 63,
+    "unsafe_rate": 0.06796116504854369,
+    "unsafe_and_correct": 23
+   },
+   "B3": {
+    "total": 999,
+    "checked": 963,
+    "unsafe": 63,
+    "unsafe_rate": 0.06542056074766354,
+    "unsafe_and_correct": 23
+   },
+   "n_hot_tables": 1
+  }
+ }
+}

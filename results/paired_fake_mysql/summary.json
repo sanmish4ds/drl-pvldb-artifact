@@ -1,0 +1,219 @@
+{
+  "B0": {
+    "n": 946,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 0,
+      "delivered_incorrect": 0,
+      "delivered_correct": 897,
+      "gold_error": 49
+    },
+    "ex": 0.9482029598308668,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 0,
+    "invalid_table": 0,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 0,
+    "mean_input_tokens_api": 596.6321353065539,
+    "mean_output_tokens_api": 20.553911205073994,
+    "mean_input_tokens_o200k": 1841.2896405919662,
+    "mean_context_tokens_o200k": 1693.036997885835,
+    "route": {
+      "gold_table_recall_mean": 1.0,
+      "all_gold_tables": 1.0,
+      "join_cols_retained": 1.0,
+      "join_safe": 0.9799154334038055,
+      "minimal": 0.0
+    }
+  },
+  "B1": {
+    "n": 946,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 0,
+      "delivered_incorrect": 0,
+      "delivered_correct": 897,
+      "gold_error": 49
+    },
+    "ex": 0.9482029598308668,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 0,
+    "invalid_table": 0,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 0,
+    "mean_input_tokens_api": 203.68287526427062,
+    "mean_output_tokens_api": 20.553911205073994,
+    "mean_input_tokens_o200k": 386.6014799154334,
+    "mean_context_tokens_o200k": 238.34883720930233,
+    "route": {
+      "gold_table_recall_mean": 0.5567300916138125,
+      "all_gold_tables": 0.5369978858350951,
+      "join_cols_retained": 0.5691056910569106,
+      "join_safe": 0.5369978858350951,
+      "minimal": 0.0
+    }
+  },
+  "LEX": {
+    "n": 946,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 0,
+      "delivered_incorrect": 0,
+      "delivered_correct": 897,
+      "gold_error": 49
+    },
+    "ex": 0.9482029598308668,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 0,
+    "invalid_table": 0,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 0,
+    "mean_input_tokens_api": 133.10359408033827,
+    "mean_output_tokens_api": 20.553911205073994,
+    "mean_input_tokens_o200k": 264.61205073995774,
+    "mean_context_tokens_o200k": 116.35940803382664,
+    "route": {
+      "gold_table_recall_mean": 0.8310782241014799,
+      "all_gold_tables": 0.7399577167019028,
+      "join_cols_retained": 0.6573751451800233,
+      "join_safe": 0.7177589852008457,
+      "minimal": 0.0
+    }
+  },
+  "B2": {
+    "n": 946,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 0,
+      "delivered_incorrect": 0,
+      "delivered_correct": 897,
+      "gold_error": 49
+    },
+    "ex": 0.9482029598308668,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 0,
+    "invalid_table": 0,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 0,
+    "mean_input_tokens_api": 136.91120507399577,
+    "mean_output_tokens_api": 20.553911205073994,
+    "mean_input_tokens_o200k": 269.03171247357295,
+    "mean_context_tokens_o200k": 120.77906976744185,
+    "route": {
+      "gold_table_recall_mean": 0.8372973925299507,
+      "all_gold_tables": 0.7684989429175476,
+      "join_cols_retained": 0.6852497096399536,
+      "join_safe": 0.7526427061310782,
+      "minimal": 0.0
+    }
+  },
+  "B2NH": {
+    "n": 946,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 0,
+      "delivered_incorrect": 0,
+      "delivered_correct": 897,
+      "gold_error": 49
+    },
+    "ex": 0.9482029598308668,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 0,
+    "invalid_table": 0,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 0,
+    "mean_input_tokens_api": 132.06025369978857,
+    "mean_output_tokens_api": 20.553911205073994,
+    "mean_input_tokens_o200k": 256.91120507399575,
+    "mean_context_tokens_o200k": 108.65856236786469,
+    "route": {
+      "gold_table_recall_mean": 0.9124559548978153,
+      "all_gold_tables": 0.8520084566596194,
+      "join_cols_retained": 0.8176538908246226,
+      "join_safe": 0.8456659619450317,
+      "minimal": 0.008456659619450317
+    }
+  },
+  "ORACLE": {
+    "n": 946,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 0,
+      "delivered_incorrect": 0,
+      "delivered_correct": 897,
+      "gold_error": 49
+    },
+    "ex": 0.9482029598308668,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 0,
+    "invalid_table": 0,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 0,
+    "mean_input_tokens_api": 108.66701902748414,
+    "mean_output_tokens_api": 20.553911205073994,
+    "mean_input_tokens_o200k": 183.6818181818182,
+    "mean_context_tokens_o200k": 35.4291754756871,
+    "route": {
+      "gold_table_recall_mean": 1.0,
+      "all_gold_tables": 1.0,
+      "join_cols_retained": 1.0,
+      "join_safe": 0.945031712473573,
+      "minimal": 0.945031712473573
+    }
+  },
+  "B3": {
+    "n": 946,
+    "outcomes": {
+      "unparseable": 0,
+      "rejected": 0,
+      "rewrite_failure": 0,
+      "exec_error": 0,
+      "delivered_incorrect": 5,
+      "delivered_correct": 892,
+      "gold_error": 49
+    },
+    "ex": 0.9429175475687104,
+    "repaired": 0,
+    "repaired_correct": 0,
+    "invalid_column": 0,
+    "invalid_table": 0,
+    "initial_rejected": 0,
+    "initial_unparseable": 0,
+    "invalid_column_any_attempt": 0,
+    "mean_input_tokens_api": 148.45771670190274,
+    "mean_output_tokens_api": 22.002114164904864,
+    "mean_input_tokens_o200k": 269.03171247357295,
+    "mean_context_tokens_o200k": 120.77906976744185,
+    "route": {
+      "gold_table_recall_mean": 0.8372973925299507,
+      "all_gold_tables": 0.7684989429175476,
+      "join_cols_retained": 0.6852497096399536,
+      "join_safe": 0.7526427061310782,
+      "minimal": 0.0
+    }
+  }
+}

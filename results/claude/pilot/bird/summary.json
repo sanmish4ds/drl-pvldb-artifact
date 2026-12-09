@@ -1,0 +1,50 @@
+{
+ "B0": {
+  "n": 2,
+  "ex": 0.5,
+  "outcomes": {
+   "delivered_incorrect": 1,
+   "delivered_correct": 1
+  },
+  "invalid_column": 0,
+  "ex_by_difficulty": {
+   "simple": 0.5,
+   "moderate": 0.0,
+   "challenging": 0.0
+  },
+  "input_tokens": 1481,
+  "output_tokens": 170
+ },
+ "B2": {
+  "n": 2,
+  "ex": 0.5,
+  "outcomes": {
+   "delivered_correct": 1,
+   "delivered_incorrect": 1
+  },
+  "invalid_column": 0,
+  "ex_by_difficulty": {
+   "simple": 1.0,
+   "moderate": 0.0,
+   "challenging": 0.0
+  },
+  "input_tokens": 1194,
+  "output_tokens": 190
+ },
+ "ORACLE": {
+  "n": 2,
+  "ex": 0.5,
+  "outcomes": {
+   "delivered_correct": 1,
+   "delivered_incorrect": 1
+  },
+  "invalid_column": 0,
+  "ex_by_difficulty": {
+   "simple": 1.0,
+   "moderate": 0.0,
+   "challenging": 0.0
+  },
+  "input_tokens": 784,
+  "output_tokens": 173
+ }
+}
