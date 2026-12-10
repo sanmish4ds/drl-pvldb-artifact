@@ -12,7 +12,7 @@ read-only query, allows one structured repair turn, and gates execution on the p
 | Path | What it is |
 |---|---|
 | `paper/` | LaTeX source (`main.tex`), references, figures, and the latest built PDF |
-| `DRL_PVLDB_v20_draft_dec9.pdf` | Snapshot of the latest draft |
+| `DRL_PVLDB_v20_draft_gpt54.pdf` | Snapshot of the latest draft (adds the gpt-5.4 replication); `DRL_PVLDB_v20_draft_dec9.pdf` is the earlier Dec 9 snapshot |
 | `ABSTRACT_CMT_v3.txt` | Plain-text abstract for CMT (matches the PDF abstract) |
 | `src/drl/` | DRL modules: router/context, admission, RAST typing, NULL policy, plan gate, diagnostics |
 | `tests/` | pytest suite (unit + fake-model end-to-end runs) |
@@ -70,3 +70,22 @@ python3 scripts/count_pages.py paper/main.pdf   # counted pages excluding refere
 ```
 
 Commercial batches used for the paper cost US$17.64 in total (claude-sonnet-5-5).
+
+## gpt-5.4 replication (Dec 10, 2026)
+
+Second commercial model on the suite: B0, the oracle, and hint-free B2/B3 at k=10 (3,000 first-attempt requests plus 23 repair turns; OpenAI Batch API, reasoning effort none).
+Total gpt-5.4 spend US$4.52 (main 3,000 requests $4.46, 21-request pilot $0.03, 23 repair turns $0.03).
+
+| Path | What it is |
+|---|---|
+| `results/gpt54/requests_gpt54*.jsonl` | Request files (main, pilot, repairs) |
+| `results/gpt54/raw_main_*.jsonl`, `raw_repairs.jsonl`, `pilot_raw.jsonl` | Verbatim OpenAI batch outputs (`raw_main_06.errors.jsonl`: the two 503s that were resubmitted as `raw_main_06b.jsonl`) |
+| `results/gpt54/paired_pg/`, `results/gpt54/b3nh_pg/` | Replay-scored records on the scratch PostgreSQL (port 5439) |
+| `results/gpt54/gpt54_stats.json` | Paired stats: gpt-5.4 vs. B0 and vs. claude-sonnet-5-5 (exact McNemar, bootstrap 95% CI) |
+
+Reproduce the scoring (free; needs the scratch PostgreSQL from `scripts/setup_scratch_pg.sh`):
+
+```bash
+bash scripts/score_gpt54.sh results/gpt54/raw_main_0{0,1,2,3,4,5,5b,6,6b,7}.jsonl results/gpt54/raw_repairs.jsonl
+python3 scripts/gpt54_stats.py
+```

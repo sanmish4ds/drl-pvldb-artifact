@@ -1,0 +1,23 @@
+{
+ "requests": 3000,
+ "input_tokens_o200k": 2470048,
+ "by_setup": {
+  "B0": [
+   1000,
+   1923925
+  ],
+  "ORACLE": [
+   1000,
+   204752
+  ],
+  "B2NH": [
+   1000,
+   341371
+  ]
+ },
+ "effort": "none",
+ "output_tokens_assumed_per_call": 150,
+ "cost_usd_input": 3.08756,
+ "cost_usd_output_at_150": 3.375,
+ "cost_usd_total_estimate": 6.46256
+}

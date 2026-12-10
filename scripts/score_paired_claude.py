@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--prefix", default="")
     ap.add_argument("--dialect", default="postgres")
     ap.add_argument("--out", default="results/claude/paired_pg")
+    ap.add_argument("--setups", nargs="+", default=["B0", "B1", "LEX", "B2", "B2NH", "ORACLE", "B3"])
     ap.add_argument("--only-present", action="store_true", help="restrict to (question, setup) pairs present (pilot)")
     a = ap.parse_args()
     out = ROOT / a.out
@@ -30,7 +31,7 @@ def main():
     out.mkdir(parents=True)
     be = ReplayBackend(a.results, pending_path=out / "pending_repairs.jsonl", id_prefix=a.prefix)
     qs = load_questions(a.dialect)
-    setups = ("B0", "B1", "LEX", "B2", "B2NH", "ORACLE", "B3")
+    setups = tuple(a.setups)
     if a.only_present:
         present = {k[len(a.prefix):] for k in be.store}
         qids = {k.split("__")[0] for k in present}
