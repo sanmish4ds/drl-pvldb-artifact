@@ -89,3 +89,43 @@ Reproduce the scoring (free; needs the scratch PostgreSQL from `scripts/setup_sc
 bash scripts/score_gpt54.sh results/gpt54/raw_main_0{0,1,2,3,4,5,5b,6,6b,7}.jsonl results/gpt54/raw_repairs.jsonl
 python3 scripts/gpt54_stats.py
 ```
+
+## EA&B revision (Dec 13-14, 2026): BIRD-XL baselines, gpt-5.4 on BIRD-XL, repeated draws, TOST
+
+The paper is retitled *When Does Schema Routing Help NL2SQL? A Paired Measurement over Large OLTP and Merged Catalogs [Experiment, Analysis & Benchmark]*. Source: `paper/main.tex`; built PDF: `DRL_PVLDB_v20_draft_eab.pdf`; abstract: `ABSTRACT_CMT_v5.txt`.
+
+| Path | What it is |
+|---|---|
+| `scripts/tost_equivalence.py` -> `results/tost_equivalence.json` | TOST equivalence tests (margins 2 and 3 EX points) for the suite's "no difference" comparisons |
+| `scripts/bird_xl_jar.py` -> `results/bird_xl/requests_jr_xl.jsonl`, `manifest_jr.json` | JAR-style selector (our reimplementation) |
+| `scripts/bird_xl_crush.py` -> `results/bird_xl/requests_crush_halluc.jsonl`, `crush_segments.jsonl`, `crush_seg_emb.jsonl`, `requests_cr_xl.jsonl`, `manifest_cr.json` | CRUSH-style baseline (our reimplementation): schema hallucination, segment embeddings, greedy retrieval |
+| `results/bird_xl/results_q7_jr.jsonl`, `results_q7_cr.jsonl`, `results_crush_halluc.jsonl` | Local Qwen2.5-7B outputs (Ollama) for JAR-style, CRUSH-style, and the CRUSH hallucination step |
+| `results/bird_xl/scored_q7_jr/`, `scored_q7_cr/`, `scored_q7_gpt54/` | Scored records |
+| `results/bird_xl/xl_stats_q7_all.json` | Paired stats over all 7B BIRD-XL conditions including JAR and CRUSH |
+| `results/gpt54_xl/raw_*.jsonl`, `results_gpt54_xl.jsonl` | gpt-5.4 Batch outputs on BIRD-XL (B0, router, dense, hybrid, DRL over dense; 2,500 requests) and their converted form |
+| `results/bird_xl/xl_stats_gpt54.json` | gpt-5.4 per-condition EX with Wilson CIs, paired vs gpt-5.4 B0 and vs 7B |
+| `results/bird_xl/results_q7_draws_s{1,2,3}.jsonl`, `scored_q7_draws_s*/`, `draws_stats_q7.json` | Repeated sampled draws (temperature 0.7, seeds 1-3) for B0 and DRLD with 7B |
+
+Reproduce the numbers from the frozen outputs (no model calls):
+
+```bash
+# 7B JAR-style and CRUSH-style on BIRD-XL, then paired stats over all 7B conditions
+python3 scripts/bird_xl.py score --tag jr --results results/bird_xl/results_q7_jr.jsonl --out results/bird_xl/scored_q7_jr
+python3 scripts/bird_xl.py score --tag cr --results results/bird_xl/results_q7_cr.jsonl --out results/bird_xl/scored_q7_cr
+cat results/bird_xl/scored_q7/records.jsonl results/bird_xl/scored_q7_jr/records.jsonl results/bird_xl/scored_q7_cr/records.jsonl > /tmp/xl_all.jsonl
+python3 scripts/bird_xl_stats.py q7_all /tmp/xl_all.jsonl
+
+# gpt-5.4 on BIRD-XL
+python3 scripts/gpt54_xl_convert.py results/gpt54_xl/results_gpt54_xl.jsonl results/gpt54_xl/raw_main.jsonl results/gpt54_xl/raw_main_missing.jsonl results/gpt54_xl/raw_b0_all.jsonl
+python3 scripts/bird_xl.py score --tag q7 --results results/gpt54_xl/results_gpt54_xl.jsonl --out results/bird_xl/scored_q7_gpt54
+python3 scripts/bird_xl_gpt_stats.py results/bird_xl/scored_q7_gpt54/records.jsonl results/bird_xl/scored_q7/records.jsonl
+
+# Repeated draws
+for s in 1 2 3; do python3 scripts/bird_xl.py score --tag q7 --results results/bird_xl/results_q7_draws_s$s.jsonl --out results/bird_xl/scored_q7_draws_s$s; done
+python3 scripts/bird_xl_draws_stats.py results/bird_xl/scored_q7/records.jsonl results/bird_xl/scored_q7_draws_s*/records.jsonl
+
+# TOST
+python3 scripts/tost_equivalence.py
+```
+
+The request files for the BIRD-XL draws and gpt-5.4 runs are derived from `results/bird_xl/requests_q7_xl.jsonl` (the draws use its B0 and DRLD lines; the gpt-5.4 files wrap the same prompts).

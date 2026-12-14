@@ -17,7 +17,7 @@ for c, m in S.items():
     res["per_cond"][c] = {"n": n, "ex": k / n, "wilson95": wilson(k, n), "covering": sum(m[i]["covering"] for i in common) / n,
         "exec": sum(m[i]["outcome"] in ("delivered_correct", "delivered_incorrect") for i in common) / n,
         "ctx_o200k": sum(m[i]["ctx_o200k"] for i in common) / n, "n_answered_total": len(m)}
-for a, b in [("B0", x) for x in ("B2NH", "DENSE", "HYB", "DRLD")] + [("B2NH", x) for x in ("DENSE", "HYB", "DRLD")] + [("DENSE", "DRLD")]:
+for a, b in [("B0", x) for x in ("B2NH", "DENSE", "HYB", "DRLD")] + [("B2NH", x) for x in ("DENSE", "HYB", "DRLD")] + [("DENSE", "DRLD")] + [(a, x) for x in ("JAR", "CRUSH") for a in ("B0", "DENSE", "DRLD")]:
     if a in S and b in S:
         A, B = ok(a), ok(b); x, y, p = mcnemar(A, B)
         res["paired"][f"{b} vs {a}"] = {"delta": (sum(B.values()) - sum(A.values())) / len(common), "boot95": boot(A, B, B=10000, seed=0),

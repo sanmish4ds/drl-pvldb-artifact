@@ -1,0 +1,110 @@
+{
+ "Qwen14B: B3NH@10 vs B0": {
+  "n": 1000,
+  "A_only": 60,
+  "B_only": 68,
+  "delta": 0.008,
+  "ci90_normal": [
+   -0.010606397136468954,
+   0.026606397136468955
+  ],
+  "ci90_boot": [
+   -0.01,
+   0.027
+  ],
+  "tost_p_margin2": 0.14436189425545243,
+  "equivalent_margin2": false,
+  "tost_p_margin3": 0.025885685884882437,
+  "equivalent_margin3": true
+ },
+ "Qwen7B: B3NH@10 vs B0": {
+  "n": 1000,
+  "A_only": 41,
+  "B_only": 55,
+  "delta": 0.014,
+  "ci90_normal": [
+   -0.002101180674099647,
+   0.03010118067409965
+  ],
+  "ci90_boot": [
+   -0.002,
+   0.03
+  ],
+  "tost_p_margin2": 0.2699386575890207,
+  "equivalent_margin2": false,
+  "tost_p_margin3": 0.051059884493946495,
+  "equivalent_margin3": false
+ },
+ "Sonnet: B3NH@10 vs B0": {
+  "n": 1000,
+  "A_only": 33,
+  "B_only": 17,
+  "delta": -0.016,
+  "ci90_normal": [
+   -0.027602090656429126,
+   -0.004397909343570875
+  ],
+  "ci90_boot": [
+   -0.028,
+   -0.004
+  ],
+  "tost_p_margin2": 0.28530981808865374,
+  "equivalent_margin2": false,
+  "tost_p_margin3": 0.023572954743681485,
+  "equivalent_margin3": true
+ },
+ "gpt-5.4: B3NH@10 vs B0": {
+  "n": 999,
+  "A_only": 32,
+  "B_only": 22,
+  "delta": -0.01001001001001001,
+  "ci90_normal": [
+   -0.022099121794068335,
+   0.002079101774048315
+  ],
+  "ci90_boot": [
+   -0.022022022022022022,
+   0.002002002002002002
+  ],
+  "tost_p_margin2": 0.08701524106703062,
+  "equivalent_margin2": false,
+  "tost_p_margin3": 0.003263157348639134,
+  "equivalent_margin3": true
+ },
+ "B0: gpt-5.4 vs Sonnet": {
+  "n": 999,
+  "A_only": 23,
+  "B_only": 19,
+  "delta": -0.004004004004004004,
+  "ci90_normal": [
+   -0.014673459049362184,
+   0.006665451041354176
+  ],
+  "ci90_boot": [
+   -0.015015015015015015,
+   0.007007007007007007
+  ],
+  "tost_p_margin2": 0.006827032506498298,
+  "equivalent_margin2": true,
+  "tost_p_margin3": 3.061467406828555e-05,
+  "equivalent_margin3": true
+ },
+ "B3NH@10: gpt-5.4 vs Sonnet": {
+  "n": 999,
+  "A_only": 19,
+  "B_only": 21,
+  "delta": 0.002002002002002002,
+  "ci90_normal": [
+   -0.008411784558090003,
+   0.012415788562094007
+  ],
+  "ci90_boot": [
+   -0.009009009009009009,
+   0.012012012012012012
+  ],
+  "tost_p_margin2": 0.0022343438015965944,
+  "equivalent_margin2": true,
+  "tost_p_margin3": 4.874504533736168e-06,
+  "equivalent_margin3": true
+ }
+}

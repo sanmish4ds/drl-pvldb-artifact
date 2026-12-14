@@ -1,0 +1,1203 @@
+{"id": "S|0|0", "text": "table Schools with columns: School ID, County"}
+{"id": "S|0|1", "text": "table Enrollment with columns: School ID, Grade, Enrollment K12"}
+{"id": "S|0|2", "text": "table FreeMeals with columns: School ID, Grade, FreeMealCount K12"}
+{"id": "S|1|0", "text": "table Schools with columns: SchoolID, SchoolName, AgeRange"}
+{"id": "S|1|1", "text": "table FreeRates with columns: SchoolID, FreeMealCountAges5 17, EnrollmentAges5 17, FreeRate"}
+{"id": "S|1|2", "text": "table ContinuationSchools with columns: SchoolID, SchoolName, AgeRange"}
+{"id": "S|1|3", "text": "table Students with columns: Age, SchoolID"}
+{"id": "S|6|0", "text": "table Schools with columns: SchoolID, SchoolName, Magnet"}
+{"id": "S|6|1", "text": "table TestTakers with columns: SchoolID, SATScore, TestTakersCount"}
+{"id": "S|6|2", "text": "table Programs with columns: SchoolID, ProgramType"}
+{"id": "S|7|0", "text": "table school with columns: id, name, phone"}
+{"id": "S|7|1", "text": "table test taker with columns: school id, sat score"}
+{"id": "S|7|2", "text": "table enrollment count with columns: school id, sat score, count"}
+{"id": "S|14|0", "text": "table Schools with columns: NCES ID, Enrollment Ages 5 17"}
+{"id": "S|17|0", "text": "table schools with columns: charter number, school name"}
+{"id": "S|17|1", "text": "table scores with columns: charter number, writing score"}
+{"id": "S|18|0", "text": "table school with columns: funding, location, num test takers"}
+{"id": "S|18|1", "text": "table school info with columns: school id, name"}
+{"id": "S|19|0", "text": "table school with columns: id, name, address"}
+{"id": "S|19|1", "text": "table student with columns: id, name, school id"}
+{"id": "S|19|2", "text": "table enrollment with columns: student id, course, score"}
+{"id": "S|19|3", "text": "table contact info with columns: id, phone number"}
+{"id": "S|20|0", "text": "table Schools with columns: SchoolID, District, LowGrade, HighGrade"}
+{"id": "S|21|0", "text": "table schools with columns: name, city, meals k12"}
+{"id": "S|21|1", "text": "table meals free reduced with columns: meals free, meals free reduced, school name"}
+{"id": "S|37|0", "text": "table Schools with columns: SchoolID, Street, City, State, Zip"}
+{"id": "S|37|1", "text": "table TestTakers with columns: SchoolID"}
+{"id": "S|37|2", "text": "table Scores with columns: SchoolID, NumGE1500"}
+{"id": "S|40|0", "text": "table school with columns: district name, school name, avg reading score"}
+{"id": "S|40|1", "text": "table telephone number with columns: school name, telephone number"}
+{"id": "S|40|2", "text": "table district with columns: district name, district id"}
+{"id": "S|40|3", "text": "table school district with columns: school name, district id"}
+{"id": "S|42|0", "text": "table school with columns: id, name, avg math score, education type"}
+{"id": "S|42|1", "text": "table education type with columns: id, name"}
+{"id": "S|44|0", "text": "table school with columns: school id, city"}
+{"id": "S|44|1", "text": "table student with columns: student id, school id"}
+{"id": "S|44|2", "text": "table test score with columns: student id, writing score, sat total score"}
+{"id": "S|46|0", "text": "table StateSpecialSchools with columns: id, name, state"}
+{"id": "S|46|1", "text": "table Enrollment with columns: id, school id, grade, students count"}
+{"id": "S|49|0", "text": "table Schools with columns: SchoolID, Name, CountyID, StatusType"}
+{"id": "S|49|1", "text": "table Status with columns: ClosureDate, SchoolID"}
+{"id": "S|49|2", "text": "table Counties with columns: CountyID, Name"}
+{"id": "S|50|0", "text": "table Schools with columns: name, address id"}
+{"id": "S|50|1", "text": "table Addresses with columns: id, street, city, state, zip"}
+{"id": "S|50|2", "text": "table Scores with columns: school id, subject, average, year"}
+{"id": "S|50|3", "text": "table School Rating with columns: school id, rank"}
+{"id": "S|50|4", "text": "table Address School with columns: address id, school id"}
+{"id": "S|53|0", "text": "table school with columns: mailing city"}
+{"id": "S|53|1", "text": "table test taker with columns: school id"}
+{"id": "S|53|2", "text": "table school test taker count with columns: school id, count"}
+{"id": "S|59|0", "text": "table school administration with columns: Mike Larson, Dante Alvarez, admin id"}
+{"id": "S|59|1", "text": "table school with columns: admin id, school name, website"}
+{"id": "S|60|0", "text": "table schools with columns: SchoolID, Name, Charter, City, Website, Virtual"}
+{"id": "S|60|1", "text": "table chartered schools with columns: SchoolID"}
+{"id": "S|64|0", "text": "table school with columns: mailing city, charter number"}
+{"id": "S|64|1", "text": "table charter number count with columns: id, charter number"}
+{"id": "S|64|2", "text": "table school count with columns: id, count"}
+{"id": "S|68|0", "text": "table County with columns: name"}
+{"id": "S|68|1", "text": "table SchoolClosureReport with columns: id, year, county id, SOC"}
+{"id": "S|68|2", "text": "table SchoolOwnership with columns: code, description"}
+{"id": "S|69|0", "text": "table Schools with columns: School ID, School Name, SOC"}
+{"id": "S|69|1", "text": "table School Districts with columns: School ID, District ID"}
+{"id": "S|69|2", "text": "table School Ownership with columns: SOC, SOC Description"}
+{"id": "S|71|0", "text": "table School with columns: DistrictCode, Magnet, City, SchoolID"}
+{"id": "S|71|1", "text": "table District with columns: DistrictCode, DistrictName"}
+{"id": "S|71|2", "text": "table City with columns: CityID, CityName"}
+{"id": "S|79|0", "text": "table County with columns: name"}
+{"id": "S|79|1", "text": "table School with columns: county name, Virtual"}
+{"id": "S|79|2", "text": "table Building with columns: county name, has physical"}
+{"id": "S|85|0", "text": "table School with columns: DistrictCode, AdminID"}
+{"id": "S|85|1", "text": "table Administrator with columns: ID, FirstName"}
+{"id": "S|85|2", "text": "table FreeMealCount with columns: K12, DistrictCode"}
+{"id": "S|85|3", "text": "table Enrollment with columns: K12, DistrictCode"}
+{"id": "S|85|4", "text": "table District with columns: DistrictCode"}
+{"id": "S|89|0", "text": "table accounts with columns: account id, region id"}
+{"id": "S|89|1", "text": "table issuance choices with columns: account id, choice"}
+{"id": "S|89|2", "text": "table regions with columns: region id, region name"}
+{"id": "S|89|3", "text": "table transactions with columns: account id, transaction type"}
+{"id": "S|89|4", "text": "table east bohemia regions with columns: region id"}
+{"id": "S|90|0", "text": "table accounts with columns: id, region id"}
+{"id": "S|90|1", "text": "table region with columns: id, name"}
+{"id": "S|90|2", "text": "table eligibility with columns: id, account id"}
+{"id": "S|91|0", "text": "table unemployment rate 1995 with columns: year, unemployment ratio"}
+{"id": "S|91|1", "text": "table unemployment rate 1996 with columns: year, unemployment ratio"}
+{"id": "S|92|0", "text": "table Districts with columns: id"}
+{"id": "S|92|1", "text": "table Employees with columns: district id, gender, salary"}
+{"id": "S|92|2", "text": "table GenderMap with columns: gender id, gender name"}
+{"id": "S|95|0", "text": "table clients with columns: client id, name, birthdate"}
+{"id": "S|95|1", "text": "table accounts with columns: account number, client id"}
+{"id": "S|95|2", "text": "table salaries with columns: client id, salary date, average salary"}
+{"id": "S|98|0", "text": "table accounts with columns: account id, approved loan date, approved amount"}
+{"id": "S|98|1", "text": "table issuance statements with columns: account id, issuance type, issuance date"}
+{"id": "S|102|0", "text": "table accounts with columns: account id, account name, opening date, balance"}
+{"id": "S|104|0", "text": "table account with columns: account id, opening date"}
+{"id": "S|104|1", "text": "table transaction with columns: transaction id, account id, amount, date"}
+{"id": "S|106|0", "text": "table client with columns: card opened date, client id"}
+{"id": "S|106|1", "text": "table transaction with columns: client id, transaction amount"}
+{"id": "S|107|0", "text": "table clients with columns: client id, name, gender, birthdate"}
+{"id": "S|107|1", "text": "table branches with columns: branch id, branch name, average salary"}
+{"id": "S|107|2", "text": "table accounts with columns: client id, branch id, account open date"}
+{"id": "S|108|0", "text": "table client with columns: id, name, account opened"}
+{"id": "S|108|1", "text": "table loan applications with columns: client id, loan amount"}
+{"id": "S|108|2", "text": "table transactions with columns: client id, transaction id, amount, transaction date"}
+{"id": "S|111|0", "text": "table accounts with columns: account id, opening year, opening month, opening day, district name"}
+{"id": "S|111|1", "text": "table districts with columns: district id, district name"}
+{"id": "S|111|2", "text": "table locations with columns: district id, city name"}
+{"id": "S|113|0", "text": "table client with columns: id, name, birthday"}
+{"id": "S|113|1", "text": "table loan application with columns: id, client id, loan amount, application date"}
+{"id": "S|113|2", "text": "table loan with columns: id, loan application id, amount"}
+{"id": "S|114|0", "text": "table client with columns: name, account id, city"}
+{"id": "S|114|1", "text": "table account opening with columns: region name, city"}
+{"id": "S|114|2", "text": "table region with columns: region code, region name"}
+{"id": "S|115|0", "text": "table Branches with columns: BranchID, Location"}
+{"id": "S|115|1", "text": "table Clients with columns: ClientID, Gender, BranchID"}
+{"id": "S|115|2", "text": "table Inhabitants with columns: RegionName, NumberOfInhabitants"}
+{"id": "S|115|3", "text": "table Regions with columns: BranchID, RegionName"}
+{"id": "S|115|4", "text": "table ClientsGenderDistribution with columns: Gender, BranchID"}
+{"id": "S|116|0", "text": "table client with columns: id, name"}
+{"id": "S|116|1", "text": "table loan application with columns: id, client id, approval date, amount"}
+{"id": "S|116|2", "text": "table account with columns: client id, balance date, balance"}
+{"id": "S|116|3", "text": "table date table with columns: date"}
+{"id": "S|117|0", "text": "table Loans with columns: status, amount"}
+{"id": "S|117|1", "text": "table Conditions with columns: contract id, status"}
+{"id": "S|119|0", "text": "table account transactions with columns: account id, transaction date, statement date"}
+{"id": "S|119|1", "text": "table districts with columns: district id, district name"}
+{"id": "S|119|2", "text": "table regions with columns: region id, district id, region name"}
+{"id": "S|119|3", "text": "table account details with columns: account id, account year, statement type"}
+{"id": "S|119|4", "text": "table district region map with columns: district id, region id"}
+{"id": "S|122|0", "text": "table districts with columns: district id, district name"}
+{"id": "S|122|1", "text": "table regions with columns: region id, region name"}
+{"id": "S|122|2", "text": "table loans with columns: loan id, district id, region id"}
+{"id": "S|123|0", "text": "table Account with columns: ID, LoanAmount"}
+{"id": "S|123|1", "text": "table District with columns: DistrictName"}
+{"id": "S|123|2", "text": "table Region with columns: ID, DistrictName"}
+{"id": "S|124|0", "text": "table Loans with columns: id, duration, district, amount"}
+{"id": "S|124|1", "text": "table Loan Salaries with columns: loan id, average salary"}
+{"id": "S|124|2", "text": "table Regions with columns: id, district"}
+{"id": "S|125|0", "text": "table district info with columns: district, state, unemployment rate 1995, unemployment rate 1996"}
+{"id": "S|125|1", "text": "table loan contracts with columns: contract id, client id, district, status"}
+{"id": "S|127|0", "text": "table accountStatements with columns: accountID, issuanceDate"}
+{"id": "S|129|0", "text": "table withdrawals with columns: id, type, amount, date, district id"}
+{"id": "S|129|1", "text": "table districts with columns: district id, district name"}
+{"id": "S|129|2", "text": "table transactions with columns: transaction id, type, amount, date, transaction type id"}
+{"id": "S|129|3", "text": "table transaction types with columns: transaction type id, type name"}
+{"id": "S|130|0", "text": "table account holders with columns: name, region, has credit card"}
+{"id": "S|130|1", "text": "table regions with columns: id, name"}
+{"id": "S|130|2", "text": "table account holders cards with columns: account holder name, card id"}
+{"id": "S|131|0", "text": "table Districts with columns: district name"}
+{"id": "S|131|1", "text": "table Loans with columns: district name, loan id, status"}
+{"id": "S|132|0", "text": "table borrower with columns: gender, borrower id"}
+{"id": "S|132|1", "text": "table loan with columns: borrower id, amount"}
+{"id": "S|133|0", "text": "table districts with columns: name"}
+{"id": "S|133|1", "text": "table branches with columns: location, district name"}
+{"id": "S|133|2", "text": "table unemployment with columns: year, branch id, rate"}
+{"id": "S|134|0", "text": "table Branches with columns: BranchID, Address"}
+{"id": "S|134|1", "text": "table Crimes with columns: BranchID, CrimeID, A16"}
+{"id": "S|134|2", "text": "table Accounts with columns: BranchID, AccountID"}
+{"id": "S|140|0", "text": "table district with columns: DistrictName"}
+{"id": "S|140|1", "text": "table account with columns: DistrictID"}
+{"id": "S|142|0", "text": "table account with columns: id, name"}
+{"id": "S|142|1", "text": "table order with columns: k symbol, account id"}
+{"id": "S|142|2", "text": "table payment type with columns: k symbol, description"}
+{"id": "S|142|3", "text": "table location with columns: city, payment type k symbol"}
+{"id": "S|150|0", "text": "table accounts with columns: region id, account id"}
+{"id": "S|150|1", "text": "table partners with columns: partner id, bank name"}
+{"id": "S|150|2", "text": "table transactions with columns: account id, partner id"}
+{"id": "S|153|0", "text": "table card type with columns: classic, premium"}
+{"id": "S|153|1", "text": "table account type with columns: OWNER, USER"}
+{"id": "S|153|2", "text": "table card eligibility with columns: card type, account type, loan eligible"}
+{"id": "S|154|0", "text": "table Client with columns: district, gender"}
+{"id": "S|154|1", "text": "table District with columns: name"}
+{"id": "S|154|2", "text": "table Gender with columns: code, description"}
+{"id": "S|166|0", "text": "table accounts with columns: district, account id"}
+{"id": "S|170|0", "text": "table Transactions with columns: Date, Operation, Amount"}
+{"id": "S|175|0", "text": "table accounts with columns: id, owner disposition, statement request"}
+{"id": "S|175|1", "text": "table transactions with columns: id, account id, frequency"}
+{"id": "S|181|0", "text": "table client with columns: gender, loan id, client id"}
+{"id": "S|181|1", "text": "table loan with columns: loan amount"}
+{"id": "S|182|0", "text": "table Customers with columns: gender, date of birth, customer id"}
+{"id": "S|182|1", "text": "table Payments with columns: payment amount, payment date, customer id"}
+{"id": "S|182|2", "text": "table Households with columns: household id, customer id"}
+{"id": "S|182|3", "text": "table Property with columns: purchase amount, purchase date, household id, property type"}
+{"id": "S|188|0", "text": "table accounts with columns: account id, account opening date, loan validity, approved amount"}
+{"id": "S|188|1", "text": "table loans with columns: account id, loan validity"}
+{"id": "S|203|0", "text": "table atoms with columns: element"}
+{"id": "S|204|0", "text": "table molecule with columns: molecule id, label"}
+{"id": "S|205|0", "text": "table molecules with columns: id, element"}
+{"id": "S|205|1", "text": "table elements with columns: name"}
+{"id": "S|206|0", "text": "table bond with columns: bond id, atom1 id, atom2 id"}
+{"id": "S|206|1", "text": "table atom with columns: atom id, element"}
+{"id": "S|215|0", "text": "table atom with columns: id, element"}
+{"id": "S|215|1", "text": "table bond with columns: id, atom1 id, atom2 id, bond type"}
+{"id": "S|215|2", "text": "table element with columns: id, name"}
+{"id": "S|216|0", "text": "table atoms with columns: atom id, element"}
+{"id": "S|216|1", "text": "table bonds with columns: bond id, atom1 id, atom2 id, bond type"}
+{"id": "S|217|0", "text": "table molecule with columns: molecule id"}
+{"id": "S|217|1", "text": "table atom with columns: atom id, molecule id, connected atom id"}
+{"id": "S|222|0", "text": "table molecules with columns: id, label"}
+{"id": "S|223|0", "text": "table bond with columns: id, atom id1, atom id2"}
+{"id": "S|223|1", "text": "table atom with columns: id"}
+{"id": "S|225|0", "text": "table molecules with columns: name, bond type"}
+{"id": "S|225|1", "text": "table double bonds with columns: molecule name, bond position"}
+{"id": "S|228|0", "text": "table molecule with columns: id, name"}
+{"id": "S|228|1", "text": "table atom with columns: molecule id, atom id, element"}
+{"id": "S|228|2", "text": "table hydrogen count with columns: atom id, count"}
+{"id": "S|229|0", "text": "table molecule with columns: molecule id"}
+{"id": "S|229|1", "text": "table bond with columns: molecule id, bond type"}
+{"id": "S|232|0", "text": "table molecules with columns: molecule id, name, bond type, label"}
+{"id": "S|232|1", "text": "table bond types with columns: bond type id, type"}
+{"id": "S|232|2", "text": "table molecule bonds with columns: molecule id, bond type id"}
+{"id": "S|233|0", "text": "table Molecule with columns: id, name"}
+{"id": "S|233|1", "text": "table Bond with columns: molecule id, bond with, bond type"}
+{"id": "S|233|2", "text": "table MoleculeBond with columns: molecule id, bond id"}
+{"id": "S|233|3", "text": "table BondRank with columns: bond id, rank"}
+{"id": "S|235|0", "text": "table molecules with columns: id, label, element"}
+{"id": "S|236|0", "text": "table bond with columns: ID, bond type, atom id, atom id2"}
+{"id": "S|238|0", "text": "table molecules with columns: bond type"}
+{"id": "S|244|0", "text": "table molecules with columns: id, name, bond type, carcinogenic"}
+{"id": "S|244|1", "text": "table double bonds with columns: id, molecule id, count"}
+{"id": "S|244|2", "text": "table cancer risk with columns: id, molecule id, label"}
+{"id": "S|245|0", "text": "table atoms with columns: atom id, element, bond id"}
+{"id": "S|245|1", "text": "table bonds with columns: bond id"}
+{"id": "S|249|0", "text": "table bond with columns: id, element1, element2"}
+{"id": "S|250|0", "text": "table molecules with columns: id, name, bond type, carcinogenic"}
+{"id": "S|250|1", "text": "table cancer risk with columns: id, molecule id, label"}
+{"id": "S|250|2", "text": "table bond with columns: molecule id, bond count"}
+{"id": "S|253|0", "text": "table triple bond with columns: element1, element2, bond type"}
+{"id": "S|257|0", "text": "table atom with columns: id, element, id2"}
+{"id": "S|259|0", "text": "table molecules with columns: id, name"}
+{"id": "S|259|1", "text": "table bonds with columns: molecule id, atom1, atom2, bond type"}
+{"id": "S|262|0", "text": "table molecule with columns: id, name, bond type, label"}
+{"id": "S|262|1", "text": "table bond with columns: molecule id"}
+{"id": "S|270|0", "text": "table molecules with columns: element, label"}
+{"id": "S|270|1", "text": "table elements with columns: name"}
+{"id": "S|270|2", "text": "table molecule elements with columns: molecule id, element id"}
+{"id": "S|270|3", "text": "table molecules with columns: id, name"}
+{"id": "S|270|4", "text": "table cancer risk with columns: molecule id, risk"}
+{"id": "S|273|0", "text": "table molecule with columns: molecule id, element, label"}
+{"id": "S|273|1", "text": "table element with columns: name, symbol"}
+{"id": "S|273|2", "text": "table percentage with columns: molecule id, chlorine percentage"}
+{"id": "S|282|0", "text": "table molecule with columns: id, name"}
+{"id": "S|282|1", "text": "table element with columns: id, symbol, atomic weight"}
+{"id": "S|282|2", "text": "table molecule element with columns: molecule id, element id, count"}
+{"id": "S|282|3", "text": "table carcinogenicity with columns: molecule id, label"}
+{"id": "S|283|0", "text": "table compound with columns: id, element"}
+{"id": "S|283|1", "text": "table molecule with columns: id, compound id, label"}
+{"id": "S|283|2", "text": "table chemical with columns: id, molecule id, element"}
+{"id": "S|287|0", "text": "table molecule with columns: molecule id, name"}
+{"id": "S|287|1", "text": "table bond with columns: bond id, molecule id, bond type"}
+{"id": "S|287|2", "text": "table compound with columns: compound id, molecule id"}
+{"id": "S|287|3", "text": "table bond in compound with columns: compound id, bond id"}
+{"id": "S|292|0", "text": "table molecule with columns: molecule id, element, atom id"}
+{"id": "S|292|1", "text": "table atom with columns: atom id, element"}
+{"id": "S|292|2", "text": "table bond with columns: atom id1, atom id2, molecule id"}
+{"id": "S|296|0", "text": "table molecule with columns: id, name"}
+{"id": "S|296|1", "text": "table bond with columns: molecule id, atom1 name, atom2 name"}
+{"id": "S|296|2", "text": "table atom with columns: name, bond id"}
+{"id": "S|297|0", "text": "table atom with columns: element, compound, carcinogenic"}
+{"id": "S|297|1", "text": "table molecule with columns: compound, carcinogenic, label"}
+{"id": "S|297|2", "text": "table contains with columns: atom, molecule"}
+{"id": "S|299|0", "text": "table molecules with columns: id, label"}
+{"id": "S|299|1", "text": "table molecule info with columns: id, name"}
+{"id": "S|301|0", "text": "table molecule with columns: id, name, bond type"}
+{"id": "S|301|1", "text": "table bond with columns: id, molecule id, type"}
+{"id": "S|302|0", "text": "table atom with columns: bond id, element id"}
+{"id": "S|302|1", "text": "table element with columns: element code, element name"}
+{"id": "S|304|0", "text": "table molecules with columns: id, label"}
+{"id": "S|304|1", "text": "table elements with columns: id, name"}
+{"id": "S|304|2", "text": "table molecule elements with columns: molecule id, element id"}
+{"id": "S|304|3", "text": "table elements list with columns: id, element"}
+{"id": "S|313|0", "text": "table molecule with columns: id, name"}
+{"id": "S|313|1", "text": "table atom with columns: id, molecule id"}
+{"id": "S|314|0", "text": "table bond with columns: bond id, atom1 id, atom2 id, bond type"}
+{"id": "S|315|0", "text": "table molecules with columns: id, name, contains cl, is carcinogenic"}
+{"id": "S|315|1", "text": "table cancer label with columns: id, molecule id, label"}
+{"id": "S|316|0", "text": "table molecules with columns: id, name, contains c"}
+{"id": "S|316|1", "text": "table carcinogenicity with columns: molecule id, label"}
+{"id": "S|318|0", "text": "table bond with columns: id, molecule id, bond id"}
+{"id": "S|318|1", "text": "table molecule with columns: id, name"}
+{"id": "S|332|0", "text": "table molecule with columns: molecule id, bond type"}
+{"id": "S|332|1", "text": "table bond with columns: molecule id"}
+{"id": "S|333|0", "text": "table molecule with columns: id, name"}
+{"id": "S|333|1", "text": "table element with columns: id, symbol"}
+{"id": "S|333|2", "text": "table bond with columns: molecule id, element id, type"}
+{"id": "S|339|0", "text": "table molecule with columns: id, label"}
+{"id": "S|339|1", "text": "table element with columns: id, symbol"}
+{"id": "S|339|2", "text": "table bond with columns: molecule id, element id"}
+{"id": "S|339|3", "text": "table atom with columns: molecule id, id"}
+{"id": "S|340|0", "text": "table Card with columns: cardId, name, type"}
+{"id": "S|340|1", "text": "table Foil with columns: cardId, cardKingdomFoilId, cardKingdomId"}
+{"id": "S|340|2", "text": "table CardKingdom with columns: cardKingdomId, name"}
+{"id": "S|340|3", "text": "table CardFoil with columns: cardFoilId, cardId, foilType"}
+{"id": "S|341|0", "text": "table cards with columns: cardId, cardName, borderColor"}
+{"id": "S|341|1", "text": "table cardKingdom with columns: cardKingdomId, cardId, foilId, isFoil"}
+{"id": "S|341|2", "text": "table cardKingdomFoil with columns: foilId, isPowerful"}
+{"id": "S|342|0", "text": "table cards with columns: name, value, faceConvertedManaCost"}
+{"id": "S|346|0", "text": "table cards with columns: id, name, power, status, format"}
+{"id": "S|346|1", "text": "table artists with columns: id, name"}
+{"id": "S|346|2", "text": "table card artists with columns: card id, artist id"}
+{"id": "S|353|0", "text": "table Sets with columns: language, totalSetSize"}
+{"id": "S|361|0", "text": "table Cards with columns: status, is Textless"}
+{"id": "S|361|1", "text": "table Legalities with columns: card id, status"}
+{"id": "S|362|0", "text": "table cards with columns: name, description"}
+{"id": "S|362|1", "text": "table rulings with columns: card name, ruling text"}
+{"id": "S|365|0", "text": "table cards with columns: name, type"}
+{"id": "S|367|0", "text": "table card artwork with columns: card id, artist id, language"}
+{"id": "S|367|1", "text": "table artists with columns: id, name"}
+{"id": "S|367|2", "text": "table cards with columns: id, title, language"}
+{"id": "S|370|0", "text": "table borderless card with columns: id, borderColor, language"}
+{"id": "S|370|1", "text": "table illustration with columns: id, borderless card id, language"}
+{"id": "S|373|0", "text": "table Cards with columns: Illustrator, Name"}
+{"id": "S|373|1", "text": "table Artists with columns: Name, ID"}
+{"id": "S|376|0", "text": "table cards with columns: keyword, card layout"}
+{"id": "S|376|1", "text": "table card keywords with columns: card id, keyword"}
+{"id": "S|379|0", "text": "table duelDeck with columns: id, card id"}
+{"id": "S|381|0", "text": "table cards with columns: name, language, artist name"}
+{"id": "S|381|1", "text": "table artists with columns: name"}
+{"id": "S|399|0", "text": "table cards with columns: name, subtype, supertype, availability"}
+{"id": "S|399|1", "text": "table availability with columns: name, value"}
+{"id": "S|410|0", "text": "table card with columns: id, name, artist, format, availability"}
+{"id": "S|410|1", "text": "table card artist with columns: artist name, card id"}
+{"id": "S|410|2", "text": "table card format with columns: format name, card id"}
+{"id": "S|411|0", "text": "table cards with columns: id, text"}
+{"id": "S|411|1", "text": "table artists with columns: id, name"}
+{"id": "S|411|2", "text": "table card artists with columns: card id, artist id"}
+{"id": "S|413|0", "text": "table cards with columns: rarity, date, ruling text"}
+{"id": "S|413|1", "text": "table card info with columns: card id, card name"}
+{"id": "S|413|2", "text": "table card rarity mapping with columns: card id, rarity"}
+{"id": "S|413|3", "text": "table card dates with columns: card id, date"}
+{"id": "S|419|0", "text": "table cards with columns: id, name, borderColor, edhrecRank"}
+{"id": "S|419|1", "text": "table decks with columns: cardId, count"}
+{"id": "S|419|2", "text": "table colors with columns: cardId, color"}
+{"id": "S|422|0", "text": "table card multiverse with columns: multiverseid"}
+{"id": "S|422|1", "text": "table card language with columns: cardid, language"}
+{"id": "S|422|2", "text": "table card with columns: cardid"}
+{"id": "S|424|0", "text": "table cards with columns: isTextless, layout"}
+{"id": "S|425|0", "text": "table card with columns: number, subtype, card side"}
+{"id": "S|425|1", "text": "table card side with columns: card number, face"}
+{"id": "S|426|0", "text": "table sets with columns: name, mtgoCode"}
+{"id": "S|426|1", "text": "table sets with columns: name, code"}
+{"id": "S|429|0", "text": "table set numbers with columns: id, language, expansion type"}
+{"id": "S|429|1", "text": "table cards with columns: id, set id"}
+{"id": "S|430|0", "text": "table card set with columns: id, name, block, language"}
+{"id": "S|430|1", "text": "table card with columns: id, set id, name, text"}
+{"id": "S|430|2", "text": "table language with columns: id, name"}
+{"id": "S|431|0", "text": "table sets with columns: isForeignOnly, isFoilOnly, language, setID"}
+{"id": "S|434|0", "text": "table sets with columns: name, language, mtgoCode"}
+{"id": "S|437|0", "text": "table cards with columns: borderColor, isFullArt"}
+{"id": "S|439|0", "text": "table set code with columns: set code, set name"}
+{"id": "S|440|0", "text": "table books with columns: name, foreign language"}
+{"id": "S|440|1", "text": "table languages with columns: name"}
+{"id": "S|440|2", "text": "table book languages with columns: book name, language name"}
+{"id": "S|441|0", "text": "table sets with columns: release date, set code"}
+{"id": "S|443|0", "text": "table sets with columns: setCode, expansionType"}
+{"id": "S|446|0", "text": "table card with columns: name, convertedManaCost, set"}
+{"id": "S|446|1", "text": "table set with columns: name"}
+{"id": "S|446|2", "text": "table card set with columns: card name, set name"}
+{"id": "S|448|0", "text": "table card with columns: Watermark, Type"}
+{"id": "S|448|1", "text": "table foreign card with columns: ForeignName, CardName"}
+{"id": "S|448|2", "text": "table card with columns: ForeignName"}
+{"id": "S|450|0", "text": "table cards with columns: cardId, cardName, cardKingdomId, cardKingdomFoilId, artist"}
+{"id": "S|450|1", "text": "table designs with columns: cardId, artist"}
+{"id": "S|450|2", "text": "table cardPower with columns: cardKingdomId, cardKingdomFoilId, powerLevel"}
+{"id": "S|451|0", "text": "table cards with columns: availability, hand"}
+{"id": "S|452|0", "text": "table cards with columns: cardId, cardName, isTextless"}
+{"id": "S|453|0", "text": "table card with columns: name, unconverted mana cost"}
+{"id": "S|453|1", "text": "table card set with columns: card name, card id"}
+{"id": "S|453|2", "text": "table card card set with columns: card id, set id"}
+{"id": "S|455|0", "text": "table cards with columns: id, name, isPromo, side"}
+{"id": "S|455|1", "text": "table card faces with columns: card id, face name"}
+{"id": "S|457|0", "text": "table cards with columns: id, name"}
+{"id": "S|457|1", "text": "table promotypes with columns: id, type"}
+{"id": "S|457|2", "text": "table card promotypes with columns: card id, promotype id"}
+{"id": "S|457|3", "text": "table purchaseurls with columns: id, url"}
+{"id": "S|457|4", "text": "table card promotypes with columns: purchaseurl id, id"}
+{"id": "S|462|0", "text": "table card set with columns: name, language"}
+{"id": "S|462|1", "text": "table card with columns: name, set name"}
+{"id": "S|462|2", "text": "table language with columns: name"}
+{"id": "S|468|0", "text": "table card set with columns: name, language, translation"}
+{"id": "S|468|1", "text": "table card set name translation with columns: name, translation"}
+{"id": "S|469|0", "text": "table card set with columns: name, mtgoCode"}
+{"id": "S|469|1", "text": "table card with columns: name, set id"}
+{"id": "S|469|2", "text": "table card set with columns: card id"}
+{"id": "S|473|0", "text": "table card set with columns: name, isForeignOnly"}
+{"id": "S|473|1", "text": "table card with columns: name, set name"}
+{"id": "S|474|0", "text": "table Cards with columns: language, translation, baseSetSize"}
+{"id": "S|474|1", "text": "table CardSets with columns: id, name, languageId"}
+{"id": "S|474|2", "text": "table CardSetTranslations with columns: cardSetId, language, translation"}
+{"id": "S|475|0", "text": "table card set with columns: name, id"}
+{"id": "S|475|1", "text": "table card with columns: set id, borderColor"}
+{"id": "S|477|0", "text": "table card set with columns: name, set code"}
+{"id": "S|477|1", "text": "table artist with columns: name"}
+{"id": "S|477|2", "text": "table card with columns: set code, artist name"}
+{"id": "S|477|3", "text": "table card designer with columns: card id, artist name"}
+{"id": "S|478|0", "text": "table card set with columns: name, code"}
+{"id": "S|478|1", "text": "table card with columns: set code, number, name, rarity"}
+{"id": "S|480|0", "text": "table Card with columns: name, language, flavorText"}
+{"id": "S|480|1", "text": "table Language with columns: code, name"}
+{"id": "S|481|0", "text": "table card with columns: name, flavorText, foreignLanguageId"}
+{"id": "S|481|1", "text": "table foreignLanguage with columns: foreignKey"}
+{"id": "S|485|0", "text": "table cards with columns: name, created date"}
+{"id": "S|485|1", "text": "table card names with columns: name, card id"}
+{"id": "S|486|0", "text": "table cards with columns: name, convertedManaCost, setName"}
+{"id": "S|486|1", "text": "table sets with columns: name, setName"}
+{"id": "S|486|2", "text": "table card sets with columns: cardId, setId"}
+{"id": "S|486|3", "text": "table card counts with columns: cardId, count"}
+{"id": "S|486|4", "text": "table set counts with columns: setId, totalCount"}
+{"id": "S|487|0", "text": "table cardSet with columns: name"}
+{"id": "S|487|1", "text": "table card with columns: cardKingdomId, cardKingdomFoilId, cardSet name"}
+{"id": "S|487|2", "text": "table cardFoil with columns: cardKingdomFoilId"}
+{"id": "S|487|3", "text": "table cardSetFoil with columns: cardSet name, cardKingdomFoilId"}
+{"id": "S|491|0", "text": "table magic card with columns: mcmName, setName, releaseDate"}
+{"id": "S|491|1", "text": "table card set with columns: setName, releaseDate"}
+{"id": "S|491|2", "text": "table release date with columns: releaseDate"}
+{"id": "S|496|0", "text": "table sets with columns: name, baseSetSize"}
+{"id": "S|496|1", "text": "table cards with columns: setName, translation"}
+{"id": "S|497|0", "text": "table set expansion with columns: set id, translation, type"}
+{"id": "S|500|0", "text": "table Card with columns: name, set name"}
+{"id": "S|500|1", "text": "table Set with columns: set name, japanese name"}
+{"id": "S|500|2", "text": "table CardSet with columns: card name, set name"}
+{"id": "S|500|3", "text": "table Language with columns: code, name"}
+{"id": "S|500|4", "text": "table CardLanguage with columns: card name, language code"}
+{"id": "S|502|0", "text": "table card set with columns: release date, translation"}
+{"id": "S|504|0", "text": "table Cards with columns: set name, name, converted mana cost"}
+{"id": "S|504|1", "text": "table Sets with columns: name"}
+{"id": "S|506|0", "text": "table Cards with columns: language, foil"}
+{"id": "S|506|1", "text": "table CardTranslations with columns: cardId, language, text"}
+{"id": "S|506|2", "text": "table CardAvailability with columns: cardId, isNonFoilOnly"}
+{"id": "S|506|3", "text": "table CardFoil with columns: cardId, foilType"}
+{"id": "S|509|0", "text": "table sets with columns: id, baseSetSize"}
+{"id": "S|509|1", "text": "table cards with columns: setId"}
+{"id": "S|511|0", "text": "table cardKingdomFoil with columns: cardKingdomFoilId, cardKingdomId, frameEffects"}
+{"id": "S|511|1", "text": "table card with columns: cardKingdomId, cardName"}
+{"id": "S|511|2", "text": "table foil with columns: cardKingdomFoilId, isIncrediblyPowerful"}
+{"id": "S|512|0", "text": "table cards with columns: duelDeck, cardName, power, hasFoil"}
+{"id": "S|518|0", "text": "table play format with columns: id, name"}
+{"id": "S|518|1", "text": "table card with columns: format id, name"}
+{"id": "S|518|2", "text": "table status with columns: card id, status"}
+{"id": "S|524|0", "text": "table Cards with columns: Color, BorderColor, Availability"}
+{"id": "S|524|1", "text": "table Artists with columns: ArtistID, ArtistName"}
+{"id": "S|524|2", "text": "table Illustrations with columns: CardID, ArtistID"}
+{"id": "S|524|3", "text": "table CardAvailability with columns: CardID, Availability"}
+{"id": "S|526|0", "text": "table card with columns: designer, name, availability"}
+{"id": "S|526|1", "text": "table artist with columns: name, artist"}
+{"id": "S|526|2", "text": "table card artist with columns: card name, artist name"}
+{"id": "S|531|0", "text": "table Users with columns: DisplayName, Reputation"}
+{"id": "S|534|0", "text": "table user with columns: display name, user id"}
+{"id": "S|534|1", "text": "table views with columns: user id, view count"}
+{"id": "S|536|0", "text": "table Users with columns: UserID, UserName, CreationDate"}
+{"id": "S|536|1", "text": "table Views with columns: UserID, Views"}
+{"id": "S|539|0", "text": "table Post with columns: title, content, ownerDisplayName"}
+{"id": "S|539|1", "text": "table User with columns: displayName"}
+{"id": "S|544|0", "text": "table Post with columns: title, LastEditorUserId"}
+{"id": "S|544|1", "text": "table User with columns: UserId, DisplayName"}
+{"id": "S|546|0", "text": "table users with columns: display name, user id"}
+{"id": "S|546|1", "text": "table posts with columns: post id, user id, ClosedDate"}
+{"id": "S|546|2", "text": "table owns with columns: post id, user id"}
+{"id": "S|551|0", "text": "table User with columns: DisplayName"}
+{"id": "S|551|1", "text": "table Badge with columns: UserID"}
+{"id": "S|551|2", "text": "table User Badge with columns: UserID, BadgeID"}
+{"id": "S|564|0", "text": "table Comment with columns: PostID, CommentText, ParentID"}
+{"id": "S|567|0", "text": "table User with columns: DisplayName, UserID"}
+{"id": "S|567|1", "text": "table Post with columns: UserID, PostID"}
+{"id": "S|572|0", "text": "table Post with columns: title, ViewCount"}
+{"id": "S|572|1", "text": "table Post with columns: id, title"}
+{"id": "S|572|2", "text": "table ViewCount with columns: post id, count"}
+{"id": "S|573|0", "text": "table Comments with columns: Score, Text"}
+{"id": "S|574|0", "text": "table Users with columns: DisplayName"}
+{"id": "S|574|1", "text": "table WebsiteUrls with columns: WebsiteUrl"}
+{"id": "S|576|0", "text": "table Comment with columns: id, Text, UserId"}
+{"id": "S|576|1", "text": "table User with columns: id, DisplayName"}
+{"id": "S|576|2", "text": "table Post with columns: id, CommentId"}
+{"id": "S|578|0", "text": "table Post with columns: Id, Title, Content, UserId"}
+{"id": "S|578|1", "text": "table User with columns: Id, DisplayName, Reputation"}
+{"id": "S|579|0", "text": "table Post with columns: id, title, text"}
+{"id": "S|579|1", "text": "table Comment with columns: id, post id, text"}
+{"id": "S|582|0", "text": "table Posts with columns: id, Title, LastEditorUserId, LastEditDate"}
+{"id": "S|582|1", "text": "table Users with columns: id, DisplayName"}
+{"id": "S|585|0", "text": "table Posts with columns: title, BountyAmount"}
+{"id": "S|585|1", "text": "table PostsTags with columns: post id, tag id"}
+{"id": "S|585|2", "text": "table Tags with columns: title"}
+{"id": "S|590|0", "text": "table users with columns: user id, username"}
+{"id": "S|590|1", "text": "table views with columns: user id, view id, view date"}
+{"id": "S|596|0", "text": "table user with columns: UserId, Username, Badge"}
+{"id": "S|596|1", "text": "table post with columns: PostId, UserId"}
+{"id": "S|596|2", "text": "table comment with columns: CommentId, PostId"}
+{"id": "S|600|0", "text": "table Post with columns: Id, Title, Content, ViewCount"}
+{"id": "S|600|1", "text": "table RelatedPosts with columns: PostId, RelatedPostId"}
+{"id": "S|602|0", "text": "table Post with columns: ID, Score, UserID"}
+{"id": "S|602|1", "text": "table User with columns: ID, Username"}
+{"id": "S|604|0", "text": "table Users with columns: UserId, Age"}
+{"id": "S|604|1", "text": "table Posts with columns: PostId, UserId, UpVotes"}
+{"id": "S|604|2", "text": "table UserPosts with columns: UserId, PostId"}
+{"id": "S|609|0", "text": "table Posts with columns: Id, Score"}
+{"id": "S|611|0", "text": "table Users with columns: UserID, Username, Reputation"}
+{"id": "S|611|1", "text": "table Badges with columns: UserID, BadgeName, Date"}
+{"id": "S|614|0", "text": "table Users with columns: UserId, UserName"}
+{"id": "S|614|1", "text": "table BadgeId with columns: UserId, BadgeName"}
+{"id": "S|614|2", "text": "table Badges with columns: BadgeId, Name"}
+{"id": "S|616|0", "text": "table Post with columns: CreationDate, PostID"}
+{"id": "S|616|1", "text": "table Comment with columns: PostID, RatingScore"}
+{"id": "S|623|0", "text": "table users with columns: id, username, age"}
+{"id": "S|623|1", "text": "table badges with columns: id, name, description"}
+{"id": "S|623|2", "text": "table user badges with columns: user id, badge id, date awarded"}
+{"id": "S|623|3", "text": "table elders with columns: id, user id"}
+{"id": "S|624|0", "text": "table Users with columns: UserID, DisplayName"}
+{"id": "S|627|0", "text": "table users with columns: UserID, Age"}
+{"id": "S|629|0", "text": "table votes with columns: Id, CreationDate"}
+{"id": "S|632|0", "text": "table User with columns: DisplayName"}
+{"id": "S|632|1", "text": "table Vote with columns: UserID"}
+{"id": "S|632|2", "text": "table UserVote with columns: UserID, VoteID"}
+{"id": "S|634|0", "text": "table Post with columns: DisplayName, ViewCount"}
+{"id": "S|638|0", "text": "table Users with columns: DisplayName"}
+{"id": "S|638|1", "text": "table Badges with columns: Name"}
+{"id": "S|642|0", "text": "table Posts with columns: CreationDate"}
+{"id": "S|646|0", "text": "table comments with columns: comment id, post id, user id, Score"}
+{"id": "S|646|1", "text": "table users with columns: user id, display name"}
+{"id": "S|646|2", "text": "table posts with columns: post id, title"}
+{"id": "S|647|0", "text": "table user with columns: location, username"}
+{"id": "S|647|1", "text": "table badge with columns: name, date"}
+{"id": "S|647|2", "text": "table received with columns: user id, badge id"}
+{"id": "S|648|0", "text": "table User with columns: DisplayName, WebsiteURL"}
+{"id": "S|648|1", "text": "table Post with columns: PostID, UserID"}
+{"id": "S|648|2", "text": "table Favorite with columns: PostID, UserID, FavoriteCount"}
+{"id": "S|649|0", "text": "table posts with columns: title, post history count, last edit date"}
+{"id": "S|651|0", "text": "table posts with columns: title, content"}
+{"id": "S|651|1", "text": "table questions with columns: asker id, question id, title, body"}
+{"id": "S|651|2", "text": "table tags with columns: tag id, question id, name"}
+{"id": "S|651|3", "text": "table post tags with columns: post id, tag id"}
+{"id": "S|652|0", "text": "table User with columns: UserId, UserDisplayName"}
+{"id": "S|652|1", "text": "table Post with columns: UserId, PostId, CreationDate"}
+{"id": "S|652|2", "text": "table Badge with columns: UserId, BadgeName, Date"}
+{"id": "S|658|0", "text": "table Posts with columns: PostID, Title, ViewCount"}
+{"id": "S|658|1", "text": "table Tags with columns: TagID, TagName"}
+{"id": "S|658|2", "text": "table PostTags with columns: PostID, TagID"}
+{"id": "S|658|3", "text": "table Votes with columns: PostID, VoteCount"}
+{"id": "S|659|0", "text": "table tags with columns: tag id, tag name, post count"}
+{"id": "S|663|0", "text": "table Users with columns: UserID, Age"}
+{"id": "S|665|0", "text": "table posts with columns: Id, AnswerCount, CreationDate"}
+{"id": "S|665|1", "text": "table links with columns: PostId, CreationDate"}
+{"id": "S|665|2", "text": "table post links with columns: PostId, LinkId"}
+{"id": "S|668|0", "text": "table User with columns: display name, user id"}
+{"id": "S|668|1", "text": "table Badge with columns: acquired by, badge id"}
+{"id": "S|668|2", "text": "table Acquisition with columns: user id, badge id, date acquired"}
+{"id": "S|672|0", "text": "table User with columns: UserID, Username, Location"}
+{"id": "S|672|1", "text": "table Post with columns: PostID, UserID, PostDate"}
+{"id": "S|672|2", "text": "table Favorite with columns: FavoriteID, PostID, UserID, FavoriteCount"}
+{"id": "S|673|0", "text": "table users with columns: UserId, Age"}
+{"id": "S|673|1", "text": "table votes with columns: VoteId, PostId, UserId"}
+{"id": "S|682|0", "text": "table Post with columns: id, OwnerId, Title, Body, CreationDate, FavoriteCount"}
+{"id": "S|682|1", "text": "table User with columns: id, DisplayName"}
+{"id": "S|683|0", "text": "table Posts with columns: Id, OwnerUserId, CreationDate"}
+{"id": "S|683|1", "text": "table Users with columns: Id, Reputation"}
+{"id": "S|687|0", "text": "table Post with columns: Score, ID"}
+{"id": "S|687|1", "text": "table Comment with columns: PostID, Text"}
+{"id": "S|688|0", "text": "table Posts with columns: ViewCount, CommentCount"}
+{"id": "S|689|0", "text": "table Post with columns: ID, LastEditDate, UserID"}
+{"id": "S|689|1", "text": "table User with columns: UserID, DisplayName, Location"}
+{"id": "S|695|0", "text": "table users with columns: user id, username"}
+{"id": "S|695|1", "text": "table badges with columns: user id, badge name"}
+{"id": "S|695|2", "text": "table badge counts with columns: badge name, count"}
+{"id": "S|697|0", "text": "table users with columns: display name, user id, reputation, view count"}
+{"id": "S|697|1", "text": "table users posts with columns: user id, post id"}
+{"id": "S|698|0", "text": "table post with columns: title, post id"}
+{"id": "S|698|1", "text": "table user with columns: user id, username"}
+{"id": "S|698|2", "text": "table comment with columns: comment id, post id, user id, comment text, comment date"}
+{"id": "S|698|3", "text": "table answer with columns: answer id, post id, user id, answer text, answer date"}
+{"id": "S|701|0", "text": "table users with columns: UserId, Reputation"}
+{"id": "S|701|1", "text": "table posts with columns: PostId, UserId"}
+{"id": "S|701|2", "text": "table stats posts with columns: PostId, Score"}
+{"id": "S|702|0", "text": "table Posts with columns: id, score"}
+{"id": "S|703|0", "text": "table Tags with columns: Id, Name"}
+{"id": "S|703|1", "text": "table Posts with columns: Id, TagId, Count"}
+{"id": "S|704|0", "text": "table Tag with columns: TagName, ExcerptPostID, WikiPostID"}
+{"id": "S|704|1", "text": "table Post with columns: PostID, ExcerptPostID"}
+{"id": "S|705|0", "text": "table UserComments with columns: UserID, CommentText"}
+{"id": "S|705|1", "text": "table Users with columns: UserID, Reputation, UpVotes"}
+{"id": "S|710|0", "text": "table Post with columns: id, title, content, CommentCount"}
+{"id": "S|710|1", "text": "table Comment with columns: post id, id, score"}
+{"id": "S|714|0", "text": "table comments with columns: id, Text, CommentedBy, CommentDate"}
+{"id": "S|714|1", "text": "table users with columns: id, DisplayName"}
+{"id": "S|717|0", "text": "table superhero with columns: superhero name"}
+{"id": "S|717|1", "text": "table superpower with columns: power name"}
+{"id": "S|717|2", "text": "table superhero power with columns: superhero name, power name"}
+{"id": "S|719|0", "text": "table superhero with columns: id, name, height cm"}
+{"id": "S|719|1", "text": "table super power with columns: id, power name"}
+{"id": "S|719|2", "text": "table superhero power with columns: superhero id, super power id"}
+{"id": "S|721|0", "text": "table superhero with columns: id, name, eye colour id"}
+{"id": "S|721|1", "text": "table colour with columns: id, name"}
+{"id": "S|721|2", "text": "table eye colour with columns: superhero id, colour id"}
+{"id": "S|722|0", "text": "table superhero with columns: superhero name"}
+{"id": "S|722|1", "text": "table character with columns: superhero id, skin colour id"}
+{"id": "S|722|2", "text": "table colour with columns: colour id, colour name"}
+{"id": "S|722|3", "text": "table superhero character map with columns: superhero id, character id"}
+{"id": "S|724|0", "text": "table superhero with columns: name, super power id"}
+{"id": "S|724|1", "text": "table colour with columns: name"}
+{"id": "S|724|2", "text": "table superhero colour with columns: superhero name, colour name"}
+{"id": "S|724|3", "text": "table power with columns: power name"}
+{"id": "S|724|4", "text": "table superhero power with columns: superhero name, power name"}
+{"id": "S|728|0", "text": "table superhero with columns: id, eye color, publisher name"}
+{"id": "S|728|1", "text": "table superhero eye color count with columns: eye color, count"}
+{"id": "S|731|0", "text": "table superheroes with columns: id, publisher name"}
+{"id": "S|731|1", "text": "table publishers with columns: id, name"}
+{"id": "S|734|0", "text": "table superhero with columns: superhero name, publisher name"}
+{"id": "S|734|1", "text": "table publisher with columns: publisher id, publisher name"}
+{"id": "S|735|0", "text": "table superheroes with columns: id, name, hair colour id"}
+{"id": "S|735|1", "text": "table colour with columns: id, name"}
+{"id": "S|735|2", "text": "table superhero colour mapping with columns: superhero id, colour id"}
+{"id": "S|736|0", "text": "table superhero with columns: Intellect, Name"}
+{"id": "S|739|0", "text": "table superhero with columns: superhero name"}
+{"id": "S|739|1", "text": "table power with columns: power name"}
+{"id": "S|739|2", "text": "table superhero power with columns: superhero name, power name"}
+{"id": "S|741|0", "text": "table superhero with columns: superhero name, powers count"}
+{"id": "S|741|1", "text": "table power with columns: power name"}
+{"id": "S|741|2", "text": "table superhero powers with columns: superhero name, power name"}
+{"id": "S|745|0", "text": "table publisher with columns: publisher id, publisher name"}
+{"id": "S|747|0", "text": "table superheroes with columns: id, name, full name"}
+{"id": "S|750|0", "text": "table superheroes with columns: id, name, gender, weight kg"}
+{"id": "S|753|0", "text": "table superheroes with columns: name, height cm, colour"}
+{"id": "S|756|0", "text": "table superhero with columns: alignment id, name"}
+{"id": "S|756|1", "text": "table superhero with columns: alignment id, name"}
+{"id": "S|759|0", "text": "table superhero with columns: id, name, eye colour id, weight kg"}
+{"id": "S|759|1", "text": "table colour with columns: id, name"}
+{"id": "S|759|2", "text": "table eye colour with columns: id, name"}
+{"id": "S|762|0", "text": "table superhero with columns: name, alter ego, power name"}
+{"id": "S|762|1", "text": "table power with columns: power name, description"}
+{"id": "S|762|2", "text": "table appear in with columns: series, superhero name"}
+{"id": "S|766|0", "text": "table heroes with columns: id, name, full name"}
+{"id": "S|766|1", "text": "table attributes with columns: id, hero id, attribute name, attribute value"}
+{"id": "S|770|0", "text": "table superhero with columns: full name, eyes colour id"}
+{"id": "S|770|1", "text": "table colour with columns: id, colour"}
+{"id": "S|770|2", "text": "table person with columns: full name"}
+{"id": "S|771|0", "text": "table superhero with columns: superhero name"}
+{"id": "S|771|1", "text": "table power with columns: power name"}
+{"id": "S|771|2", "text": "table superhero power with columns: superhero name, power name"}
+{"id": "S|772|0", "text": "table superheroes with columns: name, publisher name, gender, eye colour id, hair colour id, skin colour id"}
+{"id": "S|772|1", "text": "table eye colours with columns: id, colour"}
+{"id": "S|772|2", "text": "table hair colours with columns: id, colour"}
+{"id": "S|772|3", "text": "table skin colours with columns: id, colour"}
+{"id": "S|775|0", "text": "table superhero with columns: id, name, gender, skin colour id"}
+{"id": "S|775|1", "text": "table skin colour with columns: id, colour"}
+{"id": "S|775|2", "text": "table superhero stats with columns: superhero id, statistic type, statistic value"}
+{"id": "S|776|0", "text": "table superhero with columns: superhero name, full name, race"}
+{"id": "S|776|1", "text": "table hero with columns: superhero name, hero name"}
+{"id": "S|780|0", "text": "table superhero with columns: name"}
+{"id": "S|780|1", "text": "table power with columns: name"}
+{"id": "S|780|2", "text": "table superhero power with columns: superhero name, power name"}
+{"id": "S|782|0", "text": "table superhero with columns: superhero name, eye colour id, hair colour id"}
+{"id": "S|782|1", "text": "table colour with columns: colour id, colour"}
+{"id": "S|782|2", "text": "table eye colour with columns: colour id, description"}
+{"id": "S|782|3", "text": "table hair colour with columns: colour id, description"}
+{"id": "S|784|0", "text": "table characters with columns: name, race"}
+{"id": "S|784|1", "text": "table heroes with columns: full name, character id"}
+{"id": "S|788|0", "text": "table heroes with columns: id, name, gender, publisher name"}
+{"id": "S|788|1", "text": "table publishers with columns: id, name"}
+{"id": "S|788|2", "text": "table counts with columns: publisher name, gender, count"}
+{"id": "S|789|0", "text": "table heroes with columns: id, name, race, weight kg"}
+{"id": "S|789|1", "text": "table aliens with columns: id, race"}
+{"id": "S|795|0", "text": "table superhero with columns: alignment id"}
+{"id": "S|795|1", "text": "table alignment with columns: alignment id, name"}
+{"id": "S|799|0", "text": "table superhero with columns: id, name"}
+{"id": "S|799|1", "text": "table publisher with columns: id, name"}
+{"id": "S|799|2", "text": "table belongs to with columns: id, superhero id, publisher id"}
+{"id": "S|809|0", "text": "table superhero with columns: id, name"}
+{"id": "S|809|1", "text": "table publisher with columns: name, id"}
+{"id": "S|814|0", "text": "table superhero with columns: sup id, name, skin colour id"}
+{"id": "S|814|1", "text": "table colour with columns: id, colour"}
+{"id": "S|814|2", "text": "table attribute value with columns: id, value"}
+{"id": "S|821|0", "text": "table superhero with columns: superhero name"}
+{"id": "S|821|1", "text": "table superpower with columns: power name"}
+{"id": "S|821|2", "text": "table superhero superpower with columns: superhero name, power name"}
+{"id": "S|823|0", "text": "table superhero with columns: gender, publisher name"}
+{"id": "S|825|0", "text": "table superhero with columns: name, gender"}
+{"id": "S|825|1", "text": "table ability with columns: superhero name, power name"}
+{"id": "S|825|2", "text": "table power with columns: name"}
+{"id": "S|830|0", "text": "table superhero with columns: superhero name, attribute name, attribute value"}
+{"id": "S|830|1", "text": "table attributes with columns: attribute name, description"}
+{"id": "S|833|0", "text": "table superhero with columns: superhero name, full name"}
+{"id": "S|835|0", "text": "table superhero with columns: publisher name, alignment"}
+{"id": "S|837|0", "text": "table superhero with columns: id, name, attribute value"}
+{"id": "S|845|0", "text": "table superhero with columns: power name, height cm"}
+{"id": "S|845|1", "text": "table superpower with columns: superpower id, power name"}
+{"id": "S|853|0", "text": "table circuits with columns: circuit id, country"}
+{"id": "S|853|1", "text": "table races with columns: race id, circuit id"}
+{"id": "S|853|2", "text": "table races info with columns: race id, race name"}
+{"id": "S|858|0", "text": "table race with columns: raceId, constructorId, points"}
+{"id": "S|858|1", "text": "table constructor with columns: constructorId, constructorName"}
+{"id": "S|858|2", "text": "table country with columns: constructorId, countryName"}
+{"id": "S|860|0", "text": "table race with columns: raceId, driverId, q2Time"}
+{"id": "S|860|1", "text": "table driver with columns: driverId, nationality"}
+{"id": "S|861|0", "text": "table race with columns: raceId, raceName"}
+{"id": "S|861|1", "text": "table driver with columns: driverId, driverName, number"}
+{"id": "S|861|2", "text": "table qualifying with columns: qualifyId, raceId, driverId, q3"}
+{"id": "S|862|0", "text": "table races with columns: name, year"}
+{"id": "S|862|1", "text": "table drivers with columns: name, car"}
+{"id": "S|862|2", "text": "table results with columns: driver name, race name, time"}
+{"id": "S|863|0", "text": "table race with columns: raceId, seasonId"}
+{"id": "S|863|1", "text": "table season with columns: seasonId, year"}
+{"id": "S|863|2", "text": "table page with columns: pageId, seasonId, pageType"}
+{"id": "S|864|0", "text": "table race with columns: game date, game id"}
+{"id": "S|864|1", "text": "table game with columns: game id, driver id, time id"}
+{"id": "S|864|2", "text": "table time with columns: time id, finish status"}
+{"id": "S|866|0", "text": "table race with columns: raceId, lapTime, driverId"}
+{"id": "S|866|1", "text": "table driver with columns: driverId, url"}
+{"id": "S|869|0", "text": "table race with columns: raceId, raceName"}
+{"id": "S|869|1", "text": "table constructorResults with columns: raceId, constructorId, points"}
+{"id": "S|869|2", "text": "table constructor with columns: constructorId, url"}
+{"id": "S|869|3", "text": "table teamConstructorMap with columns: teamId, constructorId"}
+{"id": "S|869|4", "text": "table raceTeamMap with columns: raceId, teamId"}
+{"id": "S|872|0", "text": "table race with columns: raceId, raceNumber"}
+{"id": "S|872|1", "text": "table driver with columns: driverId, driverCode"}
+{"id": "S|872|2", "text": "table lapTime with columns: driverId, raceId, q3"}
+{"id": "S|872|3", "text": "table driver race with columns: driverId, raceId"}
+{"id": "S|874|0", "text": "table race results with columns: race id, driver id, position, race name, year"}
+{"id": "S|874|1", "text": "table races with columns: race id, race name, location"}
+{"id": "S|874|2", "text": "table drivers with columns: driver id, name"}
+{"id": "S|876|0", "text": "table game with columns: date, race id"}
+{"id": "S|876|1", "text": "table race with columns: race id, name"}
+{"id": "S|876|2", "text": "table driver with columns: driver id, name"}
+{"id": "S|876|3", "text": "table lap with columns: race id, driver id, time"}
+{"id": "S|882|0", "text": "table races with columns: year, race name, location"}
+{"id": "S|883|0", "text": "table races with columns: race id, race name, race year"}
+{"id": "S|883|1", "text": "table races with columns: race id, race name, race year"}
+{"id": "S|885|0", "text": "table race with columns: year, round, race name, date"}
+{"id": "S|886|0", "text": "table races with columns: race id, year, round"}
+{"id": "S|888|0", "text": "table races with columns: race id, year, circuit name, location, country"}
+{"id": "S|888|1", "text": "table circuits with columns: circuit name, location"}
+{"id": "S|889|0", "text": "table race track with columns: name, location"}
+{"id": "S|889|1", "text": "table circuit with columns: race track name, circuit name"}
+{"id": "S|889|2", "text": "table grand prix with columns: circuit name, year, race track name"}
+{"id": "S|889|3", "text": "table season with columns: year, grand prix name"}
+{"id": "S|889|4", "text": "table race with columns: grand prix name, year"}
+{"id": "S|895|0", "text": "table drivers with columns: full name"}
+{"id": "S|895|1", "text": "table races with columns: name"}
+{"id": "S|895|2", "text": "table lap times with columns: driver id, race id, milliseconds"}
+{"id": "S|898|0", "text": "table drivers with columns: dob, name, nationality"}
+{"id": "S|899|0", "text": "table circuits with columns: circuit id, circuit name"}
+{"id": "S|899|1", "text": "table races with columns: race id, race name, date, circuit id"}
+{"id": "S|899|2", "text": "table race results with columns: race id, year(date"}
+{"id": "S|904|0", "text": "table races with columns: race id, race name, year, circuit id"}
+{"id": "S|904|1", "text": "table drivers with columns: driver id, forename, surname"}
+{"id": "S|904|2", "text": "table lap times with columns: race id, driver id, milliseconds"}
+{"id": "S|905|0", "text": "table Races with columns: year, raceID"}
+{"id": "S|905|1", "text": "table Drivers with columns: driverID, name"}
+{"id": "S|905|2", "text": "table Results with columns: raceID, driverID, points"}
+{"id": "S|906|0", "text": "table races with columns: race id, year, driver id, points"}
+{"id": "S|906|1", "text": "table drivers with columns: driver id, forename, surname"}
+{"id": "S|911|0", "text": "table circuits with columns: circuit id, circuit name, location lat"}
+{"id": "S|914|0", "text": "table drivers with columns: code, name"}
+{"id": "S|920|0", "text": "table race with columns: year, circuit"}
+{"id": "S|921|0", "text": "table races with columns: race id, circuit url, race name, race year"}
+{"id": "S|921|1", "text": "table circuits with columns: circuit id, circuit name, circuit url"}
+{"id": "S|921|2", "text": "table race circuits with columns: race id, circuit id"}
+{"id": "S|925|0", "text": "table circuits with columns: circuit id, name, url"}
+{"id": "S|925|1", "text": "table races with columns: race id, circuit id, year, name"}
+{"id": "S|925|2", "text": "table race circuits with columns: race id, circuit id, year"}
+{"id": "S|933|0", "text": "table drivers with columns: forname, surname"}
+{"id": "S|933|1", "text": "table races with columns: name, year"}
+{"id": "S|933|2", "text": "table results with columns: driverId, raceId, positionOrder"}
+{"id": "S|938|0", "text": "table races with columns: year, circuit, winner, finish time, url"}
+{"id": "S|938|1", "text": "table drivers with columns: driver id, driver name, driver url"}
+{"id": "S|941|0", "text": "table race participants with columns: race id, driver name, points"}
+{"id": "S|941|1", "text": "table races with columns: race id, race name"}
+{"id": "S|941|2", "text": "table drivers with columns: driver name, full name"}
+{"id": "S|942|0", "text": "table Races with columns: raceID, circuit, date, driver"}
+{"id": "S|942|1", "text": "table LapTimes with columns: raceID, driver, fastestLapTime"}
+{"id": "S|948|0", "text": "table constructors with columns: constructor id, nationality, points"}
+{"id": "S|948|1", "text": "table races with columns: race id, constructor id"}
+{"id": "S|948|2", "text": "table results with columns: result id, race id, points"}
+{"id": "S|952|0", "text": "table constructors with columns: constructor id, constructor name"}
+{"id": "S|952|1", "text": "table races with columns: race id, race name, race year"}
+{"id": "S|952|2", "text": "table results with columns: result id, constructor id, race id, position"}
+{"id": "S|953|0", "text": "table constructors with columns: code, name, nationality"}
+{"id": "S|953|1", "text": "table laps with columns: race id, constructor code, lap number"}
+{"id": "S|953|2", "text": "table races with columns: race id, circuit name, nationality"}
+{"id": "S|955|0", "text": "table champion with columns: year, name, finished time"}
+{"id": "S|959|0", "text": "table race with columns: year, champion, lap number, lap time"}
+{"id": "S|959|1", "text": "table champion info with columns: champion, fastest lap number"}
+{"id": "S|961|0", "text": "table race with columns: year, name, actual finishing time"}
+{"id": "S|961|1", "text": "table race result with columns: race id, milliseconds"}
+{"id": "S|964|0", "text": "table drivers with columns: code, nationality"}
+{"id": "S|966|0", "text": "table race with columns: RaceID"}
+{"id": "S|966|1", "text": "table participation with columns: RaceID, DriverID"}
+{"id": "S|968|0", "text": "table driver with columns: driverRef, name"}
+{"id": "S|970|0", "text": "table drivers with columns: name, nationality, dob, time"}
+{"id": "S|970|1", "text": "table races with columns: driver name, lap time"}
+{"id": "S|970|2", "text": "table lap records with columns: race id, driver name, time"}
+{"id": "S|972|0", "text": "table drivers with columns: dob, fastestLapTime, driverId, driverCode"}
+{"id": "S|972|1", "text": "table races with columns: raceId, fastestLapTime"}
+{"id": "S|981|0", "text": "table drivers with columns: drv id, name, dob"}
+{"id": "S|981|1", "text": "table races with columns: race id, date, time"}
+{"id": "S|981|2", "text": "table qualifying with columns: race id, drv id"}
+{"id": "S|982|0", "text": "table drivers with columns: driver id, name, nationality"}
+{"id": "S|982|1", "text": "table driving records with columns: driver id, status"}
+{"id": "S|982|2", "text": "table puncture status with columns: status"}
+{"id": "S|986|0", "text": "table race results with columns: race id, lap number, time ms"}
+{"id": "S|997|0", "text": "table drivers with columns: driver id, citizenship"}
+{"id": "S|998|0", "text": "table drivers with columns: ranking, name"}
+{"id": "S|998|1", "text": "table victories with columns: driver name, count"}
+{"id": "S|998|2", "text": "table points with columns: driver name, count"}
+{"id": "S|1011|0", "text": "table drivers with columns: forename, surname"}
+{"id": "S|1011|1", "text": "table races with columns: driver id, race id, time"}
+{"id": "S|1011|2", "text": "table race results with columns: race id, driver id, lap"}
+{"id": "S|1017|0", "text": "table circuits with columns: id, name, lat, lng"}
+{"id": "S|1017|1", "text": "table lap records with columns: circuit id, time"}
+{"id": "S|1022|0", "text": "table players with columns: psid, name, preferred foot, potential"}
+{"id": "S|1023|0", "text": "table players with columns: player id, overall rating, defensive work rate"}
+{"id": "S|1023|1", "text": "table attacks with columns: player id"}
+{"id": "S|1033|0", "text": "table players with columns: id, birthday, height"}
+{"id": "S|1039|0", "text": "table player with columns: player fifa api id, name"}
+{"id": "S|1039|1", "text": "table long shot with columns: player fifa api id, shot count"}
+{"id": "S|1039|2", "text": "table player name with columns: name, player fifa api id"}
+{"id": "S|1040|0", "text": "table Player with columns: player fifa api id, name, height, heading accuracy"}
+{"id": "S|1040|1", "text": "table HeadingAccuracyLog with columns: player fifa api id, accuracy score"}
+{"id": "S|1042|0", "text": "table League with columns: name"}
+{"id": "S|1042|1", "text": "table Match with columns: id, season, home team goal, away team goal"}
+{"id": "S|1043|0", "text": "table teams with columns: team long name, team short name"}
+{"id": "S|1044|0", "text": "table players with columns: player id, name, birthday"}
+{"id": "S|1045|0", "text": "table player with columns: name, work rate attacking"}
+{"id": "S|1045|1", "text": "table footballer with columns: name"}
+{"id": "S|1049|0", "text": "table Season with columns: id, name, start date, end date"}
+{"id": "S|1049|1", "text": "table Match with columns: id, season id, home team, away team, venue"}
+{"id": "S|1049|2", "text": "table League with columns: name"}
+{"id": "S|1049|3", "text": "table Season League with columns: season id, league id"}
+{"id": "S|1051|0", "text": "table players with columns: player id, name, position"}
+{"id": "S|1051|1", "text": "table potential scores with columns: player id, potential"}
+{"id": "S|1055|0", "text": "table player with columns: birth date, name, overall rating"}
+{"id": "S|1058|0", "text": "table player with columns: height, name, finishing"}
+{"id": "S|1058|1", "text": "table game with columns: player id, game id, finishing"}
+{"id": "S|1063|0", "text": "table person with columns: name, potential"}
+{"id": "S|1070|0", "text": "table League with columns: name, country"}
+{"id": "S|1071|0", "text": "table team with columns: team id, team short name"}
+{"id": "S|1071|1", "text": "table build up play with columns: buildUpPlaySpeed, buildUpPlayDribbling, buildUpPlayPassing, team id"}
+{"id": "S|1073|0", "text": "table Match with columns: id, league id, date"}
+{"id": "S|1073|1", "text": "table League with columns: id, name"}
+{"id": "S|1073|2", "text": "table Season with columns: id, league id, start date, end date"}
+{"id": "S|1084|0", "text": "table players with columns: player id, name, birthday, position, defensive work rate"}
+{"id": "S|1084|1", "text": "table team attacks with columns: team id, player id, attack id"}
+{"id": "S|1085|0", "text": "table player with columns: name, crossing"}
+{"id": "S|1085|1", "text": "table match player with columns: player id, match id, crossing"}
+{"id": "S|1089|0", "text": "table Seasons with columns: season id, start year"}
+{"id": "S|1089|1", "text": "table Matches with columns: match id, season id, venue country id"}
+{"id": "S|1089|2", "text": "table Countries with columns: country id, name"}
+{"id": "S|1089|3", "text": "table Venues with columns: venue id, country id"}
+{"id": "S|1094|0", "text": "table players with columns: player name, overall rating"}
+{"id": "S|1095|0", "text": "table team with columns: id, team long name"}
+{"id": "S|1095|1", "text": "table player with columns: team id, buildUpPlaySpeed"}
+{"id": "S|1097|0", "text": "table Player with columns: name, player name"}
+{"id": "S|1097|1", "text": "table Score with columns: player id, crossing"}
+{"id": "S|1097|2", "text": "table T2 with columns: player id, event name"}
+{"id": "S|1098|0", "text": "table team statistic with columns: team long name, chanceCreationPassing, chanceCreationPassingClass"}
+{"id": "S|1098|1", "text": "table statistic type with columns: statistic name"}
+{"id": "S|1099|0", "text": "table player with columns: player id, player name"}
+{"id": "S|1099|1", "text": "table preferred foot with columns: player id, foot"}
+{"id": "S|1100|0", "text": "table players with columns: player name, overall rating"}
+{"id": "S|1100|1", "text": "table games with columns: player id, overall rating"}
+{"id": "S|1106|0", "text": "table player with columns: player name, player id"}
+{"id": "S|1106|1", "text": "table work rate with columns: work rate id, work rate type, work rate value"}
+{"id": "S|1106|2", "text": "table match report with columns: match report id, date, player id"}
+{"id": "S|1106|3", "text": "table defensive work rate with columns: work rate id, match report id"}
+{"id": "S|1108|0", "text": "table team with columns: name, team long name"}
+{"id": "S|1108|1", "text": "table play with columns: date, team id, build up play speed class"}
+{"id": "S|1108|2", "text": "table match date with columns: date, format date"}
+{"id": "S|1108|3", "text": "table team match with columns: team id, match id"}
+{"id": "S|1108|4", "text": "table match with columns: id, date"}
+{"id": "S|1110|0", "text": "table match with columns: date, team long name, home team, away team, home score, away score"}
+{"id": "S|1110|1", "text": "table build up play with columns: date, match id, player id, time"}
+{"id": "S|1110|2", "text": "table pass with columns: match id, player id, receiver id, time, is success"}
+{"id": "S|1111|0", "text": "table team performance with columns: team id, date, team long name, passed class, chance creation"}
+{"id": "S|1113|0", "text": "table team with columns: team long name"}
+{"id": "S|1113|1", "text": "table match with columns: date, team home, team away, defense aggression class"}
+{"id": "S|1113|2", "text": "table defense aggression class with columns: class id, description"}
+{"id": "S|1115|0", "text": "table player with columns: player name, overall rating, date"}
+{"id": "S|1116|0", "text": "table players with columns: name, height"}
+{"id": "S|1121|0", "text": "table players with columns: birthday, name"}
+{"id": "S|1121|1", "text": "table matches with columns: home team id, away team id"}
+{"id": "S|1121|2", "text": "table player goals with columns: player id, match id, goal time, is home team"}
+{"id": "S|1125|0", "text": "table players with columns: player id, name, birthday, finishing, datetime"}
+{"id": "S|1125|1", "text": "table player stats with columns: player id, datetime"}
+{"id": "S|1129|0", "text": "table team with columns: buildUpPlaySpeedClass, team long name"}
+{"id": "S|1129|1", "text": "table match result with columns: team id"}
+{"id": "S|1131|0", "text": "table Players with columns: name, height, country id"}
+{"id": "S|1131|1", "text": "table Countries with columns: name, country id"}
+{"id": "S|1131|2", "text": "table Matches with columns: player id, match id"}
+{"id": "S|1131|3", "text": "table PlayersInMatches with columns: player id, match id"}
+{"id": "S|1132|0", "text": "table player with columns: name, height, position"}
+{"id": "S|1132|1", "text": "table match result with columns: player name, match id"}
+{"id": "S|1132|2", "text": "table footballer with columns: name, birth date, position"}
+{"id": "S|1134|0", "text": "table players with columns: id, jumping score"}
+{"id": "S|1134|1", "text": "table jumping with columns: id, score"}
+{"id": "S|1136|0", "text": "table players with columns: player id, name, preferred foot, attacking"}
+{"id": "S|1136|1", "text": "table stats with columns: player id, crossing"}
+{"id": "S|1139|0", "text": "table match with columns: date, home team id, away team id, league id"}
+{"id": "S|1139|1", "text": "table team with columns: id, name"}
+{"id": "S|1139|2", "text": "table goal with columns: match id, team id, minute, score"}
+{"id": "S|1139|3", "text": "table league with columns: id, name"}
+{"id": "S|1139|4", "text": "table date with columns: score date, match id"}
+{"id": "S|1143|0", "text": "table matches with columns: league, home team, home team goal"}
+{"id": "S|1152|0", "text": "table Patient with columns: ID, Diagnosis, Admission"}
+{"id": "S|1152|1", "text": "table Treatment with columns: ID, Diagnosis"}
+{"id": "S|1164|0", "text": "table Patient with columns: id, sex, date of birth"}
+{"id": "S|1164|1", "text": "table Thrombosis Patient with columns: id, patient id, thrombosis severity, examination year"}
+{"id": "S|1164|2", "text": "table Thrombosis Severity with columns: severity id, description"}
+{"id": "S|1164|3", "text": "table Examination Year with columns: year"}
+{"id": "S|1165|0", "text": "table patients with columns: id, name, Birthday, tg"}
+{"id": "S|1165|1", "text": "table patients tg with columns: id, tg value"}
+{"id": "S|1167|0", "text": "table Patient with columns: ID, SEX, DateOfBirth, AdmissionDate, DischargeDate"}
+{"id": "S|1167|1", "text": "table LabTest with columns: ID, PatientID, Date, TestType"}
+{"id": "S|1167|2", "text": "table DateTable with columns: Date"}
+{"id": "S|1170|0", "text": "table patients with columns: id, name, first visit date"}
+{"id": "S|1170|1", "text": "table examinations with columns: patient id, examination date"}
+{"id": "S|1171|0", "text": "table Patient with columns: ID, Name, Birthday"}
+{"id": "S|1171|1", "text": "table Examination with columns: ID, PatientID, ExaminationDate"}
+{"id": "S|1177|0", "text": "table patient with columns: id, name"}
+{"id": "S|1177|1", "text": "table visit with columns: id, patient id, visit date"}
+{"id": "S|1177|2", "text": "table lab test with columns: visit id, test name, result"}
+{"id": "S|1177|3", "text": "table normal level with columns: test name, threshold"}
+{"id": "S|1182|0", "text": "table Patient with columns: PID, Name, First Date"}
+{"id": "S|1182|1", "text": "table Diagnosis with columns: PID, Diagnosis, Date"}
+{"id": "S|1182|2", "text": "table Laboratory with columns: Test ID, PID, Date"}
+{"id": "S|1186|0", "text": "table Patient with columns: ID, Name"}
+{"id": "S|1186|1", "text": "table Diagnosis with columns: PatientID, Diagnosis, Description"}
+{"id": "S|1186|2", "text": "table Exam with columns: PatientID, ExamDate"}
+{"id": "S|1188|0", "text": "table Patient with columns: ID, SEX, Birthday, Admission"}
+{"id": "S|1188|1", "text": "table PatientInfo with columns: ID, SEX, Birthday, Admission"}
+{"id": "S|1195|0", "text": "table Patient with columns: SEX, PLT, Diagnosis, ALB"}
+{"id": "S|1199|0", "text": "table patients with columns: patient id, name, gender"}
+{"id": "S|1199|1", "text": "table testing with columns: test id, patient id, date, tp"}
+{"id": "S|1199|2", "text": "table test results with columns: test id, protein level"}
+{"id": "S|1205|0", "text": "table patient with columns: id, name, sex"}
+{"id": "S|1205|1", "text": "table uric acid test with columns: result, patient id, date"}
+{"id": "S|1212|0", "text": "table patients with columns: patient id, name, gender, age"}
+{"id": "S|1212|1", "text": "table lab results with columns: patient id, test name, result"}
+{"id": "S|1212|2", "text": "table admissions with columns: patient id, admission"}
+{"id": "S|1212|3", "text": "table visit type with columns: admission, type"}
+{"id": "S|1213|0", "text": "table patient with columns: ID, birth date"}
+{"id": "S|1213|1", "text": "table ALP test with columns: Patient ID, ALP level"}
+{"id": "S|1214|0", "text": "table patient with columns: ID, sex, date of birth"}
+{"id": "S|1214|1", "text": "table lab result with columns: ID, TP"}
+{"id": "S|1216|0", "text": "table patients with columns: PatientID, SEX, BIRTHDAY, ALB"}
+{"id": "S|1216|1", "text": "table patients blood test with columns: PatientID, ALB"}
+{"id": "S|1220|0", "text": "table patients with columns: id, sex, birthday"}
+{"id": "S|1220|1", "text": "table urea nitrogen test with columns: result, patient id"}
+{"id": "S|1221|0", "text": "table patients with columns: id, sex, birthday, diagnosis, UN index"}
+{"id": "S|1221|1", "text": "table diagnosis record with columns: patient id, diagnosis, diagnosis date"}
+{"id": "S|1227|0", "text": "table patient with columns: ID, name, sex, birthday"}
+{"id": "S|1227|1", "text": "table lab result with columns: ID, T-CHO"}
+{"id": "S|1227|2", "text": "table visit with columns: ID, patient ID"}
+{"id": "S|1229|0", "text": "table patient with columns: PatientID, Birthday"}
+{"id": "S|1229|1", "text": "table triglyceride results with columns: PatientID, TG level"}
+{"id": "S|1231|0", "text": "table Patient with columns: BirthDate, sex, CPK"}
+{"id": "S|1231|1", "text": "table TestResult with columns: PatientID, CPK"}
+{"id": "S|1232|0", "text": "table patient with columns: ID, sex, Birthday"}
+{"id": "S|1232|1", "text": "table lab results with columns: ID, test name, result"}
+{"id": "S|1232|2", "text": "table normal ranges with columns: test name, normal min, normal max"}
+{"id": "S|1234|0", "text": "table patient with columns: ID, sex, birthday"}
+{"id": "S|1234|1", "text": "table lab results with columns: PatientID, WBC"}
+{"id": "S|1237|0", "text": "table outpatients with columns: ID, Admission, HBG, Sex"}
+{"id": "S|1245|0", "text": "table Examinations with columns: Examination ID, Examination Date, Result"}
+{"id": "S|1245|1", "text": "table Tests with columns: Test ID, Examination ID, Test Name, Result Value"}
+{"id": "S|1246|0", "text": "table Patient with columns: APTT, Thrombosis"}
+{"id": "S|1255|0", "text": "table Patient with columns: ID, IGM"}
+{"id": "S|1255|1", "text": "table Diagnosis with columns: PatientID, Disease"}
+{"id": "S|1257|0", "text": "table patient with columns: PID, CRE, Birthday"}
+{"id": "S|1257|1", "text": "table measurement with columns: PID, MEASUREMENT DATE, CRE"}
+{"id": "S|1257|2", "text": "table age calculator with columns: PID, age"}
+{"id": "S|1257|3", "text": "table abnormal creatinine with columns: PID"}
+{"id": "S|1257|4", "text": "table young patients with columns: PID"}
+{"id": "S|1259|0", "text": "table patients with columns: PatientID, Birthday"}
+{"id": "S|1259|1", "text": "table diagnosis with columns: PatientID, Disease"}
+{"id": "S|1259|2", "text": "table blood test with columns: PatientID, RA"}
+{"id": "S|1264|0", "text": "table Patient with columns: ID, Diagnosis, C4 level"}
+{"id": "S|1264|1", "text": "table Blood Clots with columns: ID, Patient ID, Diagnosis"}
+{"id": "S|1264|2", "text": "table Antiphospholipid Syndrome with columns: ID, Patient ID"}
+{"id": "S|1265|0", "text": "table patients with columns: id, name, RNP, Admission"}
+{"id": "S|1265|1", "text": "table admissions with columns: patient id, admission date"}
+{"id": "S|1268|0", "text": "table Patient with columns: ID, Birthday"}
+{"id": "S|1268|1", "text": "table TestResult with columns: ID, SM"}
+{"id": "S|1268|2", "text": "table PatientTestResult with columns: PatientID, TestResultID"}
+{"id": "S|1275|0", "text": "table patients with columns: PatientID, Sex"}
+{"id": "S|1275|1", "text": "table test results with columns: PatientID, TEST NAME, RESULT"}
+{"id": "S|1275|2", "text": "table CENTROMEA with columns: PatientID, RESULT"}
+{"id": "S|1275|3", "text": "table SSB with columns: PatientID, RESULT"}
+{"id": "S|1277|0", "text": "table patients with columns: id, name, DNA level, Description"}
+{"id": "S|1277|1", "text": "table measurements with columns: id, patient id, DNA level, Description"}
+{"id": "S|1287|0", "text": "table Patient with columns: PatientID, Admission, ALP"}
+{"id": "S|1293|0", "text": "table Patient with columns: CRE, ANA"}
+{"id": "S|1293|1", "text": "table level with columns: CRE"}
+{"id": "S|1293|2", "text": "table level with columns: ANA"}
+{"id": "S|1294|0", "text": "table patient with columns: ID, CRE, aCL IgA"}
+{"id": "S|1294|1", "text": "table measurement with columns: PatientID, MeasurementType, Value"}
+{"id": "S|1295|0", "text": "table Patient with columns: TBIL"}
+{"id": "S|1295|1", "text": "table ANA Examination with columns: PatientID, ANAPattern"}
+{"id": "S|1295|2", "text": "table Sheet with columns: TID, PatientID, Examination"}
+{"id": "S|1300|0", "text": "table Patient with columns: id, name, TG"}
+{"id": "S|1300|1", "text": "table Diagnosis with columns: patient id, disease name"}
+{"id": "S|1303|0", "text": "table Patient with columns: Birthday, GLU"}
+{"id": "S|1303|1", "text": "table PatientInfo with columns: PatientID, Info"}
+{"id": "S|1304|0", "text": "table Patient with columns: ID, GLU, Thrombosis"}
+{"id": "S|1304|1", "text": "table indicator with columns: 0"}
+{"id": "S|1311|0", "text": "table patients with columns: id, name, PT, Thrombosis"}
+{"id": "S|1311|1", "text": "table PT results with columns: id, patient id, PT value"}
+{"id": "S|1311|2", "text": "table Thrombosis types with columns: id, type, description"}
+{"id": "S|1312|0", "text": "table student with columns: first name, last name, major name"}
+{"id": "S|1313|0", "text": "table Student Club with columns: student id, club name"}
+{"id": "S|1313|1", "text": "table Student with columns: student id, name, college"}
+{"id": "S|1313|2", "text": "table College with columns: college name, college type"}
+{"id": "S|1316|0", "text": "table Student with columns: Cloud ID, Name, Phone, Club ID"}
+{"id": "S|1316|1", "text": "table Club with columns: Club ID, Club Name"}
+{"id": "S|1316|2", "text": "table Event with columns: Event ID, Event Name"}
+{"id": "S|1316|3", "text": "table Attendance with columns: Student ID, Event ID"}
+{"id": "S|1316|4", "text": "table Club Membership with columns: Student ID, Club ID"}
+{"id": "S|1318|0", "text": "table Student with columns: Club, Student ID"}
+{"id": "S|1318|1", "text": "table Event with columns: Event ID, Event Name"}
+{"id": "S|1318|2", "text": "table Attendance with columns: Student ID, Event ID, Attendance Count"}
+{"id": "S|1319|0", "text": "table Student Club with columns: VP College ID"}
+{"id": "S|1319|1", "text": "table College with columns: College ID, name"}
+{"id": "S|1319|2", "text": "table Student Club Positions with columns: position name, VP College ID"}
+{"id": "S|1320|0", "text": "table events with columns: event id, event name"}
+{"id": "S|1320|1", "text": "table attendees list with columns: event id, attendee name"}
+{"id": "S|1322|0", "text": "table events with columns: event id, event type, event name"}
+{"id": "S|1322|1", "text": "table event attendance with columns: event id, member id"}
+{"id": "S|1322|2", "text": "table meeting events with columns: event id"}
+{"id": "S|1324|0", "text": "table events with columns: event id, event name, event type, event date, attendance"}
+{"id": "S|1326|0", "text": "table Student Club with columns: Membership ID, Student ID, Club ID"}
+{"id": "S|1326|1", "text": "table Student with columns: Student ID, Major"}
+{"id": "S|1326|2", "text": "table Major Name with columns: Major ID, Name"}
+{"id": "S|1328|0", "text": "table student with columns: last name, major name"}
+{"id": "S|1331|0", "text": "table StudentClub with columns: position, clubName"}
+{"id": "S|1331|1", "text": "table Position with columns: id, name"}
+{"id": "S|1331|2", "text": "table FundsTransaction with columns: id, clubName, amount, positionId"}
+{"id": "S|1331|3", "text": "table ClubPositionMapping with columns: clubName, positionId"}
+{"id": "S|1335|0", "text": "table Student Club with columns: member id, student id"}
+{"id": "S|1335|1", "text": "table Event with columns: event id, event name"}
+{"id": "S|1335|2", "text": "table Spending with columns: spending id, amount, category, event id, member id"}
+{"id": "S|1340|0", "text": "table event with columns: event id, amount spent, event date, club id"}
+{"id": "S|1340|1", "text": "table student club with columns: club id, club name"}
+{"id": "S|1343|0", "text": "table budget with columns: amount, category"}
+{"id": "S|1344|0", "text": "table fundraising with columns: date received, source, notes"}
+{"id": "S|1345|0", "text": "table college majors with columns: major id, major name, college name"}
+{"id": "S|1347|0", "text": "table person with columns: name, hometown"}
+{"id": "S|1347|1", "text": "table hometown with columns: county"}
+{"id": "S|1348|0", "text": "table Event with columns: name, date"}
+{"id": "S|1348|1", "text": "table Budget with columns: event name, amount"}
+{"id": "S|1348|2", "text": "table Expense with columns: budget id, cost"}
+{"id": "S|1351|0", "text": "table student with columns: first name, last name, major name"}
+{"id": "S|1351|1", "text": "table major with columns: major name"}
+{"id": "S|1353|0", "text": "table person with columns: PID, name, zip code"}
+{"id": "S|1353|1", "text": "table zip code type with columns: type id, description"}
+{"id": "S|1353|2", "text": "table person zip code with columns: PID, type id"}
+{"id": "S|1355|0", "text": "table person with columns: name, hometown state"}
+{"id": "S|1355|1", "text": "table person name with columns: name"}
+{"id": "S|1365|0", "text": "table budgets with columns: budget id, remaining"}
+{"id": "S|1365|1", "text": "table expenses with columns: budget id, expense description"}
+{"id": "S|1368|0", "text": "table person with columns: p id, name, phone number"}
+{"id": "S|1368|1", "text": "table student with columns: s id, p id"}
+{"id": "S|1368|2", "text": "table major with columns: m id, major name"}
+{"id": "S|1368|3", "text": "table enrollment with columns: s id, m id"}
+{"id": "S|1369|0", "text": "table event with columns: event name, amount"}
+{"id": "S|1371|0", "text": "table Event with columns: name, id"}
+{"id": "S|1371|1", "text": "table Member with columns: id, name"}
+{"id": "S|1371|2", "text": "table Attendance with columns: member id, event id"}
+{"id": "S|1372|0", "text": "table member with columns: member id, name"}
+{"id": "S|1372|1", "text": "table income with columns: member id, amount, date received"}
+{"id": "S|1372|2", "text": "table income member with columns: member id, income id"}
+{"id": "S|1373|0", "text": "table members with columns: hometown"}
+{"id": "S|1375|0", "text": "table member with columns: first name, last name, department"}
+{"id": "S|1376|0", "text": "table events with columns: event name, status, spent, amount"}
+{"id": "S|1376|1", "text": "table event details with columns: event name, details"}
+{"id": "S|1378|0", "text": "table events with columns: budget spent"}
+{"id": "S|1381|0", "text": "table student with columns: first name, last name"}
+{"id": "S|1381|1", "text": "table attendance with columns: student id, event id"}
+{"id": "S|1381|2", "text": "table event with columns: event id, event name"}
+{"id": "S|1383|0", "text": "table students with columns: first name, last name, city, state"}
+{"id": "S|1386|0", "text": "table Event with columns: name, date"}
+{"id": "S|1386|1", "text": "table Expense with columns: event name, cost"}
+{"id": "S|1389|0", "text": "table event with columns: event name, cost"}
+{"id": "S|1391|0", "text": "table student with columns: major name"}
+{"id": "S|1391|1", "text": "table major with columns: major id, major name"}
+{"id": "S|1391|2", "text": "table student major with columns: student id, major id"}
+{"id": "S|1392|0", "text": "table funds received with columns: date received, source, amount"}
+{"id": "S|1396|0", "text": "table events with columns: event id, event name"}
+{"id": "S|1396|1", "text": "table students with columns: student id, student name, major name"}
+{"id": "S|1396|2", "text": "table attended with columns: student id, event id"}
+{"id": "S|1397|0", "text": "table Event with columns: event id, event name, event date, event status, category, spent"}
+{"id": "S|1397|1", "text": "table Student Club with columns: student id, club name"}
+{"id": "S|1397|2", "text": "table Food Category with columns: category id, category name"}
+{"id": "S|1397|3", "text": "table Event Food with columns: event id, category id, spent"}
+{"id": "S|1398|0", "text": "table event with columns: event name, spent"}
+{"id": "S|1398|1", "text": "table ad category with columns: category, event name"}
+{"id": "S|1400|0", "text": "table Event with columns: event id, event name, event date, type"}
+{"id": "S|1400|1", "text": "table Student Club with columns: event id, club name"}
+{"id": "S|1400|2", "text": "table Event Type with columns: type"}
+{"id": "S|1404|0", "text": "table events with columns: event name, event id"}
+{"id": "S|1404|1", "text": "table expenses with columns: event id, expense type, cost"}
+{"id": "S|1411|0", "text": "table expense with columns: expense id, expense description"}
+{"id": "S|1411|1", "text": "table person with columns: first name, last name, person id"}
+{"id": "S|1411|2", "text": "table incurred with columns: person id, expense id"}
+{"id": "S|1414|0", "text": "table student with columns: name, major id"}
+{"id": "S|1414|1", "text": "table enrollment with columns: student id, course id"}
+{"id": "S|1414|2", "text": "table major with columns: major name, major id"}
+{"id": "S|1414|3", "text": "table person with columns: name, id"}
+{"id": "S|1414|4", "text": "table has major with columns: id, major name"}
+{"id": "S|1415|0", "text": "table members with columns: id, name, major id, join date"}
+{"id": "S|1415|1", "text": "table major with columns: id, name"}
+{"id": "S|1415|2", "text": "table position with columns: id, member id, position name"}
+{"id": "S|1416|0", "text": "table members with columns: major name, t shirt size"}
+{"id": "S|1416|1", "text": "table business with columns: major name"}
+{"id": "S|1416|2", "text": "table t shirt size with columns: size"}
+{"id": "S|1419|0", "text": "table event with columns: event id, event name, event date, category id"}
+{"id": "S|1419|1", "text": "table category with columns: category id, category name"}
+{"id": "S|1425|0", "text": "table department with columns: dept id, dept name, college name"}
+{"id": "S|1425|1", "text": "table major with columns: major id, major name, dept id"}
+{"id": "S|1425|2", "text": "table college with columns: college id, college name"}
+{"id": "S|1427|0", "text": "table events with columns: location, category"}
+{"id": "S|1427|1", "text": "table guest speakers with columns: type, spent"}
+{"id": "S|1435|0", "text": "table events with columns: event name, type, status, event date"}
+{"id": "S|1436|0", "text": "table member with columns: id, name, email"}
+{"id": "S|1436|1", "text": "table event with columns: id, title, link"}
+{"id": "S|1436|2", "text": "table registration with columns: member id, event id, cost"}
+{"id": "S|1441|0", "text": "table Member with columns: id, major"}
+{"id": "S|1441|1", "text": "table Education Major with columns: name"}
+{"id": "S|1441|2", "text": "table College with columns: name, department"}
+{"id": "S|1441|3", "text": "table Member Education Major with columns: member id, major id"}
+{"id": "S|1441|4", "text": "table College Member with columns: member id, college id"}
+{"id": "S|1442|0", "text": "table events with columns: event id, budget, actual cost"}
+{"id": "S|1442|1", "text": "table event budget with columns: event id, budget amount"}
+{"id": "S|1442|2", "text": "table event overview with columns: event id, remaining"}
+{"id": "S|1446|0", "text": "table zip codes with columns: zip code, type"}
+{"id": "S|1455|0", "text": "table budget with columns: expense description, cost"}
+{"id": "S|1455|1", "text": "table expense category with columns: name"}
+{"id": "S|1455|2", "text": "table category with columns: id, name"}
+{"id": "S|1458|0", "text": "table members with columns: state, position"}
+{"id": "S|1458|1", "text": "table counties with columns: name"}
+{"id": "S|1458|2", "text": "table state counties with columns: county, state"}
+{"id": "S|1462|0", "text": "table event with columns: name, category"}
+{"id": "S|1462|1", "text": "table budget with columns: event name, category, amount"}
+{"id": "S|1463|0", "text": "table events with columns: event id, event name"}
+{"id": "S|1463|1", "text": "table event budget with columns: event id, category, budget amount"}
+{"id": "S|1464|0", "text": "table students with columns: first name, last name"}
+{"id": "S|1464|1", "text": "table student funds with columns: date received, amount"}
+{"id": "S|1465|0", "text": "table Expense with columns: ExpenseID, Description, CategoryID"}
+{"id": "S|1465|1", "text": "table Category with columns: CategoryID, CategoryName"}
+{"id": "S|1466|0", "text": "table club members with columns: first name, last name, position, college"}
+{"id": "S|1467|0", "text": "table events with columns: event id, name, category"}
+{"id": "S|1467|1", "text": "table spending with columns: event id, spent"}
+{"id": "S|1469|0", "text": "table student with columns: first name, last name, hometown, position"}
+{"id": "S|1469|1", "text": "table student address with columns: student id, zip code"}
+{"id": "S|1469|2", "text": "table address with columns: zip code, city, state"}
+{"id": "S|1474|0", "text": "table Customer with columns: cust id, name, payment currency"}
+{"id": "S|1474|1", "text": "table GasConsumption with columns: consumption id, cust id, gas amount, date"}
+{"id": "S|1474|2", "text": "table Currency with columns: currency code, currency name"}
+{"id": "S|1474|3", "text": "table Payment with columns: pay id, cust id, currency code, payment date"}
+{"id": "S|1477|0", "text": "table gas use with columns: year, amount, currency"}
+{"id": "S|1479|0", "text": "table yearmonth with columns: year prefix, consumption gas czk"}
+{"id": "S|1485|0", "text": "table customer with columns: cust id, consumption"}
+{"id": "S|1485|1", "text": "table sales with columns: cust id, yearmonth, amount"}
+{"id": "S|1486|0", "text": "table SMEs with columns: Currency, Count"}
+{"id": "S|1492|0", "text": "table customers with columns: customer id, customer type"}
+{"id": "S|1492|1", "text": "table payments with columns: payment id, customer id, payment currency"}
+{"id": "S|1492|2", "text": "table kam customers with columns: customer id"}
+{"id": "S|1492|3", "text": "table currencies with columns: currency, abbreviation"}
+{"id": "S|1495|0", "text": "table client with columns: id, name"}
+{"id": "S|1495|1", "text": "table transaction with columns: id, client id, amount, yearmonth"}
+{"id": "S|1495|2", "text": "table yearmonth with columns: year, month"}
+{"id": "S|1504|0", "text": "table Transaction with columns: Date, TotalPrice"}
+{"id": "S|1504|1", "text": "table Transactions with columns: Date, TotalPrice"}
+{"id": "S|1506|0", "text": "table transactions with columns: id, product id, quantity, price, date"}
+{"id": "S|1506|1", "text": "table gasstations with columns: id, name, country"}
+{"id": "S|1506|2", "text": "table products with columns: id, description"}
+{"id": "S|1506|3", "text": "table transactions gasstations with columns: transaction id, gasstation id"}
+{"id": "S|1506|4", "text": "table countries with columns: code, name"}
+{"id": "S|1508|0", "text": "table Transaction with columns: gid, price, station id"}
+{"id": "S|1508|1", "text": "table Station with columns: station id, country"}
+{"id": "S|1508|2", "text": "table Country with columns: name"}
+{"id": "S|1512|0", "text": "table Customer with columns: cust id, name, join date"}
+{"id": "S|1512|1", "text": "table Payment with columns: cust id, amount, payment date"}
+{"id": "S|1519|0", "text": "table transaction with columns: TID, PID, date, time"}
+{"id": "S|1519|1", "text": "table product with columns: PID, Pname"}
+{"id": "S|1521|0", "text": "table transactions with columns: transaction id, time, location"}
+{"id": "S|1521|1", "text": "table gasstations with columns: location, country"}
+{"id": "S|1521|2", "text": "table date info with columns: date"}
+{"id": "S|1522|0", "text": "table Customer with columns: cust id, cust name, cust currency"}
+{"id": "S|1522|1", "text": "table Purchase with columns: purchase id, cust id, purchase date, amount"}
+{"id": "S|1523|0", "text": "table cardOwners with columns: id, cardNumber, name, address, city, state, country"}
+{"id": "S|1523|1", "text": "table transactions with columns: id, cardNumber, amount, date"}
+{"id": "S|1528|0", "text": "table segment with columns: id, name, country"}
+{"id": "S|1528|1", "text": "table category with columns: id, name"}
+{"id": "S|1528|2", "text": "table product segment with columns: segment id, product id"}
+{"id": "S|1528|3", "text": "table product with columns: id, name, category id, is premium"}
+{"id": "S|1528|4", "text": "table sales with columns: product id, date, quantity"}
+{"id": "S|1529|0", "text": "table Customer with columns: CustID"}
+{"id": "S|1529|1", "text": "table Transaction with columns: TxnID, CustID, Date, Amount"}
+{"id": "S|1529|2", "text": "table GasStation with columns: TxnID, StationID"}
+{"id": "S|1530|0", "text": "table products with columns: id, full name, description"}
+{"id": "S|1530|1", "text": "table sales with columns: product id, quantity"}
+{"id": "S|1531|0", "text": "table customers with columns: customer id, customer name, currency"}
+{"id": "S|1531|1", "text": "table purchases with columns: customer id, item id, price, amount"}
+{"id": "S|1531|2", "text": "table items with columns: item id, item name"}
+{"id": "S|1531|3", "text": "table transactions with columns: transaction id, customer id, total amount, transaction date"}
+{"id": "S|1532|0", "text": "table gas stations with columns: gas station id, country"}
+{"id": "S|1532|1", "text": "table products with columns: product id, price"}
+{"id": "S|1532|2", "text": "table sales with columns: gas station id, product id, sale price, sale date"}

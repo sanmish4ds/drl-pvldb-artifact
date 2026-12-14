@@ -1,0 +1,56 @@
+{
+ "runs": [
+  {
+   "file": "results/bird_xl/scored_q7/records.jsonl",
+   "n": 500,
+   "B0": 0.132,
+   "DRLD": 0.224,
+   "delta": 0.092,
+   "boot95": [
+    0.052,
+    0.132
+   ],
+   "mcnemar_p": 1.6356858141741017e-05
+  },
+  {
+   "file": "results/bird_xl/scored_q7_draws_s1/records.jsonl",
+   "n": 500,
+   "B0": 0.116,
+   "DRLD": 0.22,
+   "delta": 0.104,
+   "boot95": [
+    0.064,
+    0.144
+   ],
+   "mcnemar_p": 4.3277848839236817e-07
+  },
+  {
+   "file": "results/bird_xl/scored_q7_draws_s2/records.jsonl",
+   "n": 500,
+   "B0": 0.122,
+   "DRLD": 0.212,
+   "delta": 0.09,
+   "boot95": [
+    0.05,
+    0.132
+   ],
+   "mcnemar_p": 2.773113732181846e-05
+  },
+  {
+   "file": "results/bird_xl/scored_q7_draws_s3/records.jsonl",
+   "n": 500,
+   "B0": 0.118,
+   "DRLD": 0.216,
+   "delta": 0.098,
+   "boot95": [
+    0.06,
+    0.136
+   ],
+   "mcnemar_p": 1.4457981791729553e-06
+  }
+ ],
+ "delta_mean": 0.096,
+ "delta_sd": 0.006324555320336759,
+ "B0_mean": 0.122,
+ "DRLD_mean": 0.218
+}
