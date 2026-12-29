@@ -1,0 +1,41 @@
+{
+ "files": [
+  "results/bird_xl/scored_q14/records.jsonl"
+ ],
+ "rows": [
+  {
+   "routed": "DENSE",
+   "base": "B0",
+   "n": 500,
+   "n_db": 11,
+   "delta": 0.088,
+   "ci95_cluster": [
+    0.0529013399821848,
+    0.12311586460243945
+   ],
+   "signflip_p": 0.001953125,
+   "up_tie_down": [
+    10,
+    1,
+    0
+   ]
+  },
+  {
+   "routed": "DRLD",
+   "base": "B0",
+   "n": 500,
+   "n_db": 11,
+   "delta": 0.102,
+   "ci95_cluster": [
+    0.03795258781336232,
+    0.14290961918081624
+   ],
+   "signflip_p": 0.0087890625,
+   "up_tie_down": [
+    9,
+    0,
+    2
+   ]
+  }
+ ]
+}
