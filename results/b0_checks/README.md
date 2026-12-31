@@ -23,4 +23,4 @@ Run from any directory against a checkout of drl-pvldb-artifact with the suite P
 PGPORT=5439 python3 replay.py --repo /path/to/drl-pvldb-artifact
 ```
 
-This package does not restore the other nine missing result groups in AUDIT.md, including the Table 5 statistical tests and the Holm correction code.
+This package does not restore the other missing result groups in AUDIT.md. Table 5 gaps, McNemar, schema tests, and TOST are recomputed separately by `scripts/table5_reproduce.py`. The Holm-adjusted p-values are still not reproduced.

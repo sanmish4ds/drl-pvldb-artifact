@@ -26,6 +26,7 @@ DRL is the deterministic harness around the model: a bounded foreign-key router,
 | `scripts/mac/` | Local Ollama and commercial batch runners |
 | `results/` | Frozen raw responses and scored records for the runs that were kept |
 | `results/b0_checks/` | Recovered suite B0+checks raw responses and offline scored replay |
+| `results/table5/` | Offline Table 5 gaps, McNemar, schema sign-flip, and TOST. Holm values are not reproduced |
 | `_import/schemas/` | Suite DDL, seeds, 1,000 questions, hints |
 | `data/spider/tables.json` | Spider schemas used as BIRD-XL distractors |
 | `legacy/` | Earlier-version scripts kept to pin regressions |
@@ -119,13 +120,17 @@ Records: `results/allowlist_fix/q14/`, `results/q14/bird/`, `results/q7/suite/`,
 
 ### Table 5
 
-The printed table compares routed B3 with B0+checks. B0+checks records are now in `results/b0_checks/`. The Holm, schema-cluster, and TOST scripts that produce Table 5 as printed are still missing. The older TOST against plain B0 is:
+The printed table compares routed B3 with B0+checks. Recompute the gaps, exact McNemar p-values, schema sign-flip p-values, and the 16 equivalence verdicts from the frozen records:
+
+```bash
+python3 scripts/table5_reproduce.py --output results/table5/table5.json
+```
+
+Those columns match the December 25 paper. Holm-adjusted p-values are not reproduced: the paper uses a family of 31 suite and BIRD-dev tests and does not list them. `results/table5/holm_status.md` records that limit. The older TOST against plain B0 is a different comparison:
 
 ```bash
 python3 scripts/tost_equivalence.py    # results/tost_equivalence.json
 ```
-
-That file does not reproduce Table 5 as printed in the Dec 25 paper.
 
 ### Table 6 (BIRD-XL, first attempt)
 

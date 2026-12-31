@@ -21,7 +21,7 @@ This audit lists every table, figure, and numbered experiment in that PDF and sa
 | Table 2, suite schema graph | `scripts/recompute_offline_stats.py`, `scripts/paper_v20_analysis.py` | `results/offline_stats_ast_loader.json`, `results/paper_v20_analysis.json` | present |
 | Table 3, Claude suite k=5 and k=10 | suite builders/scorers, `scripts/k10_stats.py`, `scripts/paired_stats.py` | `results/claude/paired_pg_final/`, `results/claude/k10/` | present |
 | Table 4, Qwen suite and BIRD dev | `scripts/q14_stats.py`, `scripts/q7_stats.py`, `scripts/score_q14.py`, `scripts/score_bird.py` | `results/q14/`, `results/q7/`, `results/allowlist_fix/q14/` | present |
-| Table 5, equal-checks gaps, Holm, schema tests, TOST | `scripts/tost_equivalence.py` covers the older plain-B0 TOST. No Holm or schema-cluster script | B3NH and recovered B0+checks records exist. Table 5 as printed still needs the Holm, schema-cluster, and TOST scripts | partial |
+| Table 5, equal-checks gaps, Holm, schema tests, TOST | `scripts/table5_reproduce.py` recomputes gaps, McNemar, schema sign-flip, and TOST. Holm is not computed | `results/table5/table5.json` matches the printed gaps, McNemar p-values, schema p-values, and all 16 equivalence verdicts. Holm p-values 0.042 / 0.47 / 1.0 / 1.0 are not reproduced | partial |
 | Table 6, BIRD-XL first attempt | `scripts/bird_xl.py`, JAR/CRUSH scripts, gpt-5.4 convert/stats | Qwen 14B/7B all five retrievers present. 7B JAR and CRUSH present. gpt-5.4 draw 1 present. gpt-5.4 draw 2 missing. Claude 3 draws missing. CRUSH token cell is a dash in the paper | partial |
 | Table 7, input tokens and local latency | `scripts/table7_latency.py` (reads frozen raw files) | Qwen 7B/14B and gpt-5.4 draw 1 match the paper's token and Qwen latency figures. Claude columns missing | partial |
 | Table 8, clustered tests by database | `scripts/bird_xl_cluster.py` | Qwen 14B/7B point estimates and up/tie/down match Table 8. gpt-5.4 paper rows pool 2 draws; only draw 1 is here. Claude missing | partial |
@@ -57,8 +57,8 @@ This audit lists every table, figure, and numbered experiment in that PDF and sa
 | Equal checks / B0+checks on the suite | `scripts/replay_b0_checks.py` | `results/b0_checks/`. Qwen2.5-7B `t1a-0217` timed out and is pending | present |
 | Claude BIRD-XL, 3 draws | request prompts can reuse `scripts/bird_xl.py build` | none | missing |
 | gpt-5.4 BIRD-XL draw 2 | same prompts as draw 1 | none | missing |
-| Holm correction lists (31 / 36 / 56 tests) | none | none | missing |
-| Schema-level clustered tests on the suite (Table 5) | none | suite records exist, cluster script does not | missing |
+| Holm correction lists (31 / 36 / 56 tests) | none. The 31-test family is not listed in the paper or this repository | none. `results/table5/holm_status.md` records why the family was not reconstructed | missing |
+| Schema-level clustered tests on the suite (Table 5) | `scripts/table5_reproduce.py` | `results/table5/table5.json` schema sign-flip p-values match Table 5 | present |
 
 ## Results in the paper with no raw data in this repository
 
@@ -66,7 +66,7 @@ B0+checks on the suite is restored in `results/b0_checks/` (Claude 55.3, gpt-5.4
 
 These paper numbers still cannot be recomputed from files in this tree:
 
-1. **Table 5** Holm p-values, schema sign-flip p-values, and TOST verdicts against B0+checks.
+1. **Table 5 Holm p-values** 0.042, 0.47, 1.0, and 1.0. The gaps, McNemar p-values, schema sign-flip p-values, and TOST verdicts are reproduced in `results/table5/table5.json`. The Holm family of 31 tests is not listed, so those four adjusted p-values are not reproduced.
 2. **Claude on BIRD-XL**, all 3 draws: full catalog 72.6 / 71.8 / 72.2 (mean 72.2), dense 57.6 / 58.6 / 57.6 (mean 57.9), DRL over dense 60.6 / 61.2 / 60.6 (mean 60.8), covering-split 10.8–12.7 vs 59.8 and 72.9 vs 75.9, Table 7 Claude tokens 35,349 / 943 / 851, Table 8 Claude rows.
 3. **gpt-5.4 BIRD-XL draw 2**: B0 52.8, dense 45.4, DRL over dense 48.6, and the two-draw means in Tables 1, 6, and 8 (B0 53.0, dense 46.2, DRLD 47.4, gaps −6.8 and −5.6).
 4. **BIRD-XL control contexts**: 14B oracle 46.2, padded oracle 40.0, random 1.8; 7B 42.4, 34.6, 1.4.
@@ -76,4 +76,4 @@ These paper numbers still cannot be recomputed from files in this tree:
 8. **Figure 2, BIRD-XL panel**: router stops at K=30 with 67.8% all-gold; embedding retrievers at K=50 still miss a gold table on 5.8–9.0% of questions.
 9. **Allowlist sensitivity sentence**: applying the suite function allowlist on BIRD-XL would have rejected 20 answers for 14B and 27 for 7B.
 
-No result file was added for those nine remaining missing groups.
+No result file was added for the eight groups that still have no raw data. Table 5 remains partial because the Holm values are not reproduced.
