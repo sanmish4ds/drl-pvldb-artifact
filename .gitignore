@@ -25,10 +25,15 @@ paper/*.log
 paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
-paper/*.bbl
 paper/*.blg
+# Keep the recovered Dec 25 bibliography; ignore other generated .bbl files.
+paper/*.bbl
+!paper/main.bbl
 paper/*.bak
 *.bak
 
 # LaTeX build products
 paper/*.out
+
+# Fresh B0+checks replay output; recovered scored/ is the frozen copy
+results/b0_checks/replay_out/

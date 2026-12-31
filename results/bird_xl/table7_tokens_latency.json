@@ -1,0 +1,57 @@
+{
+ "qwen2.5-7b": {
+  "B0": {
+   "n": 500,
+   "mean_input_tokens": 21770.582,
+   "median_latency_s": 3.636,
+   "first_latency_s": 134.585
+  },
+  "DENSE": {
+   "n": 500,
+   "mean_input_tokens": 596.086,
+   "median_latency_s": 4.617,
+   "first_latency_s": 5.052
+  },
+  "DRLD": {
+   "n": 500,
+   "mean_input_tokens": 538.142,
+   "median_latency_s": 4.1055,
+   "first_latency_s": 5.291
+  }
+ },
+ "qwen2.5-14b": {
+  "B0": {
+   "n": 500,
+   "mean_input_tokens": 21770.582,
+   "median_latency_s": 3.7030000000000003,
+   "first_latency_s": 70.196
+  },
+  "DENSE": {
+   "n": 500,
+   "mean_input_tokens": 596.086,
+   "median_latency_s": 4.1375,
+   "first_latency_s": 5.84
+  },
+  "DRLD": {
+   "n": 500,
+   "mean_input_tokens": 538.142,
+   "median_latency_s": 3.7385,
+   "first_latency_s": 3.832
+  }
+ },
+ "gpt-5.4_draw1": {
+  "B0": {
+   "n": 500,
+   "mean_input_tokens": 21820.012
+  },
+  "DENSE": {
+   "n": 500,
+   "mean_input_tokens": 590.148
+  },
+  "DRLD": {
+   "n": 500,
+   "mean_input_tokens": 532.562
+  }
+ },
+ "claude-sonnet-5-5": "NO RAW DATA IN THIS REPOSITORY"
+}

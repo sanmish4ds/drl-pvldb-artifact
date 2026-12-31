@@ -1,0 +1,146 @@
+{
+  "claude": {
+    "n": 1000,
+    "gap_points": -2.1999999999999997,
+    "base_only_correct": 35,
+    "routed_only_correct": 13,
+    "mcnemar_p": 0.0020881073339964473,
+    "schema_differences": {
+      "CORE_BANKING": -12,
+      "HEALTHCARE": -6,
+      "INSURANCE": -5,
+      "PORTFOLIO_MGMT": -2,
+      "SALES_ORDER": 3,
+      "UNIVERSITY": 0
+    },
+    "schema_signflip_p": 0.1875,
+    "ci90_question": [
+      -3.3000000000000003,
+      -1.0999999999999999
+    ],
+    "ci90_schema": [
+      -4.568527918781726,
+      -0.2643171806167401
+    ],
+    "equivalence": {
+      "2": {
+        "tost_p": 0.6141460587605971,
+        "question_rule": false,
+        "schema_rule": false
+      },
+      "3": {
+        "tost_p": 0.12290910700942459,
+        "question_rule": false,
+        "schema_rule": false
+      }
+    }
+  },
+  "gpt54": {
+    "n": 1000,
+    "gap_points": -1.6,
+    "base_only_correct": 33,
+    "routed_only_correct": 17,
+    "mcnemar_p": 0.032839137564268484,
+    "schema_differences": {
+      "CORE_BANKING": -7,
+      "HEALTHCARE": -5,
+      "INSURANCE": -4,
+      "PORTFOLIO_MGMT": -2,
+      "SALES_ORDER": -1,
+      "UNIVERSITY": 3
+    },
+    "schema_signflip_p": 0.15625,
+    "ci90_question": [
+      -2.8000000000000003,
+      -0.4
+    ],
+    "ci90_schema": [
+      -2.955665024630542,
+      -0.3067484662576687
+    ],
+    "equivalence": {
+      "2": {
+        "tost_p": 0.28530981808865374,
+        "question_rule": false,
+        "schema_rule": false
+      },
+      "3": {
+        "tost_p": 0.023572954743681485,
+        "question_rule": true,
+        "schema_rule": true
+      }
+    }
+  },
+  "q14": {
+    "n": 1000,
+    "gap_points": -0.8999999999999999,
+    "base_only_correct": 66,
+    "routed_only_correct": 57,
+    "mcnemar_p": 0.4708507456393825,
+    "schema_differences": {
+      "CORE_BANKING": -20,
+      "HEALTHCARE": -4,
+      "INSURANCE": -2,
+      "PORTFOLIO_MGMT": 10,
+      "SALES_ORDER": 8,
+      "UNIVERSITY": -1
+    },
+    "schema_signflip_p": 0.78125,
+    "ci90_question": [
+      -2.7,
+      0.8999999999999999
+    ],
+    "ci90_schema": [
+      -5.0831792975970425,
+      2.6143790849673203
+    ],
+    "equivalence": {
+      "2": {
+        "tost_p": 0.160558926289337,
+        "question_rule": false,
+        "schema_rule": false
+      },
+      "3": {
+        "tost_p": 0.029103877469955575,
+        "question_rule": true,
+        "schema_rule": false
+      }
+    }
+  },
+  "q7": {
+    "n": 1000,
+    "gap_points": -0.1,
+    "base_only_correct": 45,
+    "routed_only_correct": 44,
+    "mcnemar_p": 1.0,
+    "schema_differences": {
+      "CORE_BANKING": 0,
+      "HEALTHCARE": 1,
+      "INSURANCE": 1,
+      "PORTFOLIO_MGMT": -3,
+      "SALES_ORDER": -2,
+      "UNIVERSITY": 2
+    },
+    "schema_signflip_p": 1.0,
+    "ci90_question": [
+      -1.6,
+      1.4000000000000001
+    ],
+    "ci90_schema": [
+      -0.6681514476614699,
+      0.851063829787234
+    ],
+    "equivalence": {
+      "2": {
+        "tost_p": 0.02200438423248885,
+        "question_rule": true,
+        "schema_rule": true
+      },
+      "3": {
+        "tost_p": 0.0010560077942062263,
+        "question_rule": true,
+        "schema_rule": true
+      }
+    }
+  }
+}

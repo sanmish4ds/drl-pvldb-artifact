@@ -1,0 +1,672 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{47}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{}, \showDOI{}, and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showDOI}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showDOI #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showDOI      \undefined \def \showDOI       #1{#1}\fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[\protect\citeauthoryear{Affolter, Stockinger, and Bernstein}{Affolter
+  et~al\mbox{.}}{2019}]%
+        {affolter2019comparative}
+\bibfield{author}{\bibinfo{person}{Katrin Affolter}, \bibinfo{person}{Kurt
+  Stockinger}, {and} \bibinfo{person}{Abraham Bernstein}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{A Comparative Survey of Recent Natural Language
+  Interfaces for Databases}.
+\newblock \bibinfo{journal}{\emph{The VLDB Journal}} \bibinfo{volume}{28},
+  \bibinfo{number}{5} (\bibinfo{year}{2019}), \bibinfo{pages}{793--819}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Beskorovainyi}{Beskorovainyi}{2026}]%
+        {beskorovainyi2026onprem}
+\bibfield{author}{\bibinfo{person}{Vladimir Beskorovainyi}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{How far do on-premises open {LLMs} get on
+  {Text-to-SQL}? A cross-family size and technique frontier on {BIRD}}.
+\newblock \bibinfo{howpublished}{arXiv:2606.29733}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Bogin, Gardner, and Berant}{Bogin
+  et~al\mbox{.}}{2019}]%
+        {bogin2019global}
+\bibfield{author}{\bibinfo{person}{Ben Bogin}, \bibinfo{person}{Matt Gardner},
+  {and} \bibinfo{person}{Jonathan Berant}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Global Reasoning over Database Structures for
+  Text-to-{SQL} Parsing}. In \bibinfo{booktitle}{\emph{Proceedings of the 2019
+  Conference on Empirical Methods in Natural Language Processing}}.
+  \bibinfo{pages}{3659--3664}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Cai and Wan}{Cai and Wan}{2020}]%
+        {cai2020igsql}
+\bibfield{author}{\bibinfo{person}{Yitao Cai} {and} \bibinfo{person}{Xiaojun
+  Wan}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{IGSQL}: Database Schema Interaction Graph Based
+  Neural Model for Context-Dependent Text-to-{SQL} Generation}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2020 Conference on Empirical
+  Methods in Natural Language Processing}}. \bibinfo{pages}{4361--4370}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Cao, Chen, Chen, Zhao, Zhu, and Yu}{Cao
+  et~al\mbox{.}}{2021}]%
+        {cao2021lgesql}
+\bibfield{author}{\bibinfo{person}{Ruisheng Cao}, \bibinfo{person}{Lu Chen},
+  \bibinfo{person}{Zhi Chen}, \bibinfo{person}{Yanbin Zhao},
+  \bibinfo{person}{Su Zhu}, {and} \bibinfo{person}{Kai Yu}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{LGESQL}: Line Graph Enhanced Text-to-{SQL} Model
+  with Mixed Local and Non-Local Relations}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 59th Annual Meeting of the
+  Association for Computational Linguistics}}. \bibinfo{pages}{2541--2555}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Chang, Xu, Sun, Gao, Lin, Liang, Guo,
+  et~al\mbox{.}}{Chang et~al\mbox{.}}{2023}]%
+        {chang2023dr}
+\bibfield{author}{\bibinfo{person}{Shuaichen Chang}, \bibinfo{person}{Jun Xu},
+  \bibinfo{person}{Tao Sun}, \bibinfo{person}{Peixiang Gao},
+  \bibinfo{person}{Zhenwen Lin}, \bibinfo{person}{Yan Liang},
+  \bibinfo{person}{Keji Guo}, {et~al\mbox{.}}} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Dr.~{Spider}: A Diagnostic Evaluation Benchmark
+  towards Text-to-{SQL} Robustness}. In \bibinfo{booktitle}{\emph{International
+  Conference on Learning Representations}}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Chen, Wenz, Zhang, Yang, Choi, Tatbul,
+  Cafarella, Demiralp, and Stonebraker}{Chen et~al\mbox{.}}{2024a}]%
+        {chen2024beaver}
+\bibfield{author}{\bibinfo{person}{Peter~Baile Chen}, \bibinfo{person}{Fabian
+  Wenz}, \bibinfo{person}{Yi Zhang}, \bibinfo{person}{Devin Yang},
+  \bibinfo{person}{Justin Choi}, \bibinfo{person}{Nesime Tatbul},
+  \bibinfo{person}{Michael Cafarella}, \bibinfo{person}{{\c{C}}a{\u{g}}atay
+  Demiralp}, {and} \bibinfo{person}{Michael Stonebraker}.}
+  \bibinfo{year}{2024}\natexlab{a}.
+\newblock \bibinfo{title}{{BEAVER}: An Enterprise Benchmark for Text-to-{SQL}}.
+\newblock \bibinfo{howpublished}{arXiv:2409.02038}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Chen, Zhang, and Roth}{Chen
+  et~al\mbox{.}}{2024b}]%
+        {chen2024jar}
+\bibfield{author}{\bibinfo{person}{Peter~Baile Chen}, \bibinfo{person}{Yi
+  Zhang}, {and} \bibinfo{person}{Dan Roth}.} \bibinfo{year}{2024}\natexlab{b}.
+\newblock \showarticletitle{Is Table Retrieval a Solved Problem? Exploring
+  Join-Aware Multi-Table Retrieval}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the 62nd Annual Meeting of the Association for Computational Linguistics
+  (ACL)}}. \bibinfo{pages}{2687--2699}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Chen, Zhao, Huang, Cao, Zhu, Chen, and
+  Yu}{Chen et~al\mbox{.}}{2021}]%
+        {chen2021shadowgnn}
+\bibfield{author}{\bibinfo{person}{Yang Chen}, \bibinfo{person}{Junjie Zhao},
+  \bibinfo{person}{Jiahao Huang}, \bibinfo{person}{Ruisheng Cao},
+  \bibinfo{person}{Su Zhu}, \bibinfo{person}{Lu Chen}, {and}
+  \bibinfo{person}{Kai Yu}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{ShadowGNN}: Graph Projection Neural Network for
+  Text-to-{SQL} in Multi-Turn Conversation}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2021 Conference of the North
+  American Chapter of the Association for Computational Linguistics: Human
+  Language Technologies}}. \bibinfo{pages}{563--573}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Chung, Kakkar, Gan, Milne, and
+  {\"O}zcan}{Chung et~al\mbox{.}}{2025}]%
+        {chung2025longcontext}
+\bibfield{author}{\bibinfo{person}{Yeounoh Chung},
+  \bibinfo{person}{Gaurav~Tarlok Kakkar}, \bibinfo{person}{Yu Gan},
+  \bibinfo{person}{Brenton Milne}, {and} \bibinfo{person}{Fatma {\"O}zcan}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Is Long Context All You Need? Leveraging {LLM}'s
+  Extended Context for {NL2SQL}}.
+\newblock \bibinfo{journal}{\emph{Proc. {VLDB} Endow.}} \bibinfo{volume}{18},
+  \bibinfo{number}{8} (\bibinfo{year}{2025}), \bibinfo{pages}{2735--2747}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Finegan-Dollak, Kummerfeld, Zhang, Ramanathan,
+  Sadasivam, Zhang, and Radev}{Finegan-Dollak et~al\mbox{.}}{2018}]%
+        {finegan2018improving}
+\bibfield{author}{\bibinfo{person}{Catherine Finegan-Dollak},
+  \bibinfo{person}{Jonathan~K Kummerfeld}, \bibinfo{person}{Li Zhang},
+  \bibinfo{person}{Karthik Ramanathan}, \bibinfo{person}{Sesh Sadasivam},
+  \bibinfo{person}{Rui Zhang}, {and} \bibinfo{person}{Dragomir Radev}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Improving Text-to-{SQL} Evaluation Methodology}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 56th Annual Meeting of the
+  Association for Computational Linguistics (Volume 1: Long Papers)}}.
+  \bibinfo{pages}{351--360}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Gan, Chen, Liu, Zheng, Wan, Song, Lao, and
+  Jiang}{Gan et~al\mbox{.}}{2021}]%
+        {gan2021towards}
+\bibfield{author}{\bibinfo{person}{Xinyu Gan}, \bibinfo{person}{Jinchuan Chen},
+  \bibinfo{person}{Xuguang Liu}, \bibinfo{person}{Binyuan Zheng},
+  \bibinfo{person}{Yong Wan}, \bibinfo{person}{Daxin Song},
+  \bibinfo{person}{Bailin Lao}, {and} \bibinfo{person}{Minghua Jiang}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Towards Robustness of Text-to-{SQL} Models Against
+  Natural and Realistic Adversarial Table Perturbation}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 59th Annual Meeting of the
+  Association for Computational Linguistics}}. \bibinfo{pages}{2007--2022}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Gao, Wang, Li, Sun, Qian, Ding, and Zhou}{Gao
+  et~al\mbox{.}}{2024}]%
+        {gao2023dail}
+\bibfield{author}{\bibinfo{person}{Dawei Gao}, \bibinfo{person}{Haibin Wang},
+  \bibinfo{person}{Yaliang Li}, \bibinfo{person}{Xiuyu Sun},
+  \bibinfo{person}{Yichen Qian}, \bibinfo{person}{Bolin Ding}, {and}
+  \bibinfo{person}{Jingren Zhou}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Text-to-{SQL} Empowered by Large Language Models: A
+  Benchmark Evaluation}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{17}, \bibinfo{number}{5} (\bibinfo{year}{2024}),
+  \bibinfo{pages}{1132--1145}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Guo, Zhan, Gao, Xiao, Lou, Liu, and Zhang}{Guo
+  et~al\mbox{.}}{2019}]%
+        {guo2019irnet}
+\bibfield{author}{\bibinfo{person}{Jiaqi Guo}, \bibinfo{person}{Zecheng Zhan},
+  \bibinfo{person}{Yan Gao}, \bibinfo{person}{Yan Xiao},
+  \bibinfo{person}{Jian-Guang Lou}, \bibinfo{person}{Ting Liu}, {and}
+  \bibinfo{person}{Dongmei Zhang}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Towards Complex Text-to-{SQL} in Cross-Domain
+  Database with Intermediate Representation}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 57th Annual Meeting of the
+  Association for Computational Linguistics}}. \bibinfo{pages}{4524--4535}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Hui, Shi, Geng, Li, Li, Sun, and Zhu}{Hui
+  et~al\mbox{.}}{2022}]%
+        {hui2022s2sql}
+\bibfield{author}{\bibinfo{person}{Binyuan Hui}, \bibinfo{person}{Ruiying Shi},
+  \bibinfo{person}{Ruiying Geng}, \bibinfo{person}{Binhua Li},
+  \bibinfo{person}{Bowen Li}, \bibinfo{person}{Jian Sun}, {and}
+  \bibinfo{person}{Yongbin Zhu}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{S2SQL}: Injecting Syntax to Question-Schema
+  Interaction Graph Encoder for Text-to-{SQL} Parsers}. In
+  \bibinfo{booktitle}{\emph{Findings of the Association for Computational
+  Linguistics: ACL 2022}}. \bibinfo{pages}{2458--2469}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Katsogiannis-Meimarakis and
+  Koutrika}{Katsogiannis-Meimarakis and Koutrika}{2023}]%
+        {katsogiannis2023deep}
+\bibfield{author}{\bibinfo{person}{George Katsogiannis-Meimarakis} {and}
+  \bibinfo{person}{Georgia Koutrika}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{A Deep Dive into Deep Learning Approaches for
+  Text-to-{SQL} Queries}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Management of
+  Data}} \bibinfo{volume}{1}, \bibinfo{number}{2} (\bibinfo{year}{2023}),
+  \bibinfo{pages}{1--26}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Kothyari, Dhingra, Sarawagi, and
+  Chakrabarti}{Kothyari et~al\mbox{.}}{2023}]%
+        {kothyari2023crush4sql}
+\bibfield{author}{\bibinfo{person}{Mayank Kothyari}, \bibinfo{person}{Dhruva
+  Dhingra}, \bibinfo{person}{Sunita Sarawagi}, {and} \bibinfo{person}{Soumen
+  Chakrabarti}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{CRUSH4SQL}: Collective Retrieval Using Schema
+  Hallucination For {Text2SQL}}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the 2023 Conference on Empirical Methods in Natural Language Processing
+  (EMNLP)}}. \bibinfo{pages}{14054--14066}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Lee, Polozov, and Richardson}{Lee
+  et~al\mbox{.}}{2021}]%
+        {lee2021kaggledbqa}
+\bibfield{author}{\bibinfo{person}{Chia-Hsuan Lee}, \bibinfo{person}{Oleksandr
+  Polozov}, {and} \bibinfo{person}{Matthew Richardson}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{KaggleDBQA}: Realistic Evaluation of Text-to-{SQL}
+  Parsers}. In \bibinfo{booktitle}{\emph{Proceedings of the 59th Annual Meeting
+  of the Association for Computational Linguistics}}.
+  \bibinfo{pages}{2261--2273}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Lee, Hwang, Bae, Kwon, Shin, Yang, Seo, Kim,
+  and Choi}{Lee et~al\mbox{.}}{2022}]%
+        {lee2022ehrsql}
+\bibfield{author}{\bibinfo{person}{Gyubok Lee}, \bibinfo{person}{Hyeonji
+  Hwang}, \bibinfo{person}{Seongsu Bae}, \bibinfo{person}{Yeonsu Kwon},
+  \bibinfo{person}{Woncheol Shin}, \bibinfo{person}{Seongjun Yang},
+  \bibinfo{person}{Minjoon Seo}, \bibinfo{person}{Jong-Yeup Kim}, {and}
+  \bibinfo{person}{Edward Choi}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{EHRSQL}: A Practical Text-to-{SQL} Benchmark for
+  Electronic Health Records}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems}}, Vol.~\bibinfo{volume}{35}.
+  \bibinfo{pages}{15589--15601}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Lei, Chen, Peng, Li, Wang, Ge,
+  et~al\mbox{.}}{Lei et~al\mbox{.}}{2025}]%
+        {lei2024spider2}
+\bibfield{author}{\bibinfo{person}{Fangyu Lei}, \bibinfo{person}{Jixuan Chen},
+  \bibinfo{person}{Yiming Peng}, \bibinfo{person}{Tongxin Li},
+  \bibinfo{person}{Haoyang Wang}, \bibinfo{person}{Miao Ge}, {et~al\mbox{.}}}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Spider~2.0: Evaluating Language Models on
+  Real-World Enterprise Text-to-{SQL} Workflows}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 13th International Conference on
+  Learning Representations}}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Li, Zhang, Li, and Chen}{Li
+  et~al\mbox{.}}{2023b}]%
+        {li2023resdsql}
+\bibfield{author}{\bibinfo{person}{Haoyang Li}, \bibinfo{person}{Jing Zhang},
+  \bibinfo{person}{Cuiping Li}, {and} \bibinfo{person}{Hong Chen}.}
+  \bibinfo{year}{2023}\natexlab{b}.
+\newblock \showarticletitle{{RESDSQL}: Decoupling Schema Linking and Skeleton
+  Parsing for Text-to-{SQL}}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  AAAI Conference on Artificial Intelligence}}, Vol.~\bibinfo{volume}{37}.
+  \bibinfo{pages}{13067--13075}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Li, Zhang, Liu, Fan, Zhang, Zhu, Wei, Pan, Li,
+  and Chen}{Li et~al\mbox{.}}{2024}]%
+        {li2024codes}
+\bibfield{author}{\bibinfo{person}{Haoyang Li}, \bibinfo{person}{Jing Zhang},
+  \bibinfo{person}{Hanbing Liu}, \bibinfo{person}{Ju Fan},
+  \bibinfo{person}{Xiaokang Zhang}, \bibinfo{person}{Jun Zhu},
+  \bibinfo{person}{Renjie Wei}, \bibinfo{person}{Hongyan Pan},
+  \bibinfo{person}{Cuiping Li}, {and} \bibinfo{person}{Hong Chen}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{CodeS}: Towards Building Open-source Language
+  Models for Text-to-{SQL}}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Management of
+  Data}} \bibinfo{volume}{2}, \bibinfo{number}{3} (\bibinfo{year}{2024}).
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Li, Hui, Qu, Yang, Li, Li, Wang, Qin, Geng,
+  Huo, et~al\mbox{.}}{Li et~al\mbox{.}}{2023a}]%
+        {li2023can}
+\bibfield{author}{\bibinfo{person}{Jinyang Li}, \bibinfo{person}{Binyuan Hui},
+  \bibinfo{person}{Ge Qu}, \bibinfo{person}{Jiaxi Yang},
+  \bibinfo{person}{Binhua Li}, \bibinfo{person}{Bowen Li},
+  \bibinfo{person}{Bailin Wang}, \bibinfo{person}{Bowen Qin},
+  \bibinfo{person}{Ruiying Geng}, \bibinfo{person}{Nan Huo}, {et~al\mbox{.}}}
+  \bibinfo{year}{2023}\natexlab{a}.
+\newblock \showarticletitle{Can {LLM} Already Serve as a Database Interface?
+  {A} {BIg} Bench for Large-Scale Database Grounded Text-to-{SQL}}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing
+  Systems}}, Vol.~\bibinfo{volume}{36}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Lin, Socher, and Xiong}{Lin
+  et~al\mbox{.}}{2020}]%
+        {lin2020bridge}
+\bibfield{author}{\bibinfo{person}{Xi~Victoria Lin}, \bibinfo{person}{Richard
+  Socher}, {and} \bibinfo{person}{Caiming Xiong}.}
+  \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{BRIDGE}: Bridging Textual and Tabular Data for
+  Cross-Domain Text-to-{SQL}}. In \bibinfo{booktitle}{\emph{Findings of the
+  Association for Computational Linguistics: EMNLP 2020}}.
+  \bibinfo{pages}{4870--4888}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Liu, Chen, Shi, and Chen}{Liu
+  et~al\mbox{.}}{2023}]%
+        {liu2023divide}
+\bibfield{author}{\bibinfo{person}{Xiaodan Liu}, \bibinfo{person}{Jiaxin Chen},
+  \bibinfo{person}{Jingfeng Shi}, {and} \bibinfo{person}{Zhuo Chen}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Divide and Prompt: Chain of Thought Prompting for
+  Text-to-{SQL}}. In \bibinfo{booktitle}{\emph{Findings of the Association for
+  Computational Linguistics: EMNLP 2023}}. \bibinfo{pages}{4099--4112}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Luoma and Kumar}{Luoma and Kumar}{2026}]%
+        {luoma2026subsetting}
+\bibfield{author}{\bibinfo{person}{Kyle Luoma} {and} \bibinfo{person}{Arun
+  Kumar}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{A Comparative Evaluation of Schema Subsetting for
+  {LLM}-based {NL-to-SQL} over Large-Schema Databases}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the VLDB Endowment}}
+  \bibinfo{volume}{19}, \bibinfo{number}{9} (\bibinfo{year}{2026}),
+  \bibinfo{pages}{2019--2031}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.14778/3819518.3819531}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Maamari, Abubaker, Jaroslawicz, and
+  Mhedhbi}{Maamari et~al\mbox{.}}{2024}]%
+        {maamari2024death}
+\bibfield{author}{\bibinfo{person}{Karime Maamari}, \bibinfo{person}{Fadhil
+  Abubaker}, \bibinfo{person}{Daniel Jaroslawicz}, {and} \bibinfo{person}{Amine
+  Mhedhbi}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{The Death of Schema Linking? {Text-to-SQL} in the
+  Age of Well-Reasoned Language Models}. In \bibinfo{booktitle}{\emph{NeurIPS
+  2024 Workshop on Table Representation Learning}}.
+\newblock
+\newblock
+\shownote{arXiv:2408.07702.}
+
+
+\bibitem[\protect\citeauthoryear{Mao et~al\mbox{.}}{Mao et~al\mbox{.}}{2026}]%
+        {sqlglot}
+\bibfield{author}{\bibinfo{person}{Toby Mao} {et~al\mbox{.}}}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{SQLGlot}: a no-dependency {SQL} parser, transpiler,
+  optimizer, and engine}.
+\newblock \bibinfo{howpublished}{\url{https://github.com/tobymao/sqlglot},
+  version 30.33.0}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Mishra, Chukkapalli, and Naik}{Mishra
+  et~al\mbox{.}}{2026}]%
+        {mishra2026drlpreprint}
+\bibfield{author}{\bibinfo{person}{Sanjay Mishra}, \bibinfo{person}{Divya
+  Chukkapalli}, {and} \bibinfo{person}{Ganesh~R. Naik}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{DRL}: A Deterministic Relational Middleware Layer
+  for Transaction-Safe Enterprise {NL2SQL} Under Schema-Graph Scaling}.
+\newblock \bibinfo{howpublished}{arXiv:2608.26172v1 [cs.DB]}.
+\newblock
+\newblock
+\shownote{23 July 2026.}
+
+
+\bibitem[\protect\citeauthoryear{Pourreza and Rafiei}{Pourreza and
+  Rafiei}{2023}]%
+        {pourreza2023dinsql}
+\bibfield{author}{\bibinfo{person}{Mohammadreza Pourreza} {and}
+  \bibinfo{person}{Davood Rafiei}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{{DIN-SQL}: Decomposed In-Context Learning of
+  Text-to-{SQL} with Self-Correction}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems}}, Vol.~\bibinfo{volume}{36}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Pradeep, Db, Madaan, Mehta, and
+  Bhattacharyya}{Pradeep et~al\mbox{.}}{2025}]%
+        {pradeep2025divide}
+\bibfield{author}{\bibinfo{person}{Kiran Pradeep}, \bibinfo{person}{Kirushikesh
+  Db}, \bibinfo{person}{Nishtha Madaan}, \bibinfo{person}{Sameep Mehta}, {and}
+  \bibinfo{person}{Pushpak Bhattacharyya}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Divide, Link, and Conquer: Recall-oriented Schema
+  Linking for {NL-to-SQL} via Question Decomposition}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2025 Conference on Empirical
+  Methods in Natural Language Processing: Industry Track}}.
+  \bibinfo{pages}{1727--1743}.
+\newblock
+\urldef\tempurl%
+\url{https://doi.org/10.18653/v1/2025.emnlp-industry.122}
+\showDOI{\tempurl}
+
+
+\bibitem[\protect\citeauthoryear{Rubin and Berant}{Rubin and Berant}{2021}]%
+        {rubin2021smbop}
+\bibfield{author}{\bibinfo{person}{Ohad Rubin} {and} \bibinfo{person}{Jonathan
+  Berant}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{SmBoP}: Semi-Autoregressive Bottom-up Semantic
+  Parsing}. In \bibinfo{booktitle}{\emph{Proceedings of the 2021 Conference of
+  the North American Chapter of the Association for Computational Linguistics:
+  Human Language Technologies}}. \bibinfo{pages}{311--324}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Scholak, Schucher, and Bahdanau}{Scholak
+  et~al\mbox{.}}{2021}]%
+        {scholak2021picard}
+\bibfield{author}{\bibinfo{person}{Torsten Scholak}, \bibinfo{person}{Nathan
+  Schucher}, {and} \bibinfo{person}{Dzmitri Bahdanau}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{{PICARD}: Parsing Incrementally for Constrained
+  Auto-Regressive Decoding from Language Models}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2021 Conference on Empirical
+  Methods in Natural Language Processing}}. \bibinfo{pages}{9895--9901}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Sheng, Xu, and Xie}{Sheng
+  et~al\mbox{.}}{2025}]%
+        {sheng2025basesql}
+\bibfield{author}{\bibinfo{person}{Lei Sheng}, \bibinfo{person}{Shuai-Shuai
+  Xu}, {and} \bibinfo{person}{Wei Xie}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{{BASE-SQL}: A Powerful Open Source {Text-to-SQL}
+  Baseline Approach}.
+\newblock \bibinfo{howpublished}{arXiv:2502.10739}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Talaei, Pourreza, Chang, Mirhoseini, and
+  Saberi}{Talaei et~al\mbox{.}}{2024}]%
+        {talaei2024chess}
+\bibfield{author}{\bibinfo{person}{Shayan Talaei},
+  \bibinfo{person}{Mohammadreza Pourreza}, \bibinfo{person}{Yu-Chen Chang},
+  \bibinfo{person}{Azalia Mirhoseini}, {and} \bibinfo{person}{Amin Saberi}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{{CHESS}: Contextual Harnessing for Efficient {SQL}
+  Synthesis}.
+\newblock \bibinfo{howpublished}{arXiv:2405.16755}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Wang, Shin, Liu, Polozov, and Richardson}{Wang
+  et~al\mbox{.}}{2020}]%
+        {wang2020ratsql}
+\bibfield{author}{\bibinfo{person}{Bailin Wang}, \bibinfo{person}{Richard
+  Shin}, \bibinfo{person}{Xiaodong Liu}, \bibinfo{person}{Oleksandr Polozov},
+  {and} \bibinfo{person}{Matthew Richardson}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{{RAT-SQL}: Relation-Aware Schema Encoding and
+  Linking for Text-to-{SQL} Parsers}. In \bibinfo{booktitle}{\emph{Proceedings
+  of the 58th Annual Meeting of the Association for Computational
+  Linguistics}}. \bibinfo{pages}{7567--7578}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Wang, Chen, Lin, Han, Sun, Wang, and
+  Zeng}{Wang et~al\mbox{.}}{2025}]%
+        {wang2025dbcopilot}
+\bibfield{author}{\bibinfo{person}{Tianshu Wang}, \bibinfo{person}{Xiaoyang
+  Chen}, \bibinfo{person}{Hongyu Lin}, \bibinfo{person}{Xianpei Han},
+  \bibinfo{person}{Le Sun}, \bibinfo{person}{Hao Wang}, {and}
+  \bibinfo{person}{Zhenyu Zeng}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{DBCopilot}: Natural Language Querying over Massive
+  Databases via Schema Routing}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the 28th International Conference on Extending Database Technology (EDBT)}}.
+  \bibinfo{pages}{707--721}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Woods}{Woods}{1973}]%
+        {woods1973progress}
+\bibfield{author}{\bibinfo{person}{William~A Woods}.}
+  \bibinfo{year}{1973}\natexlab{}.
+\newblock \showarticletitle{Progress in Natural Language Understanding: An
+  Application to Lunar Geology}. In \bibinfo{booktitle}{\emph{Proceedings of
+  the June 4--8, 1973, National Computer Conference and Exposition}}.
+  \bibinfo{pages}{441--450}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Xie, Wu, Shi, Zhong, Scholak, Yasunaga,
+  et~al\mbox{.}}{Xie et~al\mbox{.}}{2022}]%
+        {xie2022unifiedskg}
+\bibfield{author}{\bibinfo{person}{Tianbao Xie}, \bibinfo{person}{Chen~Henry
+  Wu}, \bibinfo{person}{Peng Shi}, \bibinfo{person}{Ruiqi Zhong},
+  \bibinfo{person}{Torsten Scholak}, \bibinfo{person}{Michihiro Yasunaga},
+  {et~al\mbox{.}}} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{{UnifiedSKG}: Unifying and Multi-Tasking Structured
+  Knowledge Grounding with Text-to-Text Language Models}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2022 Conference on Empirical
+  Methods in Natural Language Processing}}. \bibinfo{pages}{602--631}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Yin and Neubig}{Yin and Neubig}{2018}]%
+        {yin2018tranx}
+\bibfield{author}{\bibinfo{person}{Pengcheng Yin} {and} \bibinfo{person}{Graham
+  Neubig}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{TRANX}: A Transition-based Neural Abstract Syntax
+  Parser for Semantic Parsing and Code Generation}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2018 Conference on Empirical
+  Methods in Natural Language Processing: System Demonstrations}}.
+  \bibinfo{pages}{7--12}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Yu, Zhang, Er, Li, Xue, Pang, Lin, Tan, Shi,
+  Li, et~al\mbox{.}}{Yu et~al\mbox{.}}{2019a}]%
+        {yu2019cosql}
+\bibfield{author}{\bibinfo{person}{Tao Yu}, \bibinfo{person}{Rui Zhang},
+  \bibinfo{person}{Heyang Er}, \bibinfo{person}{Suyi Li}, \bibinfo{person}{Eric
+  Xue}, \bibinfo{person}{Bo Pang}, \bibinfo{person}{Xi~Victoria Lin},
+  \bibinfo{person}{Yi~Chern Tan}, \bibinfo{person}{Tianhao Shi},
+  \bibinfo{person}{Zifan Li}, {et~al\mbox{.}}}
+  \bibinfo{year}{2019}\natexlab{a}.
+\newblock \showarticletitle{{CoSQL}: A Conversational Text-to-{SQL} Challenge
+  Towards Cross-Domain Natural Language Interfaces to Databases}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2019 Conference on Empirical
+  Methods in Natural Language Processing}}. \bibinfo{pages}{1962--1979}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Yu, Zhang, Yang, Yasunaga, Wang, Li, Ma, Li,
+  Yao, Roman, et~al\mbox{.}}{Yu et~al\mbox{.}}{2018}]%
+        {yu2018spider}
+\bibfield{author}{\bibinfo{person}{Tao Yu}, \bibinfo{person}{Rui Zhang},
+  \bibinfo{person}{Kai Yang}, \bibinfo{person}{Michihiro Yasunaga},
+  \bibinfo{person}{Dongxu Wang}, \bibinfo{person}{Zifan Li},
+  \bibinfo{person}{James Ma}, \bibinfo{person}{Irene Li},
+  \bibinfo{person}{Qingning Yao}, \bibinfo{person}{Shanelle Roman},
+  {et~al\mbox{.}}} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{{Spider}: A Large-Scale Human-Labeled Dataset for
+  Complex and Cross-Domain Semantic Parsing and Text-to-{SQL} Task}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2018 Conference on Empirical
+  Methods in Natural Language Processing}}. \bibinfo{pages}{3911--3921}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Yu, Zhang, Yasunaga, Tan, Lin, Li, Er, Li,
+  Pang, Chen, et~al\mbox{.}}{Yu et~al\mbox{.}}{2019b}]%
+        {yu2019sparc}
+\bibfield{author}{\bibinfo{person}{Tao Yu}, \bibinfo{person}{Rui Zhang},
+  \bibinfo{person}{Michihiro Yasunaga}, \bibinfo{person}{Yi~Chern Tan},
+  \bibinfo{person}{Xi~Victoria Lin}, \bibinfo{person}{Suyi Li},
+  \bibinfo{person}{Heyang Er}, \bibinfo{person}{Irene Li}, \bibinfo{person}{Bo
+  Pang}, \bibinfo{person}{Tao Chen}, {et~al\mbox{.}}}
+  \bibinfo{year}{2019}\natexlab{b}.
+\newblock \showarticletitle{{SParC}: Cross-Domain Semantic Parsing in Context}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the 57th Annual Meeting of the
+  Association for Computational Linguistics}}. \bibinfo{pages}{4511--4523}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zelle and Mooney}{Zelle and Mooney}{1996}]%
+        {zelle1996geoquery}
+\bibfield{author}{\bibinfo{person}{John~M Zelle} {and}
+  \bibinfo{person}{Raymond~J Mooney}.} \bibinfo{year}{1996}\natexlab{}.
+\newblock \showarticletitle{Learning to Parse Database Queries Using Inductive
+  Logic Programming}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  Thirteenth National Conference on Artificial Intelligence}},
+  Vol.~\bibinfo{volume}{2}. \bibinfo{pages}{1050--1055}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zhang, Yu, Er, Shim, Xue, Lin, Shi, Xiong,
+  Socher, and Radev}{Zhang et~al\mbox{.}}{2019}]%
+        {zhang2019editing}
+\bibfield{author}{\bibinfo{person}{Rui Zhang}, \bibinfo{person}{Tao Yu},
+  \bibinfo{person}{Heyang Er}, \bibinfo{person}{Sungrok Shim},
+  \bibinfo{person}{Eric Xue}, \bibinfo{person}{Xi~Victoria Lin},
+  \bibinfo{person}{Tianhao Shi}, \bibinfo{person}{Caiming Xiong},
+  \bibinfo{person}{Richard Socher}, {and} \bibinfo{person}{Dragomir Radev}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Editing-Based {SQL} Query Generation for
+  Cross-Domain Context-Dependent Questions}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2019 Conference on Empirical
+  Methods in Natural Language Processing}}. \bibinfo{pages}{5338--5349}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zhong, Yu, and Klein}{Zhong
+  et~al\mbox{.}}{2020}]%
+        {zhong2020semantic}
+\bibfield{author}{\bibinfo{person}{Ruiqi Zhong}, \bibinfo{person}{Tao Yu},
+  {and} \bibinfo{person}{Dan Klein}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Semantic Evaluation for Text-to-{SQL} with
+  Distilled Test Suites}. In \bibinfo{booktitle}{\emph{Proceedings of the 2020
+  Conference on Empirical Methods in Natural Language Processing}}.
+  \bibinfo{pages}{396--411}.
+\newblock
+
+
+\bibitem[\protect\citeauthoryear{Zhong, Xiong, and Socher}{Zhong
+  et~al\mbox{.}}{2017}]%
+        {zhong2017seq2sql}
+\bibfield{author}{\bibinfo{person}{Victor Zhong}, \bibinfo{person}{Caiming
+  Xiong}, {and} \bibinfo{person}{Richard Socher}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Seq2{SQL}: Generating Structured Queries from
+  Natural Language Using Reinforcement Learning}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 5th International Conference on
+  Learning Representations (Workshop)}}.
+\newblock
+
+
+\end{thebibliography}

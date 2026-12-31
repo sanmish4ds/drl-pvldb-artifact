@@ -1,0 +1,41 @@
+{
+ "files": [
+  "results/bird_xl/scored_q7_gpt54/records.jsonl"
+ ],
+ "rows": [
+  {
+   "routed": "DENSE",
+   "base": "B0",
+   "n": 500,
+   "n_db": 11,
+   "delta": -0.062,
+   "ci95_cluster": [
+    -0.13920000398422208,
+    0.028756462903435476
+   ],
+   "signflip_p": 0.201171875,
+   "up_tie_down": [
+    3,
+    1,
+    7
+   ]
+  },
+  {
+   "routed": "DRLD",
+   "base": "B0",
+   "n": 500,
+   "n_db": 11,
+   "delta": -0.07,
+   "ci95_cluster": [
+    -0.15962002582418447,
+    0.002040777853633502
+   ],
+   "signflip_p": 0.095703125,
+   "up_tie_down": [
+    1,
+    1,
+    9
+   ]
+  }
+ ]
+}
