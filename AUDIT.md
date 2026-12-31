@@ -10,7 +10,7 @@ This audit lists every table, figure, and numbered experiment in that PDF and sa
 - **code only, not yet run**: reconstruction scripts were added in this revision; no result files were invented
 - **missing**: neither a dedicated script nor raw results are here
 
-`paper/main.tex` is still the Dec 14 EA&B source. It is not the Dec 25 paper.
+`paper/` holds the recovered Dec 25 LaTeX source. The Dec 14 source is in `archive/paper-2026-12-14/`.
 
 ## Tables
 

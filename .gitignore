@@ -25,8 +25,10 @@ paper/*.log
 paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
-paper/*.bbl
 paper/*.blg
+# Keep the recovered Dec 25 bibliography; ignore other generated .bbl files.
+paper/*.bbl
+!paper/main.bbl
 paper/*.bak
 *.bak
 

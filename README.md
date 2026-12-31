@@ -18,8 +18,8 @@ DRL is the deterministic harness around the model: a bounded foreign-key router,
 | `DRL_PVLDB_v20_human_v9_13.pdf` | Current paper (25 Dec 2026) |
 | `ABSTRACT_CMT.txt` | Abstract copied from that PDF |
 | `AUDIT.md` | Paper-to-repo audit |
-| `archive/` | Superseded drafts and old CMT abstracts |
-| `paper/` | Dec 14 LaTeX source. It does **not** match the Dec 25 PDF |
+| `archive/` | Superseded drafts, old CMT abstracts, and the Dec 14 `paper/` tree |
+| `paper/` | Recovered Dec 25 LaTeX source (`main.tex`, `main.bbl`, `fig_recall_k.pdf`) and the current PDF |
 | `src/drl/` | Router, admission, typing, NULL policy, plan gate, diagnostics |
 | `tests/` | pytest suite |
 | `scripts/` | Request builders, scorers, paired statistics, figure scripts |
@@ -49,6 +49,14 @@ pytest -q                            # DB-backed tests skip if no local DB
 ```
 
 No credentials are stored in this repository. Variables are listed in `.env.example`.
+
+Build the paper with the included `main.bbl` (do not run bibtex unless references change):
+
+```bash
+cd paper && pdflatex main.tex && pdflatex main.tex
+```
+
+The current PDF is `DRL_PVLDB_v20_human_v9_13.pdf` (also copied to `paper/main.pdf`).
 
 Open-weight generation uses `scripts/mac/ollama_runner.py` (temperature 0, seed 7). Commercial batches use `scripts/mac/anthropic_batch_client.py` or `scripts/mac/openai_batch_client.py`. Checking the frozen numbers does not require new model calls.
 
