@@ -34,3 +34,6 @@ paper/*.bak
 
 # LaTeX build products
 paper/*.out
+
+# Fresh B0+checks replay output; recovered scored/ is the frozen copy
+results/b0_checks/replay_out/

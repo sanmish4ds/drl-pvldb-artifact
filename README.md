@@ -25,6 +25,7 @@ DRL is the deterministic harness around the model: a bounded foreign-key router,
 | `scripts/` | Request builders, scorers, paired statistics, figure scripts |
 | `scripts/mac/` | Local Ollama and commercial batch runners |
 | `results/` | Frozen raw responses and scored records for the runs that were kept |
+| `results/b0_checks/` | Recovered suite B0+checks raw responses and offline scored replay |
 | `_import/schemas/` | Suite DDL, seeds, 1,000 questions, hints |
 | `data/spider/tables.json` | Spider schemas used as BIRD-XL distractors |
 | `legacy/` | Earlier-version scripts kept to pin regressions |
@@ -69,7 +70,15 @@ All commands assume the repository root. Frozen files already hold the numbers t
 Suite block (B0+checks vs hint-free B3 at k=10):
 
 - B3NH@10: Claude `results/claude/k10/b3nh_pg/records.jsonl`; gpt-5.4 `results/gpt54/b3nh_pg/records.jsonl`; Qwen `results/allowlist_fix/q14/records.jsonl` and `results/q7/suite/records.jsonl`.
-- B0+checks is **not** in this repository. `scripts/suite_b0_checks.py` lists the B0 first-attempt failures that would need a repair turn. It has not been run through to scored B0+checks records.
+- B0+checks: recovered raw responses and scored replay in `results/b0_checks/`. In that replay, B2 is plain B0 and B3 is B0+checks. Frozen B0+checks EX: Claude 55.3, gpt-5.4 54.9, Qwen2.5-14B 48.2, Qwen2.5-7B 48.4. One Qwen2.5-7B question, `t1a-0217`, timed out (gold query and checked first attempt) and is marked pending in `results/b0_checks/scored/q7/pending.jsonl`. The aggregate still matches the paper.
+
+Offline replay, no model calls. Needs the suite PostgreSQL from `scripts/setup_scratch_pg.sh`:
+
+```bash
+PGPORT=5439 python3 scripts/replay_b0_checks.py
+```
+
+The script defaults `--repo` to this checkout. It writes a fresh replay to `results/b0_checks/replay_out/` and does not overwrite the recovered `scored/` files.
 
 BIRD-XL block (plain B0 vs DRL over dense, first attempt):
 
@@ -110,7 +119,7 @@ Records: `results/allowlist_fix/q14/`, `results/q14/bird/`, `results/q7/suite/`,
 
 ### Table 5
 
-The printed table compares routed B3 with B0+checks. B0+checks records are missing. The older TOST against plain B0 is:
+The printed table compares routed B3 with B0+checks. B0+checks records are now in `results/b0_checks/`. The Holm, schema-cluster, and TOST scripts that produce Table 5 as printed are still missing. The older TOST against plain B0 is:
 
 ```bash
 python3 scripts/tost_equivalence.py    # results/tost_equivalence.json
@@ -185,7 +194,7 @@ python3 scripts/dense_stats.py q14
 python3 scripts/dense_stats.py q7
 ```
 
-`results/dense/dense_stats_q14.txt` and `dense_stats_q7.txt` hold the first-attempt and +admission rows. The B0+checks line is not frozen here.
+`results/dense/dense_stats_q14.txt` and `dense_stats_q7.txt` hold the first-attempt and +admission rows. The B0+checks comparator is in `results/b0_checks/summary.json`.
 
 ### Table 12 (repair turns)
 
@@ -238,7 +247,7 @@ These are marked **not yet run**. They write request files only after BIRD is do
 | `scripts/bird_xl_llmsel.py` | LLMSEL / LLMSEL-fill |
 | `scripts/bird_xl_repair.py` | Table 10 checked columns |
 | `scripts/bird_xl_controls.py` | Section 3.2 control contexts |
-| `scripts/suite_b0_checks.py` | B0+checks on the suite |
+| `scripts/replay_b0_checks.py` | Offline replay of recovered suite B0+checks responses |
 
 ## gpt-5.4 suite replication
 

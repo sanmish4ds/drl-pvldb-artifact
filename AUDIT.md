@@ -16,18 +16,18 @@ This audit lists every table, figure, and numbered experiment in that PDF and sa
 
 | Paper item | Code | Raw / scored results | Status |
 |---|---|---|---|
-| Table 1, suite rows (B0+checks vs B3 hint-free k=10) | B3 side: existing suite scorers. B0+checks: `scripts/suite_b0_checks.py` (**not yet run**) | B3NH@10 records exist for all four models. B0+checks records do **not** | partial |
+| Table 1, suite rows (B0+checks vs B3 hint-free k=10) | B3 side: existing suite scorers. B0+checks: `scripts/replay_b0_checks.py` | B3NH@10 records exist for all four models. Recovered B0+checks raw and scored files are in `results/b0_checks/`. Frozen EX: 55.3 / 54.9 / 48.2 / 48.4. Qwen2.5-7B `t1a-0217` timed out and is pending | present |
 | Table 1, BIRD-XL rows (plain B0 vs DRL over dense) | `scripts/bird_xl.py`, `scripts/bird_xl_stats.py`, `scripts/bird_xl_gpt_stats.py` | Qwen 14B/7B first-attempt records present. gpt-5.4 draw 1 present (B0 53.2, DRLD 46.2). Paper reports gpt-5.4 as the mean of 2 draws (53.0 / 47.4) and Claude 72.2 / 60.8 | partial |
 | Table 2, suite schema graph | `scripts/recompute_offline_stats.py`, `scripts/paper_v20_analysis.py` | `results/offline_stats_ast_loader.json`, `results/paper_v20_analysis.json` | present |
 | Table 3, Claude suite k=5 and k=10 | suite builders/scorers, `scripts/k10_stats.py`, `scripts/paired_stats.py` | `results/claude/paired_pg_final/`, `results/claude/k10/` | present |
 | Table 4, Qwen suite and BIRD dev | `scripts/q14_stats.py`, `scripts/q7_stats.py`, `scripts/score_q14.py`, `scripts/score_bird.py` | `results/q14/`, `results/q7/`, `results/allowlist_fix/q14/` | present |
-| Table 5, equal-checks gaps, Holm, schema tests, TOST | `scripts/tost_equivalence.py` covers the older plain-B0 TOST. No Holm or schema-cluster script | B3NH records exist. B0+checks records missing, so Table 5 cannot be recomputed as printed | partial |
+| Table 5, equal-checks gaps, Holm, schema tests, TOST | `scripts/tost_equivalence.py` covers the older plain-B0 TOST. No Holm or schema-cluster script | B3NH and recovered B0+checks records exist. Table 5 as printed still needs the Holm, schema-cluster, and TOST scripts | partial |
 | Table 6, BIRD-XL first attempt | `scripts/bird_xl.py`, JAR/CRUSH scripts, gpt-5.4 convert/stats | Qwen 14B/7B all five retrievers present. 7B JAR and CRUSH present. gpt-5.4 draw 1 present. gpt-5.4 draw 2 missing. Claude 3 draws missing. CRUSH token cell is a dash in the paper | partial |
 | Table 7, input tokens and local latency | `scripts/table7_latency.py` (reads frozen raw files) | Qwen 7B/14B and gpt-5.4 draw 1 match the paper's token and Qwen latency figures. Claude columns missing | partial |
 | Table 8, clustered tests by database | `scripts/bird_xl_cluster.py` | Qwen 14B/7B point estimates and up/tie/down match Table 8. gpt-5.4 paper rows pool 2 draws; only draw 1 is here. Claude missing | partial |
 | Table 9, DB-keyword / DB-dense / DB-gold | `scripts/bird_xl_dbfirst.py` (**not yet run**) | none | code only, not yet run |
 | Table 10, first attempt and checked, including LLMSEL / LLMSEL-fill | first-attempt Qwen retrievers: existing BIRD-XL files. LLMSEL: `scripts/bird_xl_llmsel.py`. DB rows: `scripts/bird_xl_dbfirst.py`. Checked column: `scripts/bird_xl_repair.py`. All three new scripts are **not yet run** | first-attempt B0/B2NH/DENSE/DRLD for Qwen present. LLMSEL, LLMSEL-fill, DB-dense, DB-gold, and every checked/repair number (including 25.8, 34.2, 37.0, 16.2, 27.8, 30.8) have **no raw data** | partial |
-| Table 11, suite retrievers at k=10 | `scripts/dense_baselines.py`, `scripts/dense_stats.py` | `results/dense/`. First-attempt and +admission rows present. B0+checks comparator (48.2 / 48.4) missing | partial |
+| Table 11, suite retrievers at k=10 | `scripts/dense_baselines.py`, `scripts/dense_stats.py` | `results/dense/`. First-attempt and +admission rows present. B0+checks comparator is in `results/b0_checks/` (48.2 / 48.4) | present |
 | Table 12, repair-turn counts | existing B3 scorers | Claude k=5/k=10, Qwen, gpt-5.4 repair summaries present | present |
 
 ## Figures
@@ -54,7 +54,7 @@ This audit lists every table, figure, and numbered experiment in that PDF and sa
 | BEAVER EX sample | `scripts/beaver_eval.py` | scored BEAVER files present; paper treats EX as a floor | present |
 | Catalog growth, offline recall | `scripts/scale_isolation.py` | `results/scale_isolation.json` | present |
 | Catalog growth, 7B EX | `scripts/build_q7_scale_requests.py`, `scripts/score_q7_scale.py` | `results/q7/scale_ex.json` | present |
-| Equal checks / B0+checks on the suite | `scripts/suite_b0_checks.py` (**not yet run**) | none | code only, not yet run |
+| Equal checks / B0+checks on the suite | `scripts/replay_b0_checks.py` | `results/b0_checks/`. Qwen2.5-7B `t1a-0217` timed out and is pending | present |
 | Claude BIRD-XL, 3 draws | request prompts can reuse `scripts/bird_xl.py build` | none | missing |
 | gpt-5.4 BIRD-XL draw 2 | same prompts as draw 1 | none | missing |
 | Holm correction lists (31 / 36 / 56 tests) | none | none | missing |
@@ -62,17 +62,18 @@ This audit lists every table, figure, and numbered experiment in that PDF and sa
 
 ## Results in the paper with no raw data in this repository
 
-These paper numbers cannot be recomputed from files in this tree:
+B0+checks on the suite is restored in `results/b0_checks/` (Claude 55.3, gpt-5.4 54.9, Qwen2.5-14B 48.2, Qwen2.5-7B 48.4). One Qwen2.5-7B question, `t1a-0217`, timed out and is marked pending.
 
-1. **B0+checks on the suite**: Claude 55.3, gpt-5.4 54.9, Qwen2.5-14B 48.2, Qwen2.5-7B 48.4, and every Table 1 / Table 5 / Table 11 gap that uses those baselines.
-2. **Table 5** Holm p-values, schema sign-flip p-values, and TOST verdicts against B0+checks.
-3. **Claude on BIRD-XL**, all 3 draws: full catalog 72.6 / 71.8 / 72.2 (mean 72.2), dense 57.6 / 58.6 / 57.6 (mean 57.9), DRL over dense 60.6 / 61.2 / 60.6 (mean 60.8), covering-split 10.8–12.7 vs 59.8 and 72.9 vs 75.9, Table 7 Claude tokens 35,349 / 943 / 851, Table 8 Claude rows.
-4. **gpt-5.4 BIRD-XL draw 2**: B0 52.8, dense 45.4, DRL over dense 48.6, and the two-draw means in Tables 1, 6, and 8 (B0 53.0, dense 46.2, DRLD 47.4, gaps −6.8 and −5.6).
-5. **BIRD-XL control contexts**: 14B oracle 46.2, padded oracle 40.0, random 1.8; 7B 42.4, 34.6, 1.4.
-6. **Database-first, first attempt (Table 9)**: DB-dense 29.2 / 22.6, DB-keyword 24.0 / 18.2, DB-gold 40.2 / 34.0, right-db 66.8 / 55.4, mean tables 7.4 / 6.8 / 7.2, 14B right-db 43.1 vs wrong-db 1.2, DB-gold vs DRLD +10.4.
-7. **LLMSEL / LLMSEL-fill (Table 10)**: 14B first 34.2 / 32.0 and checked 37.0 / 37.8; 7B first 28.4 / 24.8 and checked 30.8 / 30.2; coverage 72.8 / 63.2 and 89.8 / 87.4; tokens 111 / 119 and 382 / 380; mean picks 2.2 and 2.5; shortlist cost about 1,960 tokens and 4.3 s / 2.0 s.
-8. **BIRD-XL check and repair (Table 10 checked column)** for every condition: 14B full catalog 25.8, DRL router 26.8, dense 33.6, DRL over dense 34.2, DB-dense 32.2, DB-gold 43.4; 7B 16.2, 24.2, 27.6, 27.8, 27.2, 39.4; Section 4 DB-keyword checked 26.0 and 21.4.
-9. **Figure 2, BIRD-XL panel**: router stops at K=30 with 67.8% all-gold; embedding retrievers at K=50 still miss a gold table on 5.8–9.0% of questions.
-10. **Allowlist sensitivity sentence**: applying the suite function allowlist on BIRD-XL would have rejected 20 answers for 14B and 27 for 7B.
+These paper numbers still cannot be recomputed from files in this tree:
 
-No result file was added for any of those missing runs.
+1. **Table 5** Holm p-values, schema sign-flip p-values, and TOST verdicts against B0+checks.
+2. **Claude on BIRD-XL**, all 3 draws: full catalog 72.6 / 71.8 / 72.2 (mean 72.2), dense 57.6 / 58.6 / 57.6 (mean 57.9), DRL over dense 60.6 / 61.2 / 60.6 (mean 60.8), covering-split 10.8–12.7 vs 59.8 and 72.9 vs 75.9, Table 7 Claude tokens 35,349 / 943 / 851, Table 8 Claude rows.
+3. **gpt-5.4 BIRD-XL draw 2**: B0 52.8, dense 45.4, DRL over dense 48.6, and the two-draw means in Tables 1, 6, and 8 (B0 53.0, dense 46.2, DRLD 47.4, gaps −6.8 and −5.6).
+4. **BIRD-XL control contexts**: 14B oracle 46.2, padded oracle 40.0, random 1.8; 7B 42.4, 34.6, 1.4.
+5. **Database-first, first attempt (Table 9)**: DB-dense 29.2 / 22.6, DB-keyword 24.0 / 18.2, DB-gold 40.2 / 34.0, right-db 66.8 / 55.4, mean tables 7.4 / 6.8 / 7.2, 14B right-db 43.1 vs wrong-db 1.2, DB-gold vs DRLD +10.4.
+6. **LLMSEL / LLMSEL-fill (Table 10)**: 14B first 34.2 / 32.0 and checked 37.0 / 37.8; 7B first 28.4 / 24.8 and checked 30.8 / 30.2; coverage 72.8 / 63.2 and 89.8 / 87.4; tokens 111 / 119 and 382 / 380; mean picks 2.2 and 2.5; shortlist cost about 1,960 tokens and 4.3 s / 2.0 s.
+7. **BIRD-XL check and repair (Table 10 checked column)** for every condition: 14B full catalog 25.8, DRL router 26.8, dense 33.6, DRL over dense 34.2, DB-dense 32.2, DB-gold 43.4; 7B 16.2, 24.2, 27.6, 27.8, 27.2, 39.4; Section 4 DB-keyword checked 26.0 and 21.4.
+8. **Figure 2, BIRD-XL panel**: router stops at K=30 with 67.8% all-gold; embedding retrievers at K=50 still miss a gold table on 5.8–9.0% of questions.
+9. **Allowlist sensitivity sentence**: applying the suite function allowlist on BIRD-XL would have rejected 20 answers for 14B and 27 for 7B.
+
+No result file was added for those nine remaining missing groups.
