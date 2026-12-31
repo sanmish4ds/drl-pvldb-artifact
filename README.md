@@ -30,6 +30,8 @@ DRL is the deterministic harness around the model: a bounded foreign-key router,
 | `results/recall_fig2.json` | Figure 2 suite and BIRD-XL recall curves |
 | `results/figure_comparison.json` | Figure 2 BIRD-XL values compared with the published figure |
 | `results/fig2_bird_xl.md` | BIRD-XL Figure 2 dataset source, hashes, and download steps |
+| `results/dbfirst_offline.json` | Offline recomputation of Table 9 right-database rates and mean tables. Not original model output |
+| `results/dbfirst_offline.md` | How to rerun the Table 9 database-selection columns |
 | `_import/schemas/` | Suite DDL, seeds, 1,000 questions, hints |
 | `data/spider/tables.json` | Spider schemas used as BIRD-XL distractors |
 | `legacy/` | Earlier-version scripts kept to pin regressions |
@@ -170,7 +172,17 @@ python3 scripts/bird_xl_cluster.py results/bird_xl/scored_q7_gpt54/records.jsonl
 
 Qwen rows can be recomputed from one draw. The paper's gpt-5.4 rows pool 2 draws; only draw 1 is here. Claude is absent.
 
-### Table 9 (database-first) — not yet run
+### Table 9 (database-first) — partial
+
+The right-database rates and mean table counts can be recomputed offline. This is a new recomputation from public BIRD metadata and the frozen embeddings, not the original model output. Download the metadata as in `results/fig2_bird_xl.md`, then:
+
+```bash
+python3 scripts/dbfirst_offline.py    # results/dbfirst_offline.json
+```
+
+Those six values match the December 25 paper: DB-dense 66.8% and 7.4 tables, DB-keyword 55.4% and 6.8, DB-gold 100% and 7.2. See `results/dbfirst_offline.md`.
+
+The execution accuracies still need model responses, which are not in this repository:
 
 ```bash
 python3 scripts/bird_xl_dbfirst.py build --tag q14
@@ -179,7 +191,7 @@ python3 scripts/bird_xl_dbfirst.py build --tag q7
 python3 scripts/bird_xl_dbfirst.py score --tag q14 --results <raw.jsonl> --out results/bird_xl/scored_q14_dbfirst
 ```
 
-No DB-keyword, DB-dense, or DB-gold result file is in this repository.
+Table 9 stays partial. The 14B and 7B execution accuracies, the right-versus-wrong database split, and the check-and-repair results are still missing.
 
 ### Table 10 (LLMSEL, repair) — not yet run
 
