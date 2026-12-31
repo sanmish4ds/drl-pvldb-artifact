@@ -65,6 +65,7 @@ def suite_curves():
 
 def xl_curves():
     import bird_xl_followup as F
+    KS = (3, 5, 8, 10, 15, 20, 30, 50)  # all points in the published BIRD-XL panels
     T, G, _ = F.load_catalog()
     names = list(T)
     E, M = F.load_embeddings(names)

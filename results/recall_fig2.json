@@ -112,7 +112,181 @@
   }
  },
  "bird_xl": {
-  "status": "NOT COMPUTED",
-  "reason": "BIRD dev is not in this checkout. Download it with legacy/download_bird_dev.py and place it under data/bird/. Missing: /workspace/data/bird/dev_20240627/dev.json, /workspace/data/bird/dev_20240627/dev_tables.json"
+  "3": {
+   "DRL": {
+    "all_gold": 0.388,
+    "mean_recall": 0.5621666666666667
+   },
+   "BM25": {
+    "all_gold": 0.268,
+    "mean_recall": 0.4531666666666667
+   },
+   "DENSE": {
+    "all_gold": 0.472,
+    "mean_recall": 0.6418333333333335
+   },
+   "HYB": {
+    "all_gold": 0.454,
+    "mean_recall": 0.6378333333333333
+   },
+   "DRLD": {
+    "all_gold": 0.472,
+    "mean_recall": 0.6418333333333335
+   }
+  },
+  "5": {
+   "DRL": {
+    "all_gold": 0.484,
+    "mean_recall": 0.623
+   },
+   "BM25": {
+    "all_gold": 0.332,
+    "mean_recall": 0.5209999999999999
+   },
+   "DENSE": {
+    "all_gold": 0.58,
+    "mean_recall": 0.732166666666667
+   },
+   "HYB": {
+    "all_gold": 0.562,
+    "mean_recall": 0.7179999999999997
+   },
+   "DRLD": {
+    "all_gold": 0.704,
+    "mean_recall": 0.7801666666666669
+   }
+  },
+  "8": {
+   "DRL": {
+    "all_gold": 0.576,
+    "mean_recall": 0.6778333333333334
+   },
+   "BM25": {
+    "all_gold": 0.422,
+    "mean_recall": 0.614833333333333
+   },
+   "DENSE": {
+    "all_gold": 0.682,
+    "mean_recall": 0.8003333333333336
+   },
+   "HYB": {
+    "all_gold": 0.65,
+    "mean_recall": 0.7888333333333333
+   },
+   "DRLD": {
+    "all_gold": 0.778,
+    "mean_recall": 0.8336666666666669
+   }
+  },
+  "10": {
+   "DRL": {
+    "all_gold": 0.604,
+    "mean_recall": 0.6961666666666665
+   },
+   "BM25": {
+    "all_gold": 0.468,
+    "mean_recall": 0.6434999999999998
+   },
+   "DENSE": {
+    "all_gold": 0.716,
+    "mean_recall": 0.8266666666666669
+   },
+   "HYB": {
+    "all_gold": 0.7,
+    "mean_recall": 0.819
+   },
+   "DRLD": {
+    "all_gold": 0.796,
+    "mean_recall": 0.8503333333333334
+   }
+  },
+  "15": {
+   "DRL": {
+    "all_gold": 0.64,
+    "mean_recall": 0.7158333333333333
+   },
+   "BM25": {
+    "all_gold": 0.532,
+    "mean_recall": 0.6964999999999998
+   },
+   "DENSE": {
+    "all_gold": 0.77,
+    "mean_recall": 0.8620000000000002
+   },
+   "HYB": {
+    "all_gold": 0.756,
+    "mean_recall": 0.8641666666666665
+   },
+   "DRLD": {
+    "all_gold": 0.858,
+    "mean_recall": 0.9008333333333333
+   }
+  },
+  "20": {
+   "DRL": {
+    "all_gold": 0.664,
+    "mean_recall": 0.7288333333333333
+   },
+   "BM25": {
+    "all_gold": 0.586,
+    "mean_recall": 0.735833333333333
+   },
+   "DENSE": {
+    "all_gold": 0.812,
+    "mean_recall": 0.8890000000000002
+   },
+   "HYB": {
+    "all_gold": 0.802,
+    "mean_recall": 0.8931666666666666
+   },
+   "DRLD": {
+    "all_gold": 0.878,
+    "mean_recall": 0.9165
+   }
+  },
+  "30": {
+   "DRL": {
+    "all_gold": 0.678,
+    "mean_recall": 0.7358333333333333
+   },
+   "BM25": {
+    "all_gold": 0.656,
+    "mean_recall": 0.7839999999999998
+   },
+   "DENSE": {
+    "all_gold": 0.864,
+    "mean_recall": 0.9216666666666669
+   },
+   "HYB": {
+    "all_gold": 0.87,
+    "mean_recall": 0.9331666666666667
+   },
+   "DRLD": {
+    "all_gold": 0.902,
+    "mean_recall": 0.938
+   }
+  },
+  "50": {
+   "DRL": {
+    "all_gold": 0.678,
+    "mean_recall": 0.7358333333333333
+   },
+   "BM25": {
+    "all_gold": 0.7,
+    "mean_recall": 0.8248333333333334
+   },
+   "DENSE": {
+    "all_gold": 0.92,
+    "mean_recall": 0.9561666666666667
+   },
+   "HYB": {
+    "all_gold": 0.91,
+    "mean_recall": 0.9541666666666667
+   },
+   "DRLD": {
+    "all_gold": 0.942,
+    "mean_recall": 0.9681666666666667
+   }
+  }
  }
 }

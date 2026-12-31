@@ -35,7 +35,7 @@ This audit lists every table, figure, and numbered experiment in that PDF and sa
 | Paper item | Code | Results | Status |
 |---|---|---|---|
 | Figure 1, covering vs non-covering split for the agent-name example | illustrative; covering split is in the suite records | Claude B2NH k=5 covering 850 / 150 and EX 56.9 / 16.0 vs B0 56.0 / 47.3 recompute from `results/claude/paired_pg_final/records.jsonl` | present |
-| Figure 2, recall vs K for five retrievers | suite: `scripts/recall_fig2.py`. BIRD-XL half needs `data/bird/` | `results/recall_fig2.json` has the suite curves (K=5 DRL all-gold 85.0%, mean recall 90.9%). BIRD-XL curves were not computed here because BIRD is not in this checkout. Older `results/recall_vs_k.json` stops at K=15 and has no dense retrievers | partial |
+| Figure 2, recall vs K for five retrievers | `scripts/recall_fig2.py`. BIRD-XL needs the public BIRD metadata documented in `results/fig2_bird_xl.md` | `results/recall_fig2.json` has the suite curves (K=5 DRL all-gold 85.0%, mean recall 90.9%) and the BIRD-XL curves. A rerun matched the published panel: DRL all-gold 67.8% at K=30, and K=50 miss rates 5.8% / 8.0% / 9.0%. `results/figure_comparison.json`: 80 values, max abs diff 0.0040 pp. Older `results/recall_vs_k.json` stops at K=15 and has no dense retrievers | present |
 
 ## Other experiments named in the text
 
@@ -73,7 +73,6 @@ These paper numbers still cannot be recomputed from files in this tree:
 5. **Database-first, first attempt (Table 9)**: DB-dense 29.2 / 22.6, DB-keyword 24.0 / 18.2, DB-gold 40.2 / 34.0, right-db 66.8 / 55.4, mean tables 7.4 / 6.8 / 7.2, 14B right-db 43.1 vs wrong-db 1.2, DB-gold vs DRLD +10.4.
 6. **LLMSEL / LLMSEL-fill (Table 10)**: 14B first 34.2 / 32.0 and checked 37.0 / 37.8; 7B first 28.4 / 24.8 and checked 30.8 / 30.2; coverage 72.8 / 63.2 and 89.8 / 87.4; tokens 111 / 119 and 382 / 380; mean picks 2.2 and 2.5; shortlist cost about 1,960 tokens and 4.3 s / 2.0 s.
 7. **BIRD-XL check and repair (Table 10 checked column)** for every condition: 14B full catalog 25.8, DRL router 26.8, dense 33.6, DRL over dense 34.2, DB-dense 32.2, DB-gold 43.4; 7B 16.2, 24.2, 27.6, 27.8, 27.2, 39.4; Section 4 DB-keyword checked 26.0 and 21.4.
-8. **Figure 2, BIRD-XL panel**: router stops at K=30 with 67.8% all-gold; embedding retrievers at K=50 still miss a gold table on 5.8–9.0% of questions.
-9. **Allowlist sensitivity sentence**: applying the suite function allowlist on BIRD-XL would have rejected 20 answers for 14B and 27 for 7B.
+8. **Allowlist sensitivity sentence**: applying the suite function allowlist on BIRD-XL would have rejected 20 answers for 14B and 27 for 7B.
 
-No result file was added for the eight groups that still have no raw data. Table 5 remains partial because the Holm values are not reproduced.
+Figure 2's BIRD-XL panel is restored in `results/recall_fig2.json`. The BIRD dataset itself is not committed. No result file was added for the seven groups above that still have no raw data. Table 5 remains partial because the Holm values are not reproduced.

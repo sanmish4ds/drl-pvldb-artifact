@@ -27,6 +27,9 @@ DRL is the deterministic harness around the model: a bounded foreign-key router,
 | `results/` | Frozen raw responses and scored records for the runs that were kept |
 | `results/b0_checks/` | Recovered suite B0+checks raw responses and offline scored replay |
 | `results/table5/` | Offline Table 5 gaps, McNemar, schema sign-flip, and TOST. Holm values are not reproduced |
+| `results/recall_fig2.json` | Figure 2 suite and BIRD-XL recall curves |
+| `results/figure_comparison.json` | Figure 2 BIRD-XL values compared with the published figure |
+| `results/fig2_bird_xl.md` | BIRD-XL Figure 2 dataset source, hashes, and download steps |
 | `_import/schemas/` | Suite DDL, seeds, 1,000 questions, hints |
 | `data/spider/tables.json` | Spider schemas used as BIRD-XL distractors |
 | `legacy/` | Earlier-version scripts kept to pin regressions |
@@ -34,7 +37,7 @@ DRL is the deterministic harness around the model: a bounded foreign-key router,
 
 ## Not included (download separately)
 
-- **BIRD dev** (about 2.1 GB): `legacy/download_bird_dev.py`, place under `data/bird/`.
+- **BIRD dev**: not included. Figure 2 needs `dev.json` and `dev_tables.json` from Hugging Face `HAL-9001/bird-dev` at revision `837584317bf7e3d86a3f6d257bd5553b7e03e171` (CC BY-NC 4.0), placed under `data/bird/dev_20240627/`. Hashes and download steps are in `results/fig2_bird_xl.md`. `legacy/download_bird_dev.py` fetches the same dataset into `data/bird_data/`.
 - **BEAVER** (gated on Hugging Face): `HF_TOKEN=... bash scripts/beaver_fetch.sh` writes to `data/beaver/`.
 - **BEAVER embeddings:** `results/beaver/embeddings.jsonl.gz` is included.
 
@@ -221,7 +224,7 @@ Covering split for Claude hint-free routing at k=5: `results/claude/paired_pg_fi
 python3 scripts/recall_fig2.py    # results/recall_fig2.json
 ```
 
-The suite panel can be recomputed from the DDL and `results/dense/embeddings_bge_m3.jsonl.gz`. The BIRD-XL panel needs `data/bird/`. The older `scripts/recall_vs_k.py` does not draw Figure 2.
+The suite panel can be recomputed from the DDL and `results/dense/embeddings_bge_m3.jsonl.gz`. The BIRD-XL panel needs `data/bird/dev_20240627/dev.json` and `dev_tables.json`. Download steps, the pinned revision, the CC BY-NC 4.0 license, and the SHA256 hashes are in `results/fig2_bird_xl.md`. `results/figure_comparison.json` records the comparison with the published December 25 figure: all 80 BIRD-XL values match, with a maximum absolute difference of 0.0040 percentage points. The older `scripts/recall_vs_k.py` does not draw Figure 2.
 
 ## Other paper analyses
 
