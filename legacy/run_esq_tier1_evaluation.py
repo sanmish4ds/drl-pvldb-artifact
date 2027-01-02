@@ -19,7 +19,7 @@ Usage:
 
   # Cross-dialect: run against PostgreSQL with standard (non-Oracle) prompt
   python run_esq_tier1_evaluation.py --tier 1 --engine postgres --dialect standard \\
-      --llm-provider openai --llm-model gpt-4o --prompt-condition schema_linked
+      --llm-provider local --llm-model qwen2.5:7b-instruct --prompt-condition schema_linked
 
   Note: pg_gold_sql fields must exist in question files.
   Run experiments/translate_gold_to_pg.py first if they are missing.
@@ -410,10 +410,10 @@ def main():
     ap.add_argument("--expect-check", action="store_true")
     ap.add_argument("--mcp-url", default=os.getenv("MCP_URL", "http://localhost:3000"))
     ap.add_argument("--restart-mcp", action="store_true", help="Restart sql-learn-server before model phase")
-    ap.add_argument("--llm-model", default=os.getenv("LLM_MODEL", "gpt-4o-mini"),
-                    help="Model name for MCP or direct provider")
-    ap.add_argument("--llm-provider", choices=["mcp", "openai", "anthropic", "ollama", "google"], default="mcp",
-                    help="mcp=sql-learn-server; others use direct API in esq_llm_client")
+    ap.add_argument("--llm-model", default=os.getenv("LLM_MODEL", os.getenv("LOCAL_LLM_MODEL", "qwen2.5:7b-instruct")),
+                    help="Model name for MCP or the local token-gated endpoint")
+    ap.add_argument("--llm-provider", choices=["mcp", "local", "ollama"], default="mcp",
+                    help="mcp=sql-learn-server; local/ollama use LOCAL_LLM_* via esq_llm_client")
     ap.add_argument("--prompt-condition",
                     choices=["schema_linked", "zero_shot", "few_shot", "dail_sql", "din_sql",
                              "drl_b1", "drl_b2", "drl_b3"],

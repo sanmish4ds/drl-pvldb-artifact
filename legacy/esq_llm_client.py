@@ -1,4 +1,4 @@
-"""Direct LLM SQL generation for ESQ-Bench baselines (OpenAI, Anthropic, Ollama).
+"""Direct LLM SQL generation for ESQ-Bench baselines (local token-gated model).
 
 ``dialect`` controls which syntax rules are injected into the system prompt:
   "oracle"   — ESQ-Bench default; injects FETCH FIRST / NVL / MINUS / CONNECT BY rules
@@ -10,12 +10,14 @@
 from __future__ import annotations
 
 import json
-import os
 import re
-import time
+import sys
 from pathlib import Path
 
-import requests
+_SRC = Path(__file__).resolve().parents[1] / "src"
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
+from drl.local_llm import LOCAL_MODEL, LocalLLMError, complete_chat, complete_json, local_llm_model  # noqa: E402
 
 _DEMO_PATH = Path(__file__).resolve().parents[1] / "schemas" / "questions" / "few_shot_demos.json"
 _DAIL_POOL_PATH = Path(__file__).resolve().parents[1] / "schemas" / "questions" / "dail_sql_demo_pool.json"
@@ -246,7 +248,8 @@ class DirectLLMClient:
         question_id: str | None = None,
     ):
         self.provider = provider.lower()
-        self.model = model
+        # Always the configured local model. Former hosted model ids are ignored.
+        self.model = local_llm_model() or LOCAL_MODEL
         self.schema_hints = schema_hints
         self.dialect = dialect
         self.question_id = question_id
@@ -266,19 +269,16 @@ class DirectLLMClient:
             {"role": "system", "content": "You are a SQL query classifier. Respond with valid JSON only. No prose."},
             {"role": "user", "content": prompt},
         ]
+
+        def _ok(d: dict) -> bool:
+            diff = str(d.get("difficulty", "")).upper()
+            return diff in {"EASY", "MEDIUM", "HARD", "NESTED"} and isinstance(d.get("tables", []), list)
+
         try:
-            if self.provider == "openai":
-                resp, _ = self._openai(messages)
-            elif self.provider == "anthropic":
-                resp, _ = self._anthropic(messages)
-            elif self.provider == "google":
-                resp, _ = self._gemini(messages)
-            else:
-                return {}
-            if resp:
-                m = re.search(r"\{.*\}", resp, re.DOTALL)
-                if m:
-                    return json.loads(m.group())
+            parsed = complete_json(messages, validate=_ok, retries=2, max_tokens=512, model=self.model)
+            if parsed:
+                parsed["difficulty"] = str(parsed.get("difficulty", "MEDIUM")).upper()
+                return parsed
         except Exception:
             pass
         return {}
@@ -334,119 +334,17 @@ class DirectLLMClient:
             few_shot_block=few_shot, middleware_rules=middleware_rules,
         )
         try:
-            if self.provider == "openai":
-                sql, err = self._openai(messages)
-            elif self.provider == "anthropic":
-                sql, err = self._anthropic(messages)
-            elif self.provider == "ollama":
-                sql, err = self._ollama(messages)
-            elif self.provider == "google":
-                sql, err = self._gemini(messages)
-            else:
-                return None, f"Unknown provider: {self.provider}", meta
+            sql, err = self._local(messages)
             return sql, err, meta
         except Exception as exc:
             return None, str(exc), meta
 
-    def _openai(self, messages: list[dict]) -> tuple[str | None, str | None]:
-        key = os.getenv("OPENAI_API_KEY") or os.getenv("LLM_API_KEY")
-        if not key:
-            return None, "OPENAI_API_KEY / LLM_API_KEY not set"
-        url = os.getenv("OPENAI_API_URL", "https://api.openai.com/v1/chat/completions")
-        delay = 5.0
-        for attempt in range(8):
-            r = requests.post(
-                url,
-                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-                json={"model": self.model, "messages": messages, "temperature": 0},
-                timeout=120,
-            )
-            if r.status_code == 200:
-                content = r.json()["choices"][0]["message"]["content"]
-                sql = extract_sql(content)
-                return sql, None if sql else "No SQL extracted"
-            err = r.text[:300]
-            if r.status_code in (429, 503) or "rate" in err.lower():
-                if attempt < 7:
-                    time.sleep(delay)
-                    delay = min(delay * 2, 90)
-                    continue
-            return None, err
-        return None, "Rate limited (max retries exceeded)"
-
-    def _anthropic(self, messages: list[dict]) -> tuple[str | None, str | None]:
-        key = os.getenv("ANTHROPIC_API_KEY")
-        if not key:
-            return None, "ANTHROPIC_API_KEY not set"
-        system = messages[0]["content"]
-        user = messages[1]["content"]
-        r = requests.post(
-            "https://api.anthropic.com/v1/messages",
-            headers={
-                "x-api-key": key,
-                "anthropic-version": "2023-06-01",
-                "Content-Type": "application/json",
-            },
-            json={
-                "model": self.model,
-                "max_tokens": 2048,
-                "temperature": 0,
-                "system": system,
-                "messages": [{"role": "user", "content": user}],
-            },
-            timeout=120,
-        )
-        if r.status_code != 200:
-            return None, r.text[:300]
-        content = r.json()["content"][0]["text"]
+    def _local(self, messages: list[dict]) -> tuple[str | None, str | None]:
+        """All former hosted providers now go to the token-gated local model."""
+        try:
+            result = complete_chat(messages, max_tokens=2048, temperature=0, seed=7, model=self.model)
+        except LocalLLMError as exc:
+            return None, str(exc)
+        content = result.get("text") or ""
         sql = extract_sql(content)
         return sql, None if sql else "No SQL extracted"
-
-    def _ollama(self, messages: list[dict]) -> tuple[str | None, str | None]:
-        base = os.getenv("OLLAMA_URL", "http://localhost:11434")
-        prompt = messages[0]["content"] + "\n\n" + messages[1]["content"]
-        r = requests.post(
-            f"{base}/api/generate",
-            json={"model": self.model, "prompt": prompt, "stream": False, "options": {"temperature": 0}},
-            timeout=180,
-        )
-        if r.status_code != 200:
-            return None, r.text[:300]
-        content = r.json().get("response", "")
-        sql = extract_sql(content)
-        return sql, None if sql else "No SQL extracted"
-
-    def _gemini(self, messages: list[dict]) -> tuple[str | None, str | None]:
-        """Google Gemini via generativelanguage REST API (AI Studio key)."""
-        key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-        if not key:
-            return None, "GEMINI_API_KEY / GOOGLE_API_KEY not set"
-        system_text = messages[0]["content"]
-        user_text = messages[1]["content"]
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{self.model}:generateContent?key={key}"
-        )
-        body = {
-            "system_instruction": {"parts": [{"text": system_text}]},
-            "contents": [{"role": "user", "parts": [{"text": user_text}]}],
-            "generationConfig": {"temperature": 0, "maxOutputTokens": 2048},
-        }
-        delay = 5.0
-        for attempt in range(8):
-            r = requests.post(url, json=body, timeout=120)
-            if r.status_code == 200:
-                try:
-                    content = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                    sql = extract_sql(content)
-                    return sql, None if sql else "No SQL extracted"
-                except (KeyError, IndexError) as exc:
-                    return None, f"Gemini parse error: {exc} — {r.text[:200]}"
-            err = r.text[:300]
-            if r.status_code in (429, 503) or "quota" in err.lower() or "rate" in err.lower():
-                if attempt < 7:
-                    time.sleep(delay)
-                    delay = min(delay * 2, 90)
-                    continue
-            return None, f"Gemini HTTP {r.status_code}: {err}"
-        return None, "Gemini rate limited (max retries exceeded)"

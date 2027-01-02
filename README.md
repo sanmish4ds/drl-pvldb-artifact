@@ -16,7 +16,7 @@ read-only query, allows one structured repair turn, and gates execution on the p
 | `ABSTRACT_CMT_v3.txt` | Plain-text abstract for CMT (matches the PDF abstract) |
 | `src/drl/` | DRL modules: router/context, admission, RAST typing, NULL policy, plan gate, diagnostics |
 | `tests/` | pytest suite (unit + fake-model end-to-end runs) |
-| `scripts/` | Request builders, scorers, paired statistics, figure scripts; `scripts/mac/` holds the local Ollama and Anthropic batch runners |
+| `scripts/` | Request builders, scorers, paired statistics, figure scripts; `scripts/mac/` holds the local token-gated generation runners |
 | `results/` | Frozen raw model responses (with prompt hashes) and every scored result file behind a number in the paper |
 | `results/beaver/embeddings.jsonl.gz` | bge-m3 embeddings for BEAVER tables/questions (gzipped, 26 MB) |
 | `audit/` | Blind 100-plan audit sheet (not yet labelled) |
@@ -48,6 +48,18 @@ Variables: `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD` (PostgreSQL); `MYSQL_HOST`
 scripts stop with a message if a required password is unset. `_import/schemas/_setup_users.sql` takes the Oracle
 owner password through `DEFINE schema_pwd = ...`.
 
+Live generation uses the owner's self-hosted model, not a hosted frontier API:
+
+| Variable | Meaning |
+|---|---|
+| `LOCAL_LLM_URL` | Gate base URL, no trailing path (example: `https://sanjays-mac-mini.tailba1f96.ts.net`) |
+| `LOCAL_LLM_TOKEN` | Bearer token for the gate. Never commit this value. |
+| `LOCAL_LLM_MODEL` | Model id (default `qwen2.5:7b-instruct`) |
+| `LOCAL_LLM_TIMEOUT` | Optional per-request timeout in seconds (default 600) |
+
+Each request is `POST {LOCAL_LLM_URL}/v1/chat/completions` with header `Authorization: Bearer <LOCAL_LLM_TOKEN>`.
+The gate must allow that path (and `POST /api/chat` if a caller uses the native Ollama shape).
+
 ## Reproduce
 
 ```bash
@@ -61,15 +73,19 @@ python3 scripts/dense_stats.py ...     # retriever comparisons (see script docst
 python3 scripts/make_paper_figs.py
 
 # Model runs (already frozen under results/; rerunning is optional)
-#   open-weight: scripts/mac/ollama_runner.py (Ollama, temperature 0, seed 7)
-#   commercial:  scripts/mac/anthropic_batch_client.py (paid; not needed to check the paper's numbers)
+#   set LOCAL_LLM_URL, LOCAL_LLM_TOKEN, LOCAL_LLM_MODEL
+#   python3 scripts/mac/ollama_runner.py requests.jsonl out_results.jsonl
+#   python3 scripts/mac/local_batch_runner.py requests.jsonl out_results.jsonl
+# Hosted batch clients were replaced by the same local runner. Paper numbers are scored from frozen outputs.
 
 # Paper
 cd paper && latexmk -pdf main.tex
 python3 scripts/count_pages.py paper/main.pdf   # counted pages excluding references
 ```
 
-Commercial batches used for the paper cost US$17.64 in total (claude-sonnet-5-5).
+The paper's frozen commercial runs (claude-sonnet-5-5, gpt-5.4) stay under `results/` for scoring.
+New generation goes only to the local model. A 7B / 32k-context model will not match frontier SQL quality,
+strict JSON-schema decoding, vision, or hosted batch throughput.
 
 ## gpt-5.4 replication (Dec 10, 2026)
 
