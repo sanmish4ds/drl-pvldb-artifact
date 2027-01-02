@@ -1,9 +1,8 @@
 import json
-import os
 
 import pytest
 
-from drl.backends import AnthropicBatchBackend, FakeBackend, GenRequest, PaidCallBlocked
+from drl.backends import FakeBackend, FrozenBatchParser, GenRequest, LocalLLMBackend
 from drl.prompts import build_prompt
 
 
@@ -19,8 +18,8 @@ def test_prompt_identical_outside_schema_block():
     assert a["system"].split("Schema:")[0] == b["system"].split("Schema:")[0]
 
 
-def test_anthropic_params_have_no_sampling_knobs():
-    be = AnthropicBatchBackend()
+def test_frozen_params_have_no_sampling_knobs():
+    be = FrozenBatchParser()
     p = be.params(_req())
     assert p["model"] == "claude-sonnet-5-5"
     assert not {"temperature", "top_p", "top_k"} & set(p)
@@ -29,7 +28,7 @@ def test_anthropic_params_have_no_sampling_knobs():
 
 
 def test_batch_file_and_custom_id_validation(tmp_path):
-    be = AnthropicBatchBackend()
+    be = FrozenBatchParser()
     sha = be.write_batch_file([_req("a__B0"), _req("a__B2")], tmp_path / "b.jsonl")
     lines = [json.loads(x) for x in (tmp_path / "b.jsonl").read_text().splitlines()]
     assert [x["custom_id"] for x in lines] == ["a__B0", "a__B2"] and len(sha) == 64
@@ -37,18 +36,8 @@ def test_batch_file_and_custom_id_validation(tmp_path):
         be.batch_lines([_req("bad id!")])
 
 
-def test_paid_calls_blocked_without_double_opt_in(monkeypatch):
-    monkeypatch.delenv("DRL_ALLOW_PAID", raising=False)
-    for be in (AnthropicBatchBackend(), AnthropicBatchBackend(allow_paid=True)):
-        with pytest.raises(PaidCallBlocked):
-            be.submit([_req()])
-    monkeypatch.setenv("DRL_ALLOW_PAID", "1")
-    with pytest.raises(PaidCallBlocked):
-        AnthropicBatchBackend(allow_paid=False).generate([_req()])
-
-
 def test_parse_batch_result():
-    be = AnthropicBatchBackend()
+    be = FrozenBatchParser()
     ok = be.parse_result({"custom_id": "x", "result": {"type": "succeeded", "message": {
         "content": [{"type": "thinking", "thinking": "..."}, {"type": "text", "text": "```sql\nSELECT 1\n```"}],
         "usage": {"input_tokens": 10, "output_tokens": 5}, "stop_reason": "end_turn"}}})
@@ -60,3 +49,38 @@ def test_parse_batch_result():
 def test_fake_backend_default_echo():
     r = FakeBackend().generate([_req()])[0]
     assert r.raw_text == "```sql\nSELECT 1\n```" and r.backend == "fake"
+
+
+def test_local_backend_uses_mocked_gate(monkeypatch):
+    monkeypatch.setenv("LOCAL_LLM_URL", "https://local-llm.test")
+    monkeypatch.setenv("LOCAL_LLM_TOKEN", "test-token")
+    monkeypatch.setenv("LOCAL_LLM_MODEL", "qwen2.5:7b-instruct")
+    captured = {}
+
+    class _Resp:
+        def read(self):
+            return json.dumps({
+                "choices": [{"message": {"content": "```sql\nSELECT 1\n```"}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 11, "completion_tokens": 4},
+            }).encode()
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=None):
+        captured["url"] = req.full_url
+        captured["auth"] = req.headers.get("Authorization")
+        captured["body"] = json.loads(req.data.decode())
+        return _Resp()
+
+    monkeypatch.setattr("drl.local_llm.urllib.request.urlopen", fake_urlopen)
+    out = LocalLLMBackend().generate([_req()])[0]
+    assert out.raw_text == "```sql\nSELECT 1\n```"
+    assert out.input_tokens == 11 and out.backend == "local-llm"
+    assert captured["url"] == "https://local-llm.test/v1/chat/completions"
+    assert captured["auth"] == "Bearer test-token"
+    assert captured["body"]["model"] == "qwen2.5:7b-instruct"
+    assert captured["body"]["messages"][0]["role"] == "system"

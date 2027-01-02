@@ -1,39 +1,46 @@
 #!/usr/bin/env python3
-"""Run on the Mac mini ONLY for calibration: calls Anthropic's FREE /v1/messages/count_tokens
-for each line of calibration_sample.jsonl. Never generates, never prints/logs the key.
-Usage: python3.12 count_tokens_calibrate.py <sample.jsonl> <path/to/.env> <out.json>"""
-import json, sys, time, urllib.request, urllib.error
+"""Local token-count calibration. Uses tiktoken o200k_base; no hosted tokenizer API.
+Usage: python3 count_tokens_calibrate.py <sample.jsonl> <out.json>
+Each sample line: {"stratum", "custom_id", "o200k_input", "params": {"system", "messages"}}.
+Writes the same per-line records with local_input filled from the local estimator.
+A hosted count_tokens endpoint is not called."""
+import json
+import sys
 
-sample, envp, outp = sys.argv[1:4]
-key = None
-for line in open(envp):
-    if line.strip().startswith("ANTHROPIC_API_KEY="):
-        key = line.split("=", 1)[1].strip().strip('"').strip("'")
-if not key:
-    sys.exit("ANTHROPIC_API_KEY not found in env file")
-res = []
-for line in open(sample):
-    d = json.loads(line)
-    p = d["params"]
-    body = {k: p[k] for k in ("model", "system", "messages") if k in p}
-    if "thinking" in p:
-        body["thinking"] = p["thinking"]
-    for attempt in range(4):
-        req = urllib.request.Request("https://api.anthropic.com/v1/messages/count_tokens", data=json.dumps(body).encode(),
-                                     headers={"x-api-key": key, "anthropic-version": "2023-06-01",
-                                              "content-type": "application/json"}, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                n = json.loads(r.read())["input_tokens"]
-            res.append({"stratum": d["stratum"], "custom_id": d["custom_id"], "o200k_input": d["o200k_input"], "claude_input": n})
-            break
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode()[:300]
-            if e.code in (429, 529) and attempt < 3:
-                time.sleep(5 * (attempt + 1)); continue
-            res.append({"stratum": d["stratum"], "custom_id": d["custom_id"], "error": f"HTTP {e.code}: {msg}"})
-            break
-    time.sleep(0.7)
-json.dump(res, open(outp, "w"), indent=1)
-ok = [r for r in res if "claude_input" in r]
-print(json.dumps({"n": len(res), "ok": len(ok), "errors": sorted({r["error"][:200] for r in res if "error" in r})[:3]}))
+import tiktoken
+
+ENC = tiktoken.get_encoding("o200k_base")
+
+
+def count_params(params: dict) -> int:
+    n = len(ENC.encode(params.get("system") or ""))
+    for m in params.get("messages") or []:
+        n += len(ENC.encode(m.get("content") or ""))
+    return n
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if len(args) == 3:
+        # Old CLI was <sample> <env> <out>; the env file held a hosted API key and is ignored.
+        sample, _envp, outp = args
+    elif len(args) == 2:
+        sample, outp = args
+    else:
+        sys.exit("usage: count_tokens_calibrate.py <sample.jsonl> [<unused-env>] <out.json>")
+    res = []
+    for line in open(sample):
+        d = json.loads(line)
+        n = count_params(d.get("params") or {})
+        res.append({
+            "stratum": d["stratum"],
+            "custom_id": d["custom_id"],
+            "o200k_input": d.get("o200k_input", n),
+            "local_input": n,
+        })
+    json.dump(res, open(outp, "w"), indent=1)
+    print(json.dumps({"n": len(res), "ok": len(res), "estimator": "tiktoken-o200k_base"}))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,22 +1,21 @@
 """Pluggable generation backends. Every backend returns raw text exactly as received.
 
-FakeBackend            deterministic, offline (tests / harness validation)
-OllamaBackend          local open models (temperature 0, fixed seed)
-AnthropicBatchBackend  Message Batches API for claude-sonnet-5-5. BUILT, NOT EXECUTED:
-                       network submission requires allow_paid=True AND env DRL_ALLOW_PAID=1.
-                       Sends no temperature/top_p/top_k (rejected by claude-sonnet-5-5).
-                       The API key is read from the environment at call time and never logged.
+FakeBackend         deterministic, offline (tests / harness validation)
+OllamaBackend       local open models via the token-gated LOCAL_LLM_* endpoint
+LocalLLMBackend     same local endpoint; sequential stand-in for hosted batch APIs
+FrozenBatchParser   parse frozen Message-Batches-shaped JSONL (no network)
+ReplayBackend       serve those frozen results by custom_id
 """
 from __future__ import annotations
 
 import hashlib
 import json
-import os
 import re
 import time
-import urllib.request
 from dataclasses import dataclass, field
 from typing import Callable, Iterable
+
+from .local_llm import LocalLLMError, complete_chat, local_llm_model
 
 
 @dataclass
@@ -74,55 +73,53 @@ class FakeBackend(Backend):
         return out
 
 
-class OllamaBackend(Backend):
-    name = "ollama"
+class LocalLLMBackend(Backend):
+    """Sequential calls to the token-gated local model. Replaces hosted batch APIs."""
+    name = "local-llm"
 
-    def __init__(self, model: str, url: str = "http://localhost:11434", seed: int = 7,
-                 num_ctx: int = 16384, timeout_s: int = 600):
-        self.model, self.url, self.seed, self.num_ctx, self.timeout_s = model, url, seed, num_ctx, timeout_s
+    def __init__(self, model: str | None = None, seed: int = 7, timeout_s: int = 600):
+        self.model = (model or "").strip() or local_llm_model()
+        self.seed, self.timeout_s = seed, timeout_s
 
     def generate(self, reqs):
         out = []
         for r in reqs:
-            body = {"model": self.model, "stream": False,
-                    "messages": [{"role": "system", "content": r.system}] + r.messages,
-                    "options": {"temperature": 0, "seed": self.seed, "num_ctx": self.num_ctx,
-                                "num_predict": r.max_tokens}}
-            t0 = time.perf_counter()
+            messages = [{"role": "system", "content": r.system}] + list(r.messages)
             try:
-                req = urllib.request.Request(f"{self.url}/api/chat", data=json.dumps(body).encode(),
-                                             headers={"content-type": "application/json"})
-                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-                    d = json.loads(resp.read())
-                out.append(GenResponse(r.custom_id, d.get("message", {}).get("content"),
-                                       input_tokens=d.get("prompt_eval_count"), output_tokens=d.get("eval_count"),
-                                       backend=self.name, model=self.model,
-                                       latency_ms=(time.perf_counter() - t0) * 1000, stop_reason=d.get("done_reason")))
+                d = complete_chat(messages, max_tokens=r.max_tokens, temperature=0, seed=self.seed,
+                                  model=self.model, timeout_s=self.timeout_s)
+                out.append(GenResponse(r.custom_id, d.get("text"),
+                                       input_tokens=d.get("input_tokens"), output_tokens=d.get("output_tokens"),
+                                       backend=self.name, model=d.get("model") or self.model,
+                                       latency_ms=d.get("latency_ms"), stop_reason=d.get("stop_reason")))
             except Exception as e:  # recorded, never silently dropped
                 out.append(GenResponse(r.custom_id, None, error=f"{type(e).__name__}: {e}",
                                        backend=self.name, model=self.model))
         return out
 
 
-class PaidCallBlocked(RuntimeError):
-    pass
+class OllamaBackend(LocalLLMBackend):
+    """Local open models through LOCAL_LLM_URL (temperature 0, fixed seed)."""
+    name = "ollama"
+
+    def __init__(self, model: str | None = None, url: str | None = None, seed: int = 7,
+                 num_ctx: int = 32768, timeout_s: int = 600):
+        # url/num_ctx kept so older call sites still construct; the gate URL comes from LOCAL_LLM_URL.
+        super().__init__(model=model, seed=seed, timeout_s=timeout_s)
+        self.url, self.num_ctx = url, num_ctx
 
 
-class AnthropicBatchBackend(Backend):
-    name = "anthropic-batch"
-    API = "https://api.anthropic.com/v1"
+class FrozenBatchParser:
+    """Build and parse the frozen Message-Batches JSONL shape. No network, no API key."""
+    name = "frozen-batch"
     FORBIDDEN_PARAMS = ("temperature", "top_p", "top_k")
 
-    def __init__(self, model: str = "claude-sonnet-5-5", effort: str = "low", max_tokens: int = 1024,
-                 anthropic_version: str = "2023-06-01", allow_paid: bool = False, poll_s: int = 60):
+    def __init__(self, model: str = "claude-sonnet-5-5", effort: str = "low", max_tokens: int = 1024):
         self.model, self.effort, self.max_tokens = model, effort, max_tokens
-        self.version, self.allow_paid, self.poll_s = anthropic_version, allow_paid, poll_s
 
-    # ---- pure (no network) -------------------------------------------------
     def params(self, r: GenRequest) -> dict:
         p = {"model": self.model, "max_tokens": min(r.max_tokens, self.max_tokens),
              "system": r.system, "messages": r.messages,
-             # claude-sonnet-5-5: 'disabled' is rejected; between_tools = no up-front thinking
              "thinking": {"type": "between_tools"},
              "output_config": {"effort": self.effort}}
         bad = [k for k in self.FORBIDDEN_PARAMS if k in p]
@@ -144,47 +141,6 @@ class AnthropicBatchBackend(Backend):
                 f.write(json.dumps(ln) + "\n")
         return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
-    # ---- network (guarded) -------------------------------------------------
-    def _guard(self):
-        if not (self.allow_paid and os.environ.get("DRL_ALLOW_PAID") == "1"):
-            raise PaidCallBlocked("paid Anthropic call blocked: needs allow_paid=True and DRL_ALLOW_PAID=1 "
-                                  "(only after the owner approves the cost estimate)")
-
-    def _http(self, method, path, body=None, beta=None):
-        key = os.environ.get("ANTHROPIC_API_KEY")
-        if not key:
-            raise RuntimeError("ANTHROPIC_API_KEY not set")
-        h = {"x-api-key": key, "anthropic-version": self.version, "content-type": "application/json"}
-        req = urllib.request.Request(f"{self.API}{path}", method=method, headers=h,
-                                     data=json.dumps(body).encode() if body is not None else None)
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            raw = resp.read()
-        return raw
-
-    def count_tokens(self, r: GenRequest) -> int:
-        """FREE endpoint (rate-limited); not a paid call."""
-        p = self.params(r)
-        body = {k: p[k] for k in ("model", "system", "messages", "thinking")}
-        return json.loads(self._http("POST", "/messages/count_tokens", body))["input_tokens"]
-
-    def submit(self, reqs) -> str:
-        self._guard()
-        d = json.loads(self._http("POST", "/messages/batches", {"requests": self.batch_lines(reqs)}))
-        return d["id"]
-
-    def wait(self, batch_id: str) -> dict:
-        self._guard()
-        while True:
-            d = json.loads(self._http("GET", f"/messages/batches/{batch_id}"))
-            if d.get("processing_status") == "ended":
-                return d
-            time.sleep(self.poll_s)
-
-    def results(self, batch_id: str) -> list[GenResponse]:
-        self._guard()
-        raw = self._http("GET", f"/messages/batches/{batch_id}/results").decode()
-        return [self.parse_result(json.loads(l)) for l in raw.splitlines() if l.strip()]
-
     def parse_result(self, d: dict) -> GenResponse:
         res = d.get("result", {})
         if res.get("type") != "succeeded":
@@ -196,22 +152,17 @@ class AnthropicBatchBackend(Backend):
                            output_tokens=u.get("output_tokens"), backend=self.name, model=self.model,
                            stop_reason=msg.get("stop_reason"))
 
-    def generate(self, reqs):
-        bid = self.submit(reqs)
-        self.wait(bid)
-        return self.results(bid)
-
 
 class ReplayBackend(Backend):
-    """Serve frozen Message-Batches results (raw JSONL files, verbatim from Anthropic) by custom_id.
-    Requests with no stored result are written to `pending_path` (batch-format) and returned as
-    error='pending', so a later batch can be submitted and the run replayed deterministically."""
-    name = "anthropic-batch-replay"
+    """Serve frozen Message-Batches-shaped results (raw JSONL files) by custom_id.
+    Requests with no stored result are written to `pending_path` and returned as
+    error='pending', so a later local run can fill them and the score can be replayed."""
+    name = "frozen-batch-replay"
 
     def __init__(self, result_files, pending_path=None, model="claude-sonnet-5-5", effort="low", max_tokens=1024,
                  id_prefix=""):
         self.model = model
-        self.parser = AnthropicBatchBackend(model=model, effort=effort, max_tokens=max_tokens)
+        self.parser = FrozenBatchParser(model=model, effort=effort, max_tokens=max_tokens)
         self.store = {}
         self.id_prefix = id_prefix
         for f in result_files:
@@ -237,3 +188,26 @@ class ReplayBackend(Backend):
         if self.pending and self.pending_path:
             self.parser.write_batch_file(self.pending, self.pending_path)
         return out
+
+
+def local_result_line(custom_id: str, text: str | None, *, error: str | None = None,
+                      input_tokens=None, output_tokens=None, stop_reason=None,
+                      model: str = "", latency_ms: float | None = None) -> dict:
+    """Message-Batches-shaped line so ReplayBackend and the scorers stay unchanged."""
+    if error or text is None:
+        res = {"type": "errored", "error": (error or "empty completion")[:400]}
+    else:
+        res = {"type": "succeeded", "message": {
+            "content": [{"type": "text", "text": text}],
+            "usage": {"input_tokens": input_tokens, "output_tokens": output_tokens},
+            "stop_reason": stop_reason}}
+    rec = {"custom_id": custom_id, "result": res}
+    if model or latency_ms is not None:
+        rec["local"] = {"model": model, "latency_ms": None if latency_ms is None else round(latency_ms),
+                        "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    return rec
+
+
+# Historical name kept so reconstruction scripts that rebuild frozen request files still import.
+AnthropicBatchBackend = FrozenBatchParser
+PaidCallBlocked = LocalLLMError
